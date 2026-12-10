@@ -62,6 +62,14 @@ var COPY = {
       promiseB: 'Exclusividad para inspirar.',
       photo: 'Foto por comisionar: la bahía de Zihuatanejo al amanecer'
     },
+    why: {
+      title: '¿Por qué Ixtapa-Zihuatanejo?',
+      items: [
+        { title: 'Cerca de tu gente', text: 'A 3.5–6 horas por carretera desde Michoacán y el Bajío, y con vuelos directos desde la Ciudad de México y Guadalajara.', src: 'Tiempos de manejo y horarios publicados, invierno 2026–27', flagged: true },
+        { title: 'Dos lugares, un viaje', text: 'Ixtapa pone los hoteles y los salones; Zihuatanejo, Pueblo Mágico desde 2023, pone el pueblo de pescadores para la recompensa.', src: 'Pueblo Mágico: Sectur, 26 jun 2023', flagged: false },
+        { title: 'Un tamaño que hacemos bien', text: 'De 100 a 300 personas es lo que mejor hacemos, y de junio a noviembre hay más espacio para grupos.', src: 'Guía de la OCV', flagged: false }
+      ]
+    },
     proofs: [
       { num: '1,790.75 m²', label: 'salón más grande · 2,400 en auditorio', src: 'Dato del recinto, 2026', flagged: false, icon: 'hall' },
       { num: '≈ 6,800', label: 'habitaciones de hotel', src: 'Datatur, 2024', flagged: false, icon: 'bed' },
@@ -121,6 +129,19 @@ var COPY = {
       ],
       airNote: 'Vuelos sin escalas. Frecuencias de invierno 2026–27; las rutas internacionales son de temporada. Por confirmar con OMA y aerolíneas.',
       modeLabel: 'Ver tiempos de viaje'
+    },
+    aviso: {
+      title: '¿Vienes de Estados Unidos o Canadá?',
+      lead: 'Lo que dicen los avisos de viaje oficiales, revisados el 10 de diciembre de 2026.',
+      govs: [
+        { name: 'Canadá', text: 'Recomienda evitar los viajes no esenciales al estado de Guerrero, excepto a Ixtapa y Zihuatanejo cuando se llega por avión.', link: 'travel.gc.ca', url: 'https://travel.gc.ca/destinations/mexico/advisories', date: 'Página actualizada el 3 dic 2026' },
+        { name: 'Estados Unidos', text: 'El estado de Guerrero tiene nivel 4, «No viajar». Los empleados del gobierno estadounidense no pueden viajar a ninguna zona de Guerrero, incluidos Ixtapa y Zihuatanejo.', link: 'travel.state.gov', url: 'https://travel.state.gov/en/international-travel/travel-advisories/mexico.html', date: 'Aviso del 29 may 2026' }
+      ],
+      groupsTitle: 'Para grupos',
+      groups: 'Llegada por avión al aeropuerto de Ixtapa-Zihuatanejo (ZIH) y traslados dentro de la zona turística. Revisa la política de viajes y el seguro de tu empresa antes de pedir una propuesta.',
+      flightsTitle: 'Vuelos',
+      flights: 'Directos de temporada desde Los Ángeles, Dallas, Houston y Calgary, sobre todo de noviembre a abril.',
+      review: 'Revisamos los avisos cada mes.'
     },
     sedes: {
       q: '¿Dónde sesionamos?',
@@ -201,6 +222,14 @@ var COPY = {
       promiseB: 'Exclusivity for inspiration.',
       photo: 'Photo to commission: Zihuatanejo bay at dawn'
     },
+    why: {
+      title: 'Why Ixtapa-Zihuatanejo?',
+      items: [
+        { title: 'Close to your people', text: '3.5–6 hours by road from Michoacán and the Bajío, with nonstop flights from Mexico City and Guadalajara.', src: 'Drive times and published schedules, winter 2026–27', flagged: true },
+        { title: 'Two places, one trip', text: 'Ixtapa brings the hotels and meeting rooms; Zihuatanejo, a Pueblo Mágico since 2023, brings the fishing town for the reward.', src: 'Pueblo Mágico: Sectur, 26 Jun 2023', flagged: false },
+        { title: 'A size we do well', text: '100 to 300 people is what we do best, and June to November has the most space for groups.', src: 'OCV guidance', flagged: false }
+      ]
+    },
     proofs: [
       { num: '1,790.75 m²', label: 'largest hall · 2,400 theatre-style', src: 'Venue-reported, 2026', flagged: false, icon: 'hall' },
       { num: '≈ 6,800', label: 'hotel rooms', src: 'Datatur, 2024', flagged: false, icon: 'bed' },
@@ -260,6 +289,19 @@ var COPY = {
       ],
       airNote: 'Nonstop flights. Winter 2026–27 frequencies; international routes are seasonal. To confirm with OMA and airlines.',
       modeLabel: 'Show travel times'
+    },
+    aviso: {
+      title: 'Planning from the U.S. or Canada?',
+      lead: 'What the official travel advisories say, checked 10 December 2026.',
+      govs: [
+        { name: 'Canada', text: 'Advises against non-essential travel to Guerrero state, except Ixtapa and Zihuatanejo when reached by air.', link: 'travel.gc.ca', url: 'https://travel.gc.ca/destinations/mexico/advisories', date: 'Page updated 3 Dec 2026' },
+        { name: 'United States', text: 'Guerrero state is Level 4, “Do not travel”. U.S. government employees may not travel to any part of Guerrero, including Ixtapa and Zihuatanejo.', link: 'travel.state.gov', url: 'https://travel.state.gov/en/international-travel/travel-advisories/mexico.html', date: 'Advisory of 29 May 2026' }
+      ],
+      groupsTitle: 'For groups',
+      groups: 'Arrive by air at Ixtapa-Zihuatanejo airport (ZIH), with transfers within the tourist zone. Check your company’s travel policy and insurance before you request a proposal.',
+      flightsTitle: 'Flights',
+      flights: 'Seasonal nonstops from Los Angeles, Dallas, Houston and Calgary, mainly November to April.',
+      review: 'We review the advisories monthly.'
     },
     sedes: {
       q: 'Where do we meet?',
@@ -429,6 +471,18 @@ class OptionSelvaYMar extends React.Component {
 </section>
 
 <div style={css("max-width: 1240px; margin: 0 auto; padding: 24px 24px 64px")}>
+<div id="por-que" style={css("padding: 32px 0 44px")}>
+<h2 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; color: #0A3D5C")}>{V.t.why.title}</h2>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 32px; margin-top: 24px")}>
+{(V.t.why.items || []).map((w, __i) => (<React.Fragment key={__i}>
+<div style={css("border-top: 3px solid #2F7D4F; padding-top: 16px; display: flex; flex-direction: column; gap: 8px")}>
+<h3 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 26px; line-height: 1.15; color: #0A3D5C")}>{w.title}</h3>
+<p style={css("margin: 0; font-size: 17px; color: #1C3747")}>{w.text}</p>
+<span style={css("font-size: 13px; color: #4A5E6A; display: flex; gap: 8px; flex-wrap: wrap; align-items: center")}>{w.src}{w.flagged ? (<React.Fragment><span style={css("background: #FCE3D8; color: #8A3416; font-weight: 600; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px")}>{V.t.flag}</span></React.Fragment>) : null}</span>
+</div>
+</React.Fragment>))}
+</div>
+</div>
 <div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px")}>
 {(V.proofs || []).map((p, __i) => (<React.Fragment key={__i}>
 <div style={css("background: #FFF9EE; border-radius: 24px; padding: 24px; display: flex; gap: 16px; align-items: flex-start")}>
@@ -537,6 +591,24 @@ class OptionSelvaYMar extends React.Component {
 </React.Fragment>))}
 </div>
 <p style={css("margin: 18px 0 0; font-size: 14.5px; color: #4A5E6A")}>{V.tripNote}</p>
+</div>
+<div id="eeuu-canada" style={css("background: #E4F0F5; border-radius: 24px; padding: 28px 26px; margin-top: 24px")}>
+<h3 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 32px; line-height: 1.15; color: #0A3D5C")}>{V.t.aviso.title}</h3>
+<p style={css("margin: 6px 0 0; font-size: 17px; color: #1C3747")}>{V.t.aviso.lead}</p>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px")}>
+{(V.t.aviso.govs || []).map((g, __i) => (<React.Fragment key={__i}>
+<div style={css("background: #FFFFFF; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px")}>
+<h4 style={css("margin: 0; font-size: 17px; font-weight: 600; color: #0A3D5C")}>{g.name}</h4>
+<p style={css("margin: 0; font-size: 16px; color: #0D2533")}>{g.text}</p>
+<span style={css("font-size: 13px; color: #4A5E6A")}><a href={g.url} target="_blank" rel="noopener noreferrer" style={css("color: #0A3D5C; font-weight: 600")}>{g.link}</a> · {g.date}</span>
+</div>
+</React.Fragment>))}
+</div>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 18px")}>
+<p style={css("margin: 0; font-size: 16px; color: #0D2533")}><strong style={css("font-weight: 600; color: #0A3D5C")}>{V.t.aviso.groupsTitle}.</strong> {V.t.aviso.groups}</p>
+<p style={css("margin: 0; font-size: 16px; color: #0D2533")}><strong style={css("font-weight: 600; color: #0A3D5C")}>{V.t.aviso.flightsTitle}.</strong> {V.t.aviso.flights} <span style={css("background: #FCE3D8; color: #8A3416; font-weight: 600; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; white-space: nowrap")}>{V.t.flag}</span></p>
+</div>
+<p style={css("margin: 16px 0 0; font-size: 13px; color: #4A5E6A")}>{V.t.aviso.review}</p>
 </div>
 </section>
 
@@ -753,6 +825,18 @@ class OptionPostalTropical extends React.Component {
 
 <div style={css("background: #FFFFFF")}>
 <div style={css("max-width: 1240px; margin: 0 auto; padding: 48px 24px 64px")}>
+<div id="por-que" style={css("padding: 0 0 44px")}>
+<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(32px, 3.8vw, 46px); line-height: 1.1; letter-spacing: -0.01em; color: #0A5277")}>{V.t.why.title}</h2>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 32px; margin-top: 24px")}>
+{(V.t.why.items || []).map((w, __i) => (<React.Fragment key={__i}>
+<div style={css("border-top: 4px solid #19A7A1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px")}>
+<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 400; font-size: 25px; line-height: 1.2; color: #0A5277")}>{w.title}</h3>
+<p style={css("margin: 0; font-size: 17px")}>{w.text}</p>
+<span style={css("font-size: 13px; color: #2D5A52; display: flex; gap: 8px; flex-wrap: wrap; align-items: center")}>{w.src}{w.flagged ? (<React.Fragment><span style={css("background: #F8C24B; color: #062420; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px")}>{V.t.flag}</span></React.Fragment>) : null}</span>
+</div>
+</React.Fragment>))}
+</div>
+</div>
 <div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px")}>
 {(V.t.proofs || []).map((p, __i) => (<React.Fragment key={__i}>
 <div style={css("border: 3px dashed #19A7A1; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 4px; background: #F5FCFA")}>
@@ -853,6 +937,24 @@ class OptionPostalTropical extends React.Component {
 </React.Fragment>))}
 </div>
 <p style={css("margin: 12px 0 0; font-size: 15px; color: #2D5A52")}>{V.tripNote}</p>
+<div id="eeuu-canada" style={css("background: #F5FCFA; border: 2px solid #BFE6DE; border-radius: 24px; padding: 28px 26px; margin-top: 32px")}>
+<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #0A5277")}>{V.t.aviso.title}</h3>
+<p style={css("margin: 6px 0 0; font-size: 17px; font-weight: 500")}>{V.t.aviso.lead}</p>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px")}>
+{(V.t.aviso.govs || []).map((g, __i) => (<React.Fragment key={__i}>
+<div style={css("background: #FFFFFF; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px")}>
+<h4 style={css("margin: 0; font-size: 17px; font-weight: 700; color: #0A5277")}>{g.name}</h4>
+<p style={css("margin: 0; font-size: 16px")}>{g.text}</p>
+<span style={css("font-size: 13px; color: #2D5A52")}><a href={g.url} target="_blank" rel="noopener noreferrer" style={css("color: #0A5277; font-weight: 700")}>{g.link}</a> · {g.date}</span>
+</div>
+</React.Fragment>))}
+</div>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 18px")}>
+<p style={css("margin: 0; font-size: 16px")}><strong style={css("font-weight: 700; color: #0A5277")}>{V.t.aviso.groupsTitle}.</strong> {V.t.aviso.groups}</p>
+<p style={css("margin: 0; font-size: 16px")}><strong style={css("font-weight: 700; color: #0A5277")}>{V.t.aviso.flightsTitle}.</strong> {V.t.aviso.flights} <span style={css("background: #F8C24B; color: #062420; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; white-space: nowrap")}>{V.t.flag}</span></p>
+</div>
+<p style={css("margin: 16px 0 0; font-size: 13px; color: #2D5A52")}>{V.t.aviso.review}</p>
+</div>
 </div>
 </section>
 
