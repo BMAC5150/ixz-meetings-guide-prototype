@@ -17,6 +17,10 @@ Prototype of the Ixtapa-Zihuatanejo OCV meeting planners guide, with the downloa
 
 Open the GitHub Pages address for this repo on a phone or computer. To open it locally, serve the folder (for example `python3 -m http.server`) and go to `http://localhost:8000`.
 
+## Added 11 Dec 2026 (later): sample incentive operating sheet
+
+- "Día privado en Isla Ixtapa / Private day on Isla Ixtapa": a one-page operating sheet, ES and EN, in `sheets/`, linked from that item in the incentives column of Experiencias. Same template as the Capricho del Rey sheet; facts are reported from travel guides and press, the rest is marked to confirm.
+
 ## Changed 11 Dec 2026 (design review decisions)
 
 - Design: Option 2 "Postal tropical" chosen. Option 1 and the option switch removed. Solid borders instead of dashed; fewer pills ("Por confirmar" is now a text marker).

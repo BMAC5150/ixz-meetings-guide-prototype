@@ -390,6 +390,105 @@ X = {
  },
 }
 
+# Sample incentive operating sheet: a private group day on Isla Ixtapa (BMAC, 11 Dec 2026).
+X2 = {
+ 'es': {
+  'lang': 'es', 'file': 'Muestra-ficha-de-experiencia-Isla-Ixtapa-ES', 'doctitle': 'Ficha de experiencia (muestra) · Día privado en Isla Ixtapa', 'map': 'isla',
+  'draft': 'Muestra para revisión de la OCV · borrador · no distribuir', 'kicker': 'Ficha de experiencia · Muestra · Incentivo',
+  'title': 'Día privado en Isla Ixtapa', 'sub': 'Lanchas privadas desde Playa Linda, playa y enramada reservadas para el grupo, snorkel y comida de mariscos',
+  'guide': 'Guía para organizadores de reuniones', 'asof': 'Datos al 11 dic 2026', 'pg': 'Página',
+  'whatT': 'Qué es',
+  'what': 'Isla Ixtapa está frente a Playa Linda, a 5 a 10 minutos en lancha. Tiene cuatro playas: Cuachalalate, donde llega la mayoría de las lanchas; Varadero, de agua tranquila; Coral, la mejor para snorkel, sin lanchas de motor por el arrecife; y Carey, sin restaurantes. Hay enramadas de mariscos de restauranteros locales.',
+  'propT': 'La experiencia que proponemos', 'propTag': 'Propuesta · por validar',
+  'prop': 'Un día solo para los ganadores: lanchas privadas, playa y enramada reservadas, snorkel guiado en Playa Coral y comida de pescado a la talla. Entre semana, sin multitudes. Es el día 2 del itinerario de muestra desde Calgary.',
+  'tiles': [('5–10 min', 'en lancha desde el muelle de Playa Linda', 'Lonely Planet; Expedia'),
+            ('4', 'playas: Cuachalalate, Varadero, Coral y Carey', 'Guías de viaje'),
+            ('Por confirmar', 'personas, mínimo y máximo', 'Requiere visita técnica')],
+  'opsT': 'Ficha operativa', 'opsCols': ['Campo', 'Dato', 'Estado'],
+  'ops': [('Lugar', 'Isla Ixtapa; embarque en el muelle de Playa Linda', 'ok', 'Reportado'),
+          ('Servicio de lanchas', 'Público, diario desde las 8:00; última lancha 17:00 o 18:00, según la fuente', 'ok', 'Reportado'),
+          ('Lanchas privadas', 'Cooperativa de Playa Linda: capacidad, chalecos, seguro, permiso de Capitanía', 'flag', 'Por confirmar'),
+          ('Personas', 'Mínimo y máximo por enramada y por playa', 'flag', 'Por confirmar'),
+          ('Duración y horario', 'Salida 9:30, regreso antes de las 16:00 (unas 6 h)', 'prop', 'Propuesta'),
+          ('Comida', 'Enramada reservada: pescado a la talla, tiritas; dietas especiales', 'flag', 'Por confirmar'),
+          ('Actividades', 'Snorkel guiado en Playa Coral; kayak; Playa Carey', 'flag', 'Por confirmar'),
+          ('Plan de lluvia y oleaje', 'Junio a octubre: fecha alterna o plan en tierra; decidir la tarde anterior', 'flag', 'Por confirmar'),
+          ('Seguridad en el agua', 'Guía con primeros auxilios; chalecos para todos', 'flag', 'Por confirmar'),
+          ('Socio de la comunidad y pago', 'Cooperativa y restauranteros: quién recibe y cómo', 'flag', 'Por confirmar'),
+          ('Accesibilidad', 'Embarque en muelle o playa; opción para quien no aborda', 'flag', 'Por confirmar'),
+          ('Precio y contacto', 'Por persona y qué incluye; operador, WhatsApp y correo', 'flag', 'Por confirmar')],
+  'mapT': 'Ubicación', 'stamp': 'Esquema ilustrativo · no a escala',
+  'isla': 'Isla Ixtapa', 'linda': 'Playa Linda', 'muelle': 'Muelle', 'hotels': 'Zona hotelera de Ixtapa', 'boat': '5–10 min',
+  'beaches': ['Cuachalalate', 'Varadero', 'Coral', 'Carey'], 'sea': 'Océano Pacífico',
+  'checkT': 'Lo que la OCV debe reunir antes de publicarla',
+  'check': ['Visita técnica: playa, enramada y capacidad', 'Lancheros con permiso de Capitanía, seguro y capacidad por lancha', 'Plan de lluvia y oleaje de junio a octubre, con hora límite',
+            'Guía de snorkel con primeros auxilios', 'Cotización por persona y pago a la cooperativa', 'Fotos con derechos y crédito'],
+  'rule': 'Solo se publica en la guía cuando la ficha operativa esté completa.',
+  'srcT': 'Fuentes',
+  'sources': 'Traslado de 5 a 10 minutos y concurrencia en fines de semana y temporada alta: Lonely Planet y Expedia, consultados el 11 dic 2026. Cuatro playas, servicio desde las 8:00 y última lancha a las 18:00: Zona Turística, consultado el 11 dic 2026 (otras guías dicen 17:00). Playa Coral sin embarcaciones de motor; Carey sin restaurantes: guía local Zihua Gro. Cooperativa Isla de Ixtapa y restauranteros de la isla: La Jornada, 21 jul 2014. La experiencia propuesta es un borrador de la OCV.',
+  'owner': 'Responsable: el operador de la experiencia, con visto bueno de la OCV · Revisión: cada seis meses · Formato: ficha operativa estándar de la guía',
+ },
+ 'en': {
+  'lang': 'en', 'file': 'Sample-experience-profile-Isla-Ixtapa-EN', 'doctitle': 'Experience profile (sample) · Private day on Isla Ixtapa', 'map': 'isla',
+  'draft': 'Sample for OCV review · draft · do not distribute', 'kicker': 'Experience profile · Sample · Incentive',
+  'title': 'Private day on Isla Ixtapa', 'sub': 'Private boats from Playa Linda, a beach and an enramada reserved for the group, snorkelling and a seafood lunch',
+  'guide': 'Meeting planners guide', 'asof': 'Figures as of 11 Dec 2026', 'pg': 'Page',
+  'whatT': 'What it is',
+  'what': 'Isla Ixtapa lies off Playa Linda, 5 to 10 minutes by boat. It has four beaches: Cuachalalate, where most boats land; Varadero, with calm water; Coral, the best for snorkelling, with no motorboats because of the reef; and Carey, with no restaurants. Seafood enramadas run by local restaurateurs serve the island.',
+  'propT': 'The experience we propose', 'propTag': 'Proposal · to validate',
+  'prop': 'A day for the top performers alone: private boats, a reserved beach and enramada, guided snorkelling at Playa Coral and a pescado a la talla lunch. On a weekday, away from the crowds. It is day two of the Calgary sample itinerary.',
+  'tiles': [('5–10 min', 'by boat from the Playa Linda pier', 'Lonely Planet; Expedia'),
+            ('4', 'beaches: Cuachalalate, Varadero, Coral, Carey', 'Travel guides'),
+            ('To confirm', 'group size, minimum and maximum', 'Needs a site inspection')],
+  'opsT': 'Operating sheet', 'opsCols': ['Field', 'Detail', 'Status'],
+  'ops': [('Location', 'Isla Ixtapa; boarding at the Playa Linda pier', 'ok', 'Reported'),
+          ('Boat service', 'Public, daily from 8:00; last boat 17:00 or 18:00 (sources differ)', 'ok', 'Reported'),
+          ('Private boats', 'Playa Linda cooperative: capacity, life jackets, insurance, harbour master permit', 'flag', 'To confirm'),
+          ('Group size', 'Minimum and maximum per enramada and per beach', 'flag', 'To confirm'),
+          ('Duration and timing', 'Leave 9:30, back before 16:00 (about 6 h)', 'prop', 'Proposal'),
+          ('Lunch', 'Reserved enramada: pescado a la talla, tiritas; special diets', 'flag', 'To confirm'),
+          ('Activities', 'Guided snorkelling at Playa Coral; kayaks; Playa Carey', 'flag', 'To confirm'),
+          ('Rain and sea plan', 'June to October: back-up date or land plan; decide the afternoon before', 'flag', 'To confirm'),
+          ('Water safety', 'Guide with first aid; life jackets for everyone', 'flag', 'To confirm'),
+          ('Community partner and payment', 'Cooperative and restaurateurs: who is paid and how', 'flag', 'To confirm'),
+          ('Accessibility', 'Boarding from pier or beach; an option for those who cannot board', 'flag', 'To confirm'),
+          ('Price and contact', 'Per person and what it includes; operator, WhatsApp and email', 'flag', 'To confirm')],
+  'mapT': 'Location', 'stamp': 'Illustrative diagram · not to scale',
+  'isla': 'Isla Ixtapa', 'linda': 'Playa Linda', 'muelle': 'Pier', 'hotels': 'Ixtapa hotel zone', 'boat': '5–10 min',
+  'beaches': ['Cuachalalate', 'Varadero', 'Coral', 'Carey'], 'sea': 'Pacific Ocean',
+  'checkT': 'What the OCV must collect before publishing',
+  'check': ['Site inspection: beach, enramada and capacity for the group', 'Boatmen with a harbour master permit, insurance and capacity per boat', 'Rain and sea plan for June to October, with a decision deadline',
+            'Snorkel guide with first aid and safety gear', 'Per-person quote and how the cooperative is paid', 'Photos with rights and credit'],
+  'rule': 'It goes into the guide only when the operating sheet is complete.',
+  'srcT': 'Sources',
+  'sources': 'Crossing of 5 to 10 minutes from the Playa Linda pier, and crowds at weekends and in high season: Lonely Planet and Expedia, read 11 Dec 2026. Four beaches, service from 8:00 and last boat at 18:00: Zona Turística, read 11 Dec 2026 (other guides say 17:00). Playa Coral without motorboats; Carey without restaurants: local guide Zihua Gro. Isla de Ixtapa cooperative and the island\'s restaurateurs: La Jornada, 21 Jul 2014. The proposed experience is an OCV draft.',
+  'owner': 'Owner: the experience operator, signed off by the OCV · Reviewed every six months · Format: the guide\'s standard operating sheet',
+ },
+}
+
+
+def isla_svg(t):
+    # schematic only: island offshore, mainland with Playa Linda and its pier, boat route; beach positions approximate
+    b = [E(x) for x in t['beaches']]
+    return f'''<svg viewBox="0 0 320 250" width="100%" style="display:block;margin-top:6pt" font-family="Outfit, sans-serif">
+<rect x="0" y="0" width="320" height="250" rx="10" fill="#EAF3F6"/>
+<path d="M200 0 H320 V250 H120 C150 225 190 210 215 185 C238 160 244 120 236 80 C230 50 215 25 200 0 Z" fill="#E9DFCB"/>
+<path d="M58 70 C78 48 118 46 140 62 C160 76 162 104 148 124 C134 142 104 150 80 142 C56 134 42 112 44 94 C45 84 50 77 58 70 Z" fill="#E9DFCB" stroke="#0A3D5C" stroke-width="1.2"/>
+<text x="98" y="100" text-anchor="middle" font-size="12.5" font-style="italic" fill="#0A3D5C">{E(t['isla'])}</text>
+<circle cx="150" cy="96" r="4.5" fill="#0A3D5C"/><text x="158" y="92" font-size="10" font-weight="600" fill="#0A3D5C">{b[0]}</text>
+<circle cx="140" cy="122" r="4" fill="#FFF9EE" stroke="#0E7C86" stroke-width="2"/><text x="132" y="140" text-anchor="end" font-size="10" fill="#1C3747">{b[1]}</text>
+<circle cx="48" cy="104" r="4" fill="#FFF9EE" stroke="#0E7C86" stroke-width="2"/><text x="40" y="94" text-anchor="end" font-size="10" fill="#1C3747">{b[2]}</text>
+<circle cx="96" cy="50" r="4" fill="#FFF9EE" stroke="#0E7C86" stroke-width="2"/><text x="96" y="40" text-anchor="middle" font-size="10" fill="#1C3747">{b[3]}</text>
+<path d="M156 100 C180 110 198 126 214 140" fill="none" stroke="#0E7C86" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="164" y="150" font-size="10" font-weight="600" fill="#0E7C86">{E(t['boat'])}</text>
+<rect x="212" y="136" width="14" height="6" rx="1.5" fill="#0A3D5C" transform="rotate(35 219 139)"/>
+<text x="228" y="132" font-size="10" fill="#1C3747">{E(t['muelle'])}</text>
+<text x="232" y="172" font-size="11" font-weight="600" fill="#0A3D5C">{E(t['linda'])}</text>
+<text x="290" y="232" text-anchor="end" font-size="10" fill="#1C3747">{E(t['hotels'])} ↓</text>
+<text x="20" y="232" font-size="10" font-style="italic" fill="#0A3D5C">{E(t['sea'])}</text>
+</svg>'''
+
+
 
 def map_svg(t):
     # schematic only: bay as a rounded inlet, town at the head, Playa La Ropa on the east shore, path south to Las Gatas
@@ -417,7 +516,7 @@ def exp_pages(t):
 <div class="tiles" style="grid-template-columns:repeat(3,1fr)">{tiles}</div>
 <div class="grid2" style="grid-template-columns:1.9fr 1fr;align-items:start;gap:10pt">
 <div><h2>{E(t['opsT'])}</h2><div class="tbl" style="margin-top:5pt"><table class="t ops"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div></div>
-<div><h2>{E(t['mapT'])}</h2><div class="planbox" style="margin-top:5pt"><span class="stamp">{E(t['stamp'])}</span>{map_svg(t)}</div>
+<div><h2>{E(t['mapT'])}</h2><div class="planbox" style="margin-top:5pt"><span class="stamp">{E(t['stamp'])}</span>{isla_svg(t) if t.get('map') == 'isla' else map_svg(t)}</div>
 <div class="card" style="margin-top:8pt"><h3>{E(t['checkT'])}</h3><ul class="check">{''.join(f'<li>{E(c)}</li>' for c in t['check'])}</ul>
 <p class="note" style="font-weight:600;color:#0A3D5C">{E(t['rule'])}</p></div></div></div>
 <div class="sources"><b>{E(t['srcT'])}.</b> {E(t['sources'])}<br>{E(t['owner'])}</div>'''
@@ -425,7 +524,7 @@ def exp_pages(t):
 
 
 async def main():
-    jobs = [(V[k], venue_pages(V[k])) for k in V] + [(X[k], exp_pages(X[k])) for k in X]
+    jobs = [(V[k], venue_pages(V[k])) for k in V] + [(X[k], exp_pages(X[k])) for k in X] + [(X2[k], exp_pages(X2[k])) for k in X2]
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width': 816, 'height': 1056})
