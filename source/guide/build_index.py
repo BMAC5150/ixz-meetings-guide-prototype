@@ -1,6 +1,6 @@
 """Rebuild index.html from app.source.jsx.
 
-app.source.jsx is the editable source of the prototype (copy, both design options and the page shell).
+app.source.jsx is the editable source of the prototype (copy in both languages, the chosen design, Option 2, and the page shell).
 This script bundles it with React 18.3.1 and writes the single-file index.html at the repo root.
 
 Needs Node, with esbuild, react@18.3.1 and react-dom@18.3.1 installed in a work folder:
@@ -25,7 +25,6 @@ HEAD = '''<!DOCTYPE html>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Outfit:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;1,300&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
 <style>body{margin:0}</style>
 </head>

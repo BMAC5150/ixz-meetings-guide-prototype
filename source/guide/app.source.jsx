@@ -1,6 +1,7 @@
 // Guía para organizadores de reuniones · Ixtapa-Zihuatanejo · MVP prototype (React)
-// DRAFT for OCV review. Two design options, Spanish and English.
-// Built from the design canvas; every figure marked "Por confirmar" / "To confirm" is not yet verified.
+// DRAFT for OCV review. Design: Option 2 "Postal tropical", chosen 11 Dec 2026. Spanish and English.
+// Every figure marked "Por confirmar" / "To confirm" is not yet verified.
+// 11 Dec 2026: review changes A1, A6, B1–B5, B7–B9, C1–C3 and D1 (see the design review doc).
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -32,16 +33,26 @@ function css(str) {
 }
 
 const IMG = {
-  "79f8e710af44852ff2c3a202ec021a6c": "images/aerial-hero.jpg",
-  "c98e18b2162e37e5ef51c729307743e0": "images/ballet.jpg",
-  "d98dd333cf9051f18eeae15aa1df4be0": "images/partenon.jpg",
-  "fa15092c826dffcb0c1508d0e20e9397": "images/cas-dia1.jpg",
-  "701199071f4321312fad82e63328430d": "images/cena.jpg",
-  "a29b8c097b354e6e15cc981ea49c7f79": "images/brisas-sesion.jpg",
-  "00a286f471567cf571a880b432eec7e9": "images/cas-dia2.jpg",
-  "692c6d40c4b0ff3cc0638b876cdbe4c8": "images/thompson.jpg",
-  "a48dc6b6068ccfc1e64071d3a443aaae": "images/azul-ixtapa.jpg"
+  hero: 'images/aerial-hero.jpg',
+  ballet: 'images/ballet.jpg',
+  partenon: 'images/partenon.jpg',
+  cas1: 'images/cas-dia1.jpg',
+  cena: 'images/cena.jpg',
+  brisas: 'images/brisas-sesion.jpg',
+  cas2: 'images/cas-dia2.jpg',
+  thompson: 'images/thompson.jpg',
+  azul: 'images/azul-ixtapa.jpg'
 };
+
+const SIZE_OPTIONS = {
+  es: ['Menos de 20', '20–60', '61–99', '100–300', '301–800', 'Más de 800'],
+  en: ['Under 20', '20–60', '61–99', '100–300', '301–800', 'Over 800']
+};
+const MONTH_NAMES = {
+  es: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+};
+const YEARS = ['2027', '2028', '2029'];
 
 var COPY = {
   es: {
@@ -49,18 +60,23 @@ var COPY = {
     brandTop: 'Ixtapa · Zihuatanejo',
     brandSub: 'Guía oficial para reuniones',
     nav: [
-      { id: 'inicio', label: 'Inicio' }, { id: 'grupo', label: 'Tu grupo' }, { id: 'llegar', label: 'Cómo llegar' },
+      { id: 'inicio', label: 'Inicio' }, { id: 'grupo', label: 'Grupo y fechas' }, { id: 'llegar', label: 'Cómo llegar' },
       { id: 'sedes', label: 'Sedes' }, { id: 'experiencias', label: 'Experiencias' }, { id: 'apoyo', label: 'Apoyo' }
     ],
+    navLabel: 'Secciones',
+    menu: 'Menú',
+    menuClose: 'Cerrar menú',
     cta: 'Cuéntanos de tu evento',
+    ctaShort: 'Cotizar',
+    langOther: 'EN',
+    langOtherName: 'English',
     factsheet: 'Ficha técnica',
     factsheetUrl: 'fact-sheet/Ficha-tecnica-reuniones-Ixtapa-Zihuatanejo-ES.pdf',
     flag: 'Por confirmar',
     hero: {
       umbrella: 'Un viaje. Dos paraísos.',
       promiseA: 'Auténticamente mexicano.',
-      promiseB: 'Exclusividad para inspirar.',
-      photo: 'Foto por comisionar: la bahía de Zihuatanejo al amanecer'
+      promiseB: 'Exclusividad para inspirar.'
     },
     why: {
       title: '¿Por qué Ixtapa-Zihuatanejo?',
@@ -71,11 +87,20 @@ var COPY = {
       ]
     },
     proofs: [
-      { num: '1,790.75 m²', label: 'salón más grande · 2,400 en auditorio', src: 'Dato del recinto, 2026', flagged: false, icon: 'hall' },
-      { num: '≈ 6,800', label: 'habitaciones de hotel', src: 'Datatur, 2024', flagged: false, icon: 'bed' },
-      { num: '10', label: 'vuelos nacionales diarios', src: 'Por confirmar con OMA y aerolíneas', flagged: true, icon: 'plane' }
+      { num: '1,790.75 m²', label: 'salón más grande · 2,400 en auditorio', src: 'Dato del recinto, 2026', flagged: false },
+      { num: '≈ 6,800', label: 'habitaciones de hotel', src: 'Datatur, 2024', flagged: false },
+      { num: '349,874', label: 'llegadas por avión en 2025 · nacionales +19.1%', src: 'AFAC, 2025', flagged: false }
     ],
-    contact: { title: 'Tu contacto', name: '[Nombre del responsable]', line: 'WhatsApp [número] · [correo]', promise: 'Respuesta en un día hábil' },
+    recent: {
+      title: 'Grupos recientes',
+      items: [
+        { name: 'PCMA Customer Advisory Summit', date: 'nov 2026', size: '[asistentes]' },
+        { name: 'AFEET', date: 'sept 2026', size: '[asistentes]' },
+        { name: 'Congreso de Guías de Turistas', date: '2026', size: '[asistentes]' }
+      ],
+      more: 'Lo que dicen los organizadores',
+      status: 'Cifras y testimonios pendientes de autorización'
+    },
     testi: {
       title: 'Quién ya vino',
       items: [
@@ -87,10 +112,11 @@ var COPY = {
     grupo: {
       q: '¿Funciona para mi grupo?',
       lead: 'De 20 a 300, perfecto. Hasta 800, con nuestro apoyo.',
+      ask: 'Pedir propuesta',
       sizes: [
-        { range: '20–60', title: 'Consejos y retiros', text: 'Hoteles boutique o sala privada.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-consejo-Thompson-Zihuatanejo-ES.pdf', itinLabel: 'Itinerario de muestra: consejo de la CDMX en Thompson Zihuatanejo · PDF' },
-        { range: '100–300', title: 'Lo que mejor hacemos', text: 'Convenciones, incentivos y reuniones de empresa.', tone: 'best', itin: 'itineraries/Itinerario-muestra-incentivo-Calgary-Las-Brisas-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: incentivo desde Calgary en Las Brisas Ixtapa · PDF' },
-        { range: '300–800', title: 'Con nuestro apoyo', text: 'Varios hoteles y el salón más grande.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-congreso-medico-Azul-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: congreso médico en Azul Ixtapa · PDF' }
+        { range: '20–60', form: '20–60', title: 'Consejos y retiros', text: 'Hoteles boutique o sala privada.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-consejo-Thompson-Zihuatanejo-ES.pdf', itinLabel: 'Itinerario de muestra: consejo de la CDMX en Thompson Zihuatanejo · PDF' },
+        { range: '100–300', form: '100–300', title: 'Lo que mejor hacemos', text: 'Convenciones, incentivos y reuniones de empresa.', tone: 'best', itin: 'itineraries/Itinerario-muestra-incentivo-Calgary-Las-Brisas-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: incentivo desde Calgary en Las Brisas Ixtapa · PDF' },
+        { range: '300–800', form: '301–800', title: 'Con nuestro apoyo', text: 'Varios hoteles y el salón más grande.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-congreso-medico-Azul-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: congreso médico en Azul Ixtapa · PDF' }
       ],
       zihua: { name: 'Zihuatanejo', text: 'Pueblo Mágico: el Paseo del Pescador, el mercado y la bahía.' },
       ixtapa: { name: 'Ixtapa', text: 'Hoteles frente al mar, salones, golf y marina.' },
@@ -100,32 +126,33 @@ var COPY = {
       q: '¿Cuándo venir?',
       lead: 'Seco de noviembre a mayo. Lluvias por la tarde de junio a octubre.',
       rain: 'Días con lluvia al mes',
-      hotels: 'Hoteles',
-      bands: { book: 'Reserva ya', space: 'Espacio' },
+      rainShort: 'días',
       months: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
+      bands: { book: 'Reserva ya', space: 'Espacio' },
+      bandLegend: 'Reserva ya: diciembre a mayo · Espacio para grupos: junio a noviembre',
       groups: 'Más espacio para grupos: de junio a noviembre.',
       storm: 'Junio a octubre: plan bajo techo para todo evento al aire libre. Huracanes: 15 may–30 nov.',
       src: 'Promedio; de junio a octubre, punto medio del rango · Perfil climático · Disponibilidad: guía de la OCV'
     },
     llegar: {
       q: '¿Cómo llega mi gente?',
-      lead: '4 de cada 5 huéspedes mexicanos llegan por carretera.',
-      leadSrc: 'AFAC y Datatur, 2025',
+      lead: 'De 3.5 a 8 horas por carretera desde Michoacán, el Bajío, Guadalajara y la Ciudad de México.',
+      leadSrc: 'Tiempos de manejo, no de autobús',
       roadTitle: 'Por carretera',
       roads: [
         { city: 'Morelia', time: '3.5–4 h', hours: 3.75 }, { city: 'León', time: '5–5.5 h', hours: 5.25 },
         { city: 'Querétaro', time: '6 h', hours: 6 }, { city: 'Guadalajara', time: '≈ 6 h', hours: 6 },
         { city: 'CDMX', time: '7–8 h', hours: 7.5 }
       ],
-      coach: 'Rutas y operadores de autobús para grupos · contactos 24 h',
+      coach: 'Tiempos de manejo. Los de autobús se confirman con cada operador · rutas, operadores para grupos y contactos 24 h',
       airTitle: 'Por avión',
       airs: [
-        { city: 'CDMX', time: '50–60 min', note: 'Varias aerolíneas · todo el año' },
-        { city: 'Guadalajara', time: '≈ 1 h', note: 'Volaris · 4 por semana' },
-        { city: 'Los Ángeles', time: '≈ 3 h 45 min', note: 'Alaska · 6 por semana' },
-        { city: 'Dallas', time: '≈ 3 h', note: 'American · 6 por semana' },
-        { city: 'Houston', time: '≈ 2 h 45 min', note: 'United · 4 por semana' },
-        { city: 'Calgary', time: '≈ 5 h 25 min', note: 'WestJet · 4 por semana' }
+        { city: 'CDMX', time: '50–60 min', hours: 0.92, note: 'Varias aerolíneas · todo el año' },
+        { city: 'Guadalajara', time: '≈ 1 h', hours: 1, note: 'Volaris · 4 por semana' },
+        { city: 'Los Ángeles', time: '≈ 3 h 45 min', hours: 3.75, note: 'Alaska · 6 por semana' },
+        { city: 'Dallas', time: '≈ 3 h', hours: 3, note: 'American · 6 por semana' },
+        { city: 'Houston', time: '≈ 2 h 45 min', hours: 2.75, note: 'United · 4 por semana' },
+        { city: 'Calgary', time: '≈ 5 h 25 min', hours: 5.42, note: 'WestJet · 4 por semana' }
       ],
       airNote: 'Vuelos sin escalas. Frecuencias de invierno 2026–27; las rutas internacionales son de temporada. Por confirmar con OMA y aerolíneas.',
       modeLabel: 'Ver tiempos de viaje'
@@ -145,15 +172,23 @@ var COPY = {
     },
     sedes: {
       q: '¿Dónde sesionamos?',
-      lead: 'Cada sede en la misma ficha, en orden alfabético.',
-      note: 'Datos publicados por cada recinto, sin inspección. Capacidades máximas.',
+      lead: 'Cada sede con las mismas cifras, en orden alfabético.',
+      note: 'Datos publicados por cada recinto, sin inspección. Capacidades máximas. «—» = el recinto no lo publica.',
+      figs: ['habitaciones', 'm², salón cerrado más grande', 'máx. en auditorio', 'máx. en banquete'],
+      tableBtn: 'Ver salones',
+      tableCols: ['Espacio', 'm²', 'Capacidad máxima'],
       venues: [
-        { img: IMG["a48dc6b6068ccfc1e64071d3a443aaae"], imgAlt: 'Azul Ixtapa', name: 'Azul Ixtapa', zone: 'Ixtapa', n1: '1,790.75 m²', l1: 'salón principal', n2: '2,400', l2: 'en auditorio', rooms: '≈ 723 habitaciones, 2 hoteles', sheet: 'sheets/Muestra-ficha-de-sede-Azul-Ixtapa-ES.pdf' },
-        { img: IMG["d98dd333cf9051f18eeae15aa1df4be0"], imgAlt: 'El Partenón', name: 'El Partenón', zone: 'Zihuatanejo', n1: '500', l1: 'personas', n2: 'Foro', l2: 'al aire libre', rooms: 'Recinto municipal, sin hospedaje' },
-        { img: IMG["a29b8c097b354e6e15cc981ea49c7f79"], imgAlt: 'Las Brisas Ixtapa', name: 'Las Brisas Ixtapa', zone: 'Ixtapa', n1: '936 m²', l1: 'salón principal', n2: '1,100', l2: 'en auditorio', rooms: '416 habitaciones' },
-        { img: IMG["692c6d40c4b0ff3cc0638b876cdbe4c8"], imgAlt: 'Thompson Zihuatanejo', name: 'Thompson Zihuatanejo', zone: 'Zihuatanejo', n1: '12', l1: 'sala de consejo', n2: '300', l2: 'en la playa', rooms: '56 habitaciones' }
+        { img: IMG.azul, imgAlt: 'Azul Ixtapa: torre del hotel frente a la alberca', name: 'Azul Ixtapa', zone: 'Ixtapa', f: ['≈ 723', '1,790.75', '2,400', '1,300'], roomsFlag: true, line: 'Dos hoteles y su centro de convenciones.',
+          rooms: [['Centro de Convenciones, completo', '1,790.75', '2,400 auditorio · 1,300 banquete · 1,900 coctel'], ['Salón Zeus', '735.15', '836 auditorio · 600 banquete'], ['Seis salones (Tritón a Cronos), cada uno', '177.62', '180 auditorio · 130 banquete'], ['Gran Salón Ixtapa, completo', '500', '650 auditorio · 360 banquete'], ['Forum (al aire libre)', '—', '750 banquete · 800 coctel'], ['Campo de fútbol (al aire libre)', '—', '1,800 banquete · 2,500 coctel']],
+          sheet: 'sheets/Muestra-ficha-de-sede-Azul-Ixtapa-ES.pdf' },
+        { img: IMG.partenon, imgAlt: 'El Partenón de Zihuatanejo: foro con gradas', name: 'El Partenón', zone: 'Zihuatanejo', f: ['—', '—', '500', '—'], line: 'Foro municipal al aire libre, sin hospedaje.',
+          rooms: [['Foro con gradas (al aire libre)', '—', '500 personas (aforo publicado)']] },
+        { img: IMG.brisas, imgAlt: 'Las Brisas Ixtapa: sesión en un salón del hotel', name: 'Las Brisas Ixtapa', zone: 'Ixtapa', f: ['416', '936', '1,100', '800'], line: 'Patio Los Espejos al aire libre: hasta 750.',
+          rooms: [['Salón Vistahermosa', '936', '1,100 auditorio · 800 banquete'], ['Salón Mirador I', '324', '360 auditorio · 270 banquete'], ['Patio Solarium (al aire libre)', '305', '400'], ['Patio Los Espejos (al aire libre)', '1,327', '750']] },
+        { img: IMG.thompson, imgAlt: 'Thompson Zihuatanejo: alberca y edificio frente a Playa La Ropa', name: 'Thompson Zihuatanejo', zone: 'Zihuatanejo', f: ['≈ 56', '—', '—', '—'], roomsFlag: true, line: 'Sala de consejo para 12 y hasta 300 en la playa.',
+          rooms: [['The Boardroom', '23', '12 (sala de consejo)'], ['Main Meeting Room (palapa, al aire libre)', '68', '50'], ['Restaurante Ceniza', '148', '54–70'], ['Restaurante HAO', '520', '200'], ['Ceniza Beach (playa)', '650', '300']] }
       ],
-      plan: 'Plano PDF · próximamente',
+      plan: 'Ficha de sede y plano · próximamente',
       sheetLabel: 'Ficha de sede y plano · PDF (muestra)',
       more: 'Más sedes conforme cada hotel entregue su ficha.'
     },
@@ -174,7 +209,6 @@ var COPY = {
         { title: 'Mezcal Cupreata', text: 'Cata del mezcal de Guerrero.' },
         { title: 'Golf para ganadores', text: 'Palma Real o Marina Ixtapa.' }
       ],
-      photo: 'Foto por comisionar: cena del grupo en la playa',
       status: 'Fichas operativas en preparación'
     },
     apoyo: {
@@ -182,14 +216,45 @@ var COPY = {
       lead: 'Una sola persona, de la primera llamada a la propuesta.',
       does: ['Tu solicitud llega a todos los hoteles que cumplen con tu tamaño y fechas.', 'Coordinamos tu visita de inspección.', 'Te conectamos con DMC y organizadores locales.'],
       promise: 'Acuse en 1 día hábil · propuesta en 3',
+      contact: {
+        title: 'Tu contacto', name: '[Nombre del responsable]', role: '[Cargo] · OCV Ixtapa-Zihuatanejo',
+        wa: 'Escribir por WhatsApp', email: '[correo]', phone: 'WhatsApp [número por confirmar]',
+        promise: 'Respuesta en un día hábil'
+      },
+      waText: 'Hola, quiero cotizar un evento en Ixtapa-Zihuatanejo para ___ personas en ___ (mes).',
+      waFab: 'WhatsApp',
+      faq: {
+        title: 'Preguntas de organizadores',
+        items: [
+          { q: '¿Cuál es el salón más grande del destino?', a: 'El Centro de Convenciones de Azul Ixtapa: 1,790.75 m², hasta 2,400 personas en auditorio y 1,300 en banquete.', src: 'Dato del recinto, 2026' },
+          { q: '¿Cuántas habitaciones de hotel hay?', a: 'Cerca de 6,800 en los hoteles que reportan a Datatur.', src: 'Datatur, 2024' },
+          { q: '¿Cuánto se tarda en llegar por carretera?', a: 'Desde Morelia, de 3.5 a 4 horas; desde León, de 5 a 5.5; desde Querétaro y Guadalajara, unas 6; desde la Ciudad de México, de 7 a 8. Son tiempos de manejo: los de autobús se confirman con cada operador.', src: 'Tiempos de manejo' },
+          { q: '¿Hay vuelos directos?', a: 'Sí, desde la Ciudad de México y Guadalajara, y de temporada desde Los Ángeles, Dallas, Houston y Calgary, sobre todo de noviembre a abril.', src: 'Horarios publicados, invierno 2026–27', flagged: true },
+          { q: '¿Qué diferencia hay entre Ixtapa y Zihuatanejo?', a: 'Ixtapa es la zona hotelera planeada: hoteles frente al mar, salones, golf y marina. Zihuatanejo es el pueblo de pescadores, Pueblo Mágico desde 2023: el Paseo del Pescador, el mercado y la bahía.', src: 'Pueblo Mágico: Sectur, 26 jun 2023' },
+          { q: '¿Cuándo llueve?', a: 'Casi nada de noviembre a mayo. De junio a octubre llueve de 7 a 18 días al mes, sobre todo por la tarde; septiembre es el mes más lluvioso. La temporada de huracanes va del 15 de mayo al 30 de noviembre.', src: 'Perfil climático' },
+          { q: '¿Cuándo hay más espacio para grupos?', a: 'De junio a noviembre. De diciembre a mayo conviene reservar con anticipación.', src: 'Guía de la OCV' },
+          { q: '¿Necesito un plan bajo techo?', a: 'Sí: de junio a octubre, para todo evento al aire libre.', src: 'Perfil climático' },
+          { q: '¿Qué dicen los avisos de viaje de Estados Unidos y Canadá?', a: 'Canadá exceptúa Ixtapa y Zihuatanejo cuando se llega por avión; Estados Unidos mantiene todo Guerrero en nivel 4. Enlaces y fechas en', linkText: '«¿Vienes de Estados Unidos o Canadá?»', src: 'Revisados el 10 dic 2026', link: '#eeuu-canada' },
+          { q: '¿A quién le llega mi solicitud y cuándo me responden?', a: 'A todos los hoteles que cumplen con tu tamaño y fechas, sin preferencias. Acuse en un día hábil y propuesta en tres.', src: 'Regla de la OCV' }
+        ]
+      },
       form: {
         title: 'Cuéntanos de tu evento',
+        required: '* Obligatorio',
         org: 'Organización', name: 'Nombre y cargo', email: 'Correo', phone: 'WhatsApp',
-        type: 'Tipo de evento', types: ['Corporativo', 'Incentivo', 'Asociación o congreso', 'Gobierno', 'Otro'],
-        origin: 'Ciudad y estado de origen', dates: 'Fechas tentativas', attendees: 'Asistentes',
+        type: 'Tipo de evento', typePick: 'Elige una opción', types: ['Corporativo', 'Incentivo', 'Asociación o congreso', 'Gobierno', 'Otro'],
+        other: '¿Qué tipo de evento?',
+        origin: 'Ciudad y estado de origen',
+        size: 'Tamaño del grupo', sizePick: 'Elige un rango',
+        attendees: 'Asistentes (número aproximado)',
+        month: 'Mes', monthPick: 'Mes', year: 'Año', yearPick: 'Año', flexible: 'Mis fechas son flexibles',
         rooms: 'Habitaciones (noche pico)', nights: 'Noches', space: 'Salones que necesitas', source: '¿Cómo supiste de nosotros?',
+        honeypot: 'No llenes este campo',
         consent: 'Acepto que la OCV comparta mi solicitud con hoteles y DMC participantes.',
-        submit: 'Enviar', sent: 'Prototipo: en el sitio real, tu solicitud entra al registro de la OCV y recibes acuse en un día hábil.'
+        privacy: 'Aviso de privacidad: por publicar',
+        submit: 'Enviar',
+        sentTitle: 'Gracias, recibimos tu solicitud.',
+        sent: 'Prototipo: en el sitio real, tu solicitud entra al registro de la OCV y te llega una copia por correo. Tu contacto te escribe en un día hábil y la propuesta llega en tres.'
       }
     },
     photos: {
@@ -199,29 +264,32 @@ var COPY = {
       partenon: 'El Partenón al atardecer',
       cena: 'Cena del grupo',
       ballet: 'Ballet folclórico durante la cena',
-      credit: 'Fotos: PCMA CAS, nov 2026, y hoteles · permiso de uso y crédito por confirmar',
-      noPhoto: 'Foto por recibir del hotel'
+      credit: 'Fotos: PCMA CAS, nov 2026, y hoteles · permiso de uso y crédito por confirmar'
     },
-    footer: { official: 'Sitio oficial de la OCV Ixtapa-Zihuatanejo · [URL oficial por confirmar]', data: 'Datos verificados al 19 nov 2026 · Fuentes', photos: 'Fotos y arte: creadores locales, con crédito y pago' },
-    mapAlt: 'Esquema: Ixtapa y Zihuatanejo a unos 7 km, entre la selva y el mar'
+    footer: { official: 'Sitio oficial de la OCV Ixtapa-Zihuatanejo · [URL oficial por confirmar]', contact: 'Tu contacto: [Nombre del responsable] · WhatsApp [número] · [correo]', data: 'Datos verificados al 19 nov 2026 · Fuentes' }
   },
   en: {
     draft: 'SAMPLE PROTOTYPE for OCV review · Do not publish · "To confirm" = not yet verified',
     brandTop: 'Ixtapa · Zihuatanejo',
     brandSub: 'Official meetings guide',
     nav: [
-      { id: 'inicio', label: 'Home' }, { id: 'grupo', label: 'Your group' }, { id: 'llegar', label: 'Getting here' },
+      { id: 'inicio', label: 'Home' }, { id: 'grupo', label: 'Group and dates' }, { id: 'llegar', label: 'Getting here' },
       { id: 'sedes', label: 'Venues' }, { id: 'experiencias', label: 'Experiences' }, { id: 'apoyo', label: 'Support' }
     ],
+    navLabel: 'Sections',
+    menu: 'Menu',
+    menuClose: 'Close menu',
     cta: 'Tell us about your event',
+    ctaShort: 'Enquire',
+    langOther: 'ES',
+    langOtherName: 'Español',
     factsheet: 'Fact sheet',
     factsheetUrl: 'fact-sheet/Meetings-fact-sheet-Ixtapa-Zihuatanejo-EN.pdf',
     flag: 'To confirm',
     hero: {
       umbrella: 'One trip. Two paradises.',
       promiseA: 'Authentically Mexican.',
-      promiseB: 'Exclusivity for inspiration.',
-      photo: 'Photo to commission: Zihuatanejo bay at dawn'
+      promiseB: 'Exclusivity for inspiration.'
     },
     why: {
       title: 'Why Ixtapa-Zihuatanejo?',
@@ -232,11 +300,20 @@ var COPY = {
       ]
     },
     proofs: [
-      { num: '1,790.75 m²', label: 'largest hall · 2,400 theatre-style', src: 'Venue-reported, 2026', flagged: false, icon: 'hall' },
-      { num: '≈ 6,800', label: 'hotel rooms', src: 'Datatur, 2024', flagged: false, icon: 'bed' },
-      { num: '10', label: 'daily Mexico flights', src: 'To confirm with OMA and airlines', flagged: true, icon: 'plane' }
+      { num: '1,790.75 m²', label: 'largest hall · 2,400 theatre-style', src: 'Venue-reported, 2026', flagged: false },
+      { num: '≈ 6,800', label: 'hotel rooms', src: 'Datatur, 2024', flagged: false },
+      { num: '349,874', label: 'air arrivals in 2025 · domestic +19.1%', src: 'AFAC, 2025', flagged: false }
     ],
-    contact: { title: 'Your contact', name: '[Name of the lead]', line: 'WhatsApp [number] · [email]', promise: 'Reply within one working day' },
+    recent: {
+      title: 'Recent groups',
+      items: [
+        { name: 'PCMA Customer Advisory Summit', date: 'Nov 2026', size: '[attendees]' },
+        { name: 'AFEET', date: 'Sept 2026', size: '[attendees]' },
+        { name: 'Tour Guides Congress', date: '2026', size: '[attendees]' }
+      ],
+      more: 'What organisers say',
+      status: 'Numbers and testimonials awaiting approval'
+    },
     testi: {
       title: 'Who has already come',
       items: [
@@ -248,10 +325,11 @@ var COPY = {
     grupo: {
       q: 'Is it right for my group?',
       lead: '20 to 300, perfect. Up to 800, with our support.',
+      ask: 'Request a proposal',
       sizes: [
-        { range: '20–60', title: 'Boards and retreats', text: 'Boutique hotels or a private room.', tone: 'ok', itin: 'itineraries/Sample-itinerary-board-retreat-Thompson-Zihuatanejo-EN.pdf', itinLabel: 'Sample itinerary: Mexico City board at Thompson Zihuatanejo · PDF' },
-        { range: '100–300', title: 'What we do best', text: 'Conferences, incentives and company meetings.', tone: 'best', itin: 'itineraries/Sample-itinerary-incentive-Calgary-Las-Brisas-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: Calgary incentive at Las Brisas Ixtapa · PDF' },
-        { range: '300–800', title: 'With our support', text: 'Several hotels and the largest hall.', tone: 'ok', itin: 'itineraries/Sample-itinerary-medical-congress-Azul-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: medical congress at Azul Ixtapa · PDF' }
+        { range: '20–60', form: '20–60', title: 'Boards and retreats', text: 'Boutique hotels or a private room.', tone: 'ok', itin: 'itineraries/Sample-itinerary-board-retreat-Thompson-Zihuatanejo-EN.pdf', itinLabel: 'Sample itinerary: Mexico City board at Thompson Zihuatanejo · PDF' },
+        { range: '100–300', form: '100–300', title: 'What we do best', text: 'Conferences, incentives and company meetings.', tone: 'best', itin: 'itineraries/Sample-itinerary-incentive-Calgary-Las-Brisas-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: Calgary incentive at Las Brisas Ixtapa · PDF' },
+        { range: '300–800', form: '301–800', title: 'With our support', text: 'Several hotels and the largest hall.', tone: 'ok', itin: 'itineraries/Sample-itinerary-medical-congress-Azul-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: medical congress at Azul Ixtapa · PDF' }
       ],
       zihua: { name: 'Zihuatanejo', text: 'Pueblo Mágico: the Paseo del Pescador, the market and the bay.' },
       ixtapa: { name: 'Ixtapa', text: 'Beachfront hotels, meeting rooms, golf and a marina.' },
@@ -261,32 +339,33 @@ var COPY = {
       q: 'When to come?',
       lead: 'Dry November to May. Afternoon rain June to October.',
       rain: 'Days of rain per month',
-      hotels: 'Hotels',
-      bands: { book: 'Book Now', space: 'Space' },
+      rainShort: 'days',
       months: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
+      bands: { book: 'Book Now', space: 'Space' },
+      bandLegend: 'Book Now: December to May · Space for groups: June to November',
       groups: 'Most space for groups: June through November.',
       storm: 'June to October: an indoor plan for every outdoor event. Hurricanes: 15 May–30 Nov.',
       src: 'Average; June to October, midpoint of the range · Weather profile · Availability: OCV guidance'
     },
     llegar: {
       q: 'How do my people get here?',
-      lead: '4 in 5 Mexican hotel guests arrive by road.',
-      leadSrc: 'AFAC and Datatur, 2025',
+      lead: '3.5 to 8 hours by road from Michoacán, the Bajío, Guadalajara and Mexico City.',
+      leadSrc: 'Drive times, not coach times',
       roadTitle: 'By road',
       roads: [
         { city: 'Morelia', time: '3.5–4 h', hours: 3.75 }, { city: 'León', time: '5–5.5 h', hours: 5.25 },
         { city: 'Querétaro', time: '6 h', hours: 6 }, { city: 'Guadalajara', time: '≈ 6 h', hours: 6 },
         { city: 'Mexico City', time: '7–8 h', hours: 7.5 }
       ],
-      coach: 'Coach routes and group operators · 24-hour contacts',
+      coach: 'Drive times. Coach times are confirmed with each operator · group routes, operators and 24-hour contacts',
       airTitle: 'By air',
       airs: [
-        { city: 'Mexico City', time: '50–60 min', note: 'Several airlines · year-round' },
-        { city: 'Guadalajara', time: '≈ 1 h', note: 'Volaris · 4 a week' },
-        { city: 'Los Angeles', time: '≈ 3 h 45 min', note: 'Alaska · 6 a week' },
-        { city: 'Dallas', time: '≈ 3 h', note: 'American · 6 a week' },
-        { city: 'Houston', time: '≈ 2 h 45 min', note: 'United · 4 a week' },
-        { city: 'Calgary', time: '≈ 5 h 25 min', note: 'WestJet · 4 a week' }
+        { city: 'Mexico City', time: '50–60 min', hours: 0.92, note: 'Several airlines · year-round' },
+        { city: 'Guadalajara', time: '≈ 1 h', hours: 1, note: 'Volaris · 4 a week' },
+        { city: 'Los Angeles', time: '≈ 3 h 45 min', hours: 3.75, note: 'Alaska · 6 a week' },
+        { city: 'Dallas', time: '≈ 3 h', hours: 3, note: 'American · 6 a week' },
+        { city: 'Houston', time: '≈ 2 h 45 min', hours: 2.75, note: 'United · 4 a week' },
+        { city: 'Calgary', time: '≈ 5 h 25 min', hours: 5.42, note: 'WestJet · 4 a week' }
       ],
       airNote: 'Nonstop flights. Winter 2026–27 frequencies; international routes are seasonal. To confirm with OMA and airlines.',
       modeLabel: 'Show travel times'
@@ -306,15 +385,23 @@ var COPY = {
     },
     sedes: {
       q: 'Where do we meet?',
-      lead: 'Every venue on the same sheet, in alphabetical order.',
-      note: 'Figures published by each venue, not inspected. Maximum capacities.',
+      lead: 'Every venue with the same figures, in alphabetical order.',
+      note: 'Figures published by each venue, not inspected. Maximum capacities. "—" = not published by the venue.',
+      figs: ['guest rooms', 'm², largest indoor room', 'max theatre-style', 'max banquet'],
+      tableBtn: 'See the rooms',
+      tableCols: ['Space', 'm²', 'Maximum capacity'],
       venues: [
-        { img: IMG["a48dc6b6068ccfc1e64071d3a443aaae"], imgAlt: 'Azul Ixtapa', name: 'Azul Ixtapa', zone: 'Ixtapa', n1: '1,790.75 m²', l1: 'main hall', n2: '2,400', l2: 'theatre-style', rooms: '≈ 723 rooms, 2 hotels', sheet: 'sheets/Sample-venue-sheet-Azul-Ixtapa-EN.pdf' },
-        { img: IMG["d98dd333cf9051f18eeae15aa1df4be0"], imgAlt: 'El Partenón', name: 'El Partenón', zone: 'Zihuatanejo', n1: '500', l1: 'people', n2: 'Forum', l2: 'open-air', rooms: 'Municipal venue, no rooms' },
-        { img: IMG["a29b8c097b354e6e15cc981ea49c7f79"], imgAlt: 'Las Brisas Ixtapa', name: 'Las Brisas Ixtapa', zone: 'Ixtapa', n1: '936 m²', l1: 'main hall', n2: '1,100', l2: 'theatre-style', rooms: '416 rooms' },
-        { img: IMG["692c6d40c4b0ff3cc0638b876cdbe4c8"], imgAlt: 'Thompson Zihuatanejo', name: 'Thompson Zihuatanejo', zone: 'Zihuatanejo', n1: '12', l1: 'boardroom', n2: '300', l2: 'on the beach', rooms: '56 rooms' }
+        { img: IMG.azul, imgAlt: 'Azul Ixtapa: hotel tower above the pool', name: 'Azul Ixtapa', zone: 'Ixtapa', f: ['≈ 723', '1,790.75', '2,400', '1,300'], roomsFlag: true, line: 'Two hotels and their convention center.',
+          rooms: [['Convention Center, full', '1,790.75', '2,400 theatre · 1,300 banquet · 1,900 reception'], ['Zeus room', '735.15', '836 theatre · 600 banquet'], ['Six rooms (Tritón to Cronos), each', '177.62', '180 theatre · 130 banquet'], ['Gran Salón Ixtapa, full', '500', '650 theatre · 360 banquet'], ['Forum (open-air)', '—', '750 banquet · 800 reception'], ['Football field (open-air)', '—', '1,800 banquet · 2,500 reception']],
+          sheet: 'sheets/Sample-venue-sheet-Azul-Ixtapa-EN.pdf' },
+        { img: IMG.partenon, imgAlt: 'El Partenón in Zihuatanejo: forum with tiered seating', name: 'El Partenón', zone: 'Zihuatanejo', f: ['—', '—', '500', '—'], line: 'Open-air municipal forum, no guest rooms.',
+          rooms: [['Forum with tiered seating (open-air)', '—', '500 people (published capacity)']] },
+        { img: IMG.brisas, imgAlt: 'Las Brisas Ixtapa: a session in a hotel meeting room', name: 'Las Brisas Ixtapa', zone: 'Ixtapa', f: ['416', '936', '1,100', '800'], line: 'Patio Los Espejos, open-air: up to 750.',
+          rooms: [['Vistahermosa room', '936', '1,100 theatre · 800 banquet'], ['Mirador I room', '324', '360 theatre · 270 banquet'], ['Patio Solarium (open-air)', '305', '400'], ['Patio Los Espejos (open-air)', '1,327', '750']] },
+        { img: IMG.thompson, imgAlt: 'Thompson Zihuatanejo: pool and building above Playa La Ropa', name: 'Thompson Zihuatanejo', zone: 'Zihuatanejo', f: ['≈ 56', '—', '—', '—'], roomsFlag: true, line: 'A boardroom for 12 and up to 300 on the beach.',
+          rooms: [['The Boardroom', '23', '12 (boardroom)'], ['Main Meeting Room (palapa, open-air)', '68', '50'], ['Ceniza Restaurant', '148', '54–70'], ['HAO Restaurant', '520', '200'], ['Ceniza Beach', '650', '300']] }
       ],
-      plan: 'Floor plan PDF · soon',
+      plan: 'Venue sheet and floor plan · coming',
       sheetLabel: 'Venue sheet and floor plan · PDF (sample)',
       more: 'More venues as each hotel returns its sheet.'
     },
@@ -335,7 +422,6 @@ var COPY = {
         { title: 'Cupreata mezcal', text: 'A tasting of Guerrero’s mezcal.' },
         { title: 'Golf for top performers', text: 'Palma Real or Marina Ixtapa.' }
       ],
-      photo: 'Photo to commission: group dinner on the beach',
       status: 'Operating sheets in progress'
     },
     apoyo: {
@@ -343,14 +429,45 @@ var COPY = {
       lead: 'One person, from first call to proposal.',
       does: ['Your request reaches every hotel that fits your size and dates.', 'We arrange your site inspection.', 'We connect you with local DMCs and organisers.'],
       promise: 'Acknowledged in 1 working day · proposal in 3',
+      contact: {
+        title: 'Your contact', name: '[Name of the lead]', role: '[Title] · Ixtapa-Zihuatanejo OCV',
+        wa: 'Message on WhatsApp', email: '[email]', phone: 'WhatsApp [number to confirm]',
+        promise: 'Reply within one working day'
+      },
+      waText: 'Hi, I would like a proposal for an event in Ixtapa-Zihuatanejo for ___ people in ___ (month).',
+      waFab: 'WhatsApp',
+      faq: {
+        title: 'Planner questions',
+        items: [
+          { q: 'What is the largest meeting room?', a: 'The Azul Ixtapa Convention Center: 1,790.75 m², up to 2,400 theatre-style and 1,300 banquet.', src: 'Venue-reported, 2026' },
+          { q: 'How many hotel rooms are there?', a: 'About 6,800 in the hotels that report to Datatur.', src: 'Datatur, 2024' },
+          { q: 'How long is the drive?', a: 'From Morelia, 3.5 to 4 hours; from León, 5 to 5.5; from Querétaro and Guadalajara, about 6; from Mexico City, 7 to 8. These are drive times: coach times are confirmed with each operator.', src: 'Drive times' },
+          { q: 'Are there nonstop flights?', a: 'Yes, from Mexico City and Guadalajara, and seasonally from Los Angeles, Dallas, Houston and Calgary, mainly November to April.', src: 'Published schedules, winter 2026–27', flagged: true },
+          { q: 'How do Ixtapa and Zihuatanejo differ?', a: 'Ixtapa is the planned resort zone: beachfront hotels, meeting rooms, golf and a marina. Zihuatanejo is the fishing town, a Pueblo Mágico since 2023: the Paseo del Pescador, the market and the bay.', src: 'Pueblo Mágico: Sectur, 26 Jun 2023' },
+          { q: 'When does it rain?', a: 'Hardly at all from November to May. From June to October there are 7 to 18 days of rain a month, mostly in the afternoon; September is the wettest. Hurricane season runs from 15 May to 30 November.', src: 'Weather profile' },
+          { q: 'When is there most space for groups?', a: 'June to November. From December to May, book early.', src: 'OCV guidance' },
+          { q: 'Do I need an indoor backup?', a: 'Yes: from June to October, for every outdoor event.', src: 'Weather profile' },
+          { q: 'What do the U.S. and Canadian advisories say?', a: 'Canada excepts Ixtapa and Zihuatanejo when reached by air; the United States keeps all of Guerrero at Level 4. Links and dates under', linkText: '"Planning from the U.S. or Canada?"', src: 'Checked 10 Dec 2026', link: '#eeuu-canada' },
+          { q: 'Who receives my request, and when will I hear back?', a: 'Every hotel that fits your size and dates, with no favourites. Acknowledgement within one working day, proposal within three.', src: 'OCV rule' }
+        ]
+      },
       form: {
         title: 'Tell us about your event',
+        required: '* Required',
         org: 'Organisation', name: 'Name and title', email: 'Email', phone: 'WhatsApp',
-        type: 'Type of event', types: ['Corporate', 'Incentive', 'Association or congress', 'Government', 'Other'],
-        origin: 'City and state of origin', dates: 'Tentative dates', attendees: 'Attendees',
+        type: 'Type of event', typePick: 'Choose one', types: ['Corporate', 'Incentive', 'Association or congress', 'Government', 'Other'],
+        other: 'What type of event?',
+        origin: 'City and state of origin',
+        size: 'Group size', sizePick: 'Choose a range',
+        attendees: 'Attendees (approximate number)',
+        month: 'Month', monthPick: 'Month', year: 'Year', yearPick: 'Year', flexible: 'My dates are flexible',
         rooms: 'Rooms (peak night)', nights: 'Nights', space: 'Meeting space needed', source: 'How did you hear about us?',
+        honeypot: 'Leave this field empty',
         consent: 'I agree that the OCV may share my request with participating hotels and DMCs.',
-        submit: 'Send', sent: 'Prototype: on the live site, your request goes into the OCV’s log and you are acknowledged within one working day.'
+        privacy: 'Privacy notice: to be published',
+        submit: 'Send',
+        sentTitle: 'Thank you, we have your request.',
+        sent: 'Prototype: on the live site, your request goes into the OCV’s log and you receive a copy by email. Your contact writes within one working day and the proposal follows within three.'
       }
     },
     photos: {
@@ -360,452 +477,189 @@ var COPY = {
       partenon: 'El Partenón at sunset',
       cena: 'Group dinner',
       ballet: 'Folk ballet during dinner',
-      credit: 'Photos: PCMA CAS, Nov 2026, and hotels · usage permission and credit to confirm',
-      noPhoto: 'Photo to come from the hotel'
+      credit: 'Photos: PCMA CAS, Nov 2026, and hotels · usage permission and credit to confirm'
     },
-    footer: { official: 'Official site of the Ixtapa-Zihuatanejo OCV · [official URL to confirm]', data: 'Figures verified as of 19 Nov 2026 · Sources', photos: 'Photos and art: local creators, credited and paid' },
-    mapAlt: 'Sketch: Ixtapa and Zihuatanejo about 7 km apart, between jungle and sea'
+    footer: { official: 'Official site of the Ixtapa-Zihuatanejo OCV · [official URL to confirm]', contact: 'Your contact: [Name of the lead] · WhatsApp [number] · [email]', data: 'Figures verified as of 19 Nov 2026 · Sources' }
   }
 };
 var RAIN = [1, 0, 0, 0, 2, 13, 12, 14, 17, 8, 2, 1];
 var BAND = ['book', 'book', 'book', 'book', 'book', 'space', 'space', 'space', 'space', 'space', 'space', 'book'];
-var OCC = [68.9, 65.1, 61.0, 66.2, 65.3, 55.5, 64.6, 63.1, 44.2, 51.9, 64.1, 69.1];
 
+// Responsive rules. Inline styles cannot hold media queries, so the parts that change on phones use classes.
+const SHEET = `
+a{color:#0B6E99}a:hover{color:#0F4D2C}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+input,select,textarea,button{font:inherit}
+input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #F8C24B;outline-offset:2px}
+.flag{display:inline-block;color:#8A4B00;font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.flag::before{content:"\\25B2\\00A0";font-size:9px}
+.on-dark .flag{color:#F8C24B}
+.on-dark .form .flag{color:#8A4B00}
+.hdr{position:sticky;top:0;z-index:20;background:#E8F7F3;border-bottom:2px solid #BFE6DE}
+.hdr-in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:10px 26px;line-height:1.2}
+.brand{text-decoration:none;color:#0F4D2C;display:flex;align-items:center;gap:10px;flex:0 0 auto;line-height:1.1}
+.brand-top{font-family:'Jost',sans-serif;font-weight:500;font-size:20px;line-height:1.1}
+.brand-sub{display:block;font-size:12px;font-weight:600;color:#2D5A52}
+.nav-d{display:flex;flex-wrap:wrap;gap:0 18px;flex:1 1 auto}
+.nav-d a{color:#062420;text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
+.tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+.lang-pair{display:flex;background:#fff;border:2px solid #0B6E99;border-radius:999px;padding:2px}
+.lang-pair button{border:0;border-radius:999px;font-weight:700;padding:9px 13px;min-width:44px;cursor:pointer;background:transparent;color:#0B6E99}
+.lang-pair button[aria-pressed="true"]{background:#0B6E99;color:#fff}
+.lang-one,.menu-btn{display:none}
+.cta{background:#0B6E99;color:#fff !important;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;white-space:nowrap}
+.cta-short{display:none}
+.nav-m{display:none}
+@media (max-width:1100px){
+ .nav-d{display:none}
+ .lang-pair{display:none}
+ .hdr-in{padding:8px 12px;gap:8px}
+ .brand{gap:8px}
+ .brand svg{width:30px;height:30px}
+ .brand-top{font-size:15px}
+ .brand-top .br{display:block}
+ .brand-sub{display:none}
+ .tools{gap:6px}
+ .lang-one{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:2px solid #0B6E99;border-radius:12px;background:#fff;color:#0B6E99;font-weight:700;cursor:pointer;padding:0 8px}
+ .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:12px;background:#0F4D2C;color:#fff;cursor:pointer}
+ .cta{padding:10px 14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+ .cta-long{display:none}
+ .cta-short{display:inline}
+ .nav-m.open{display:block;position:absolute;left:0;right:0;top:100%;background:#E8F7F3;border-bottom:2px solid #BFE6DE;box-shadow:0 12px 24px rgba(6,36,32,.12)}
+ .nav-m a{display:block;padding:14px 20px;color:#062420;text-decoration:none;font-weight:600;border-top:1px solid #CFEFEA}
+}
+@media (min-width:1101px) and (max-width:1240px){.nav-d{gap:0 14px}.nav-d a{font-size:15px}.cta{padding:12px 16px}}
+.recent{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:2px solid #BFE6DE;border-bottom:2px solid #BFE6DE}
+.recent li{list-style:none;padding:16px 18px 16px 0}
+.cal-list{display:none}
+.cal-band{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin-top:10px}
+.cal-band span{display:flex;align-items:center;justify-content:center;height:30px;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:visible}
+@media (max-width:640px){.cal-chart{display:none}.cal-list{display:block}}
+.cal-list li{list-style:none;display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #E1F1EE;font-size:15.5px}
+.trip{display:grid;grid-template-columns:minmax(120px,190px) 1fr minmax(110px,auto);align-items:center;gap:6px 18px;padding:12px 0;border-bottom:1px solid #D6EEE9}
+.trip-bar{height:12px;border-radius:999px;background:#E1F1EE;overflow:hidden}
+.trip-bar i{display:block;height:100%;border-radius:999px;background:#0B6E99}
+.trip-time{font-weight:800;font-size:22px;color:#0A5277;text-align:right;white-space:nowrap}
+@media (max-width:640px){.trip{grid-template-columns:1fr auto}.trip-bar{grid-column:1 / -1;grid-row:2}.trip-time{font-size:19px}}
+.venue-fig{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.venue details summary{cursor:pointer;font-weight:700;color:#0B6E99;font-size:14.5px;padding:6px 0;min-height:32px}
+.venue table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.venue th{text-align:left;font-weight:700;color:#2D5A52;border-bottom:2px solid #BFE6DE;padding:6px 6px 6px 0}
+.venue td{border-bottom:1px solid #E1F1EE;padding:6px 6px 6px 0;vertical-align:top}
+.venue td.n{text-align:right;white-space:nowrap}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 36px}
+.faq div{padding:16px 0;border-top:1px solid #2F6E4C}
+.faq h4{margin:0;font-size:17.5px;font-weight:700;color:#FFFFFF}
+.faq p{margin:6px 0 0;font-size:16px;color:#E8F5EC}
+.faq small{display:block;margin-top:6px;font-size:12.5px;color:#BFE6CF}
+.req{color:#B3261E;font-weight:700}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wa-fab{display:none}
+@media (max-width:1100px){.wa-fab{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:30;align-items:center;gap:8px;background:#1E7A46;color:#fff !important;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28)}}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+.faq summary{cursor:default}
+.strip figure{margin:0}
+@media (max-width:640px){
+ .sec{padding-top:48px !important;padding-bottom:48px !important}
+ .hero-in{min-height:500px !important;padding-top:64px !important;padding-bottom:90px !important}
+ .proof{display:grid !important;grid-template-columns:auto 1fr;gap:0 14px !important;padding:14px 16px !important;align-items:center}
+ .proof .pn{grid-row:1 / span 2;font-size:28px !important}
+ .proof .pl{font-size:15.5px !important;line-height:1.3}
+ .size-card{display:grid !important;grid-template-columns:88px 1fr;text-align:left !important;align-items:start !important;gap:4px 16px !important}
+ .size-card > *{grid-column:2;justify-self:start}
+ .size-card .size-badge{grid-column:1;grid-row:1 / span 4;width:88px !important;height:88px !important;box-shadow:none !important}
+ .size-card .size-badge span{font-size:20px !important}
+ .size-card span{max-width:none !important;margin-top:0 !important}
+ .venue-img{height:120px !important}
+ .strip{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px !important;padding-bottom:6px}
+ .strip figure{flex:0 0 78%;scroll-snap-align:start}
+ .strip img{aspect-ratio:16 / 10 !important}
+ .faq summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+ .faq summary::after{content:"+";font-size:24px;line-height:1;color:#F8C24B;font-weight:700}
+ .faq details[open] summary::after{content:"\\2212"}
+ .faq div{padding:12px 0}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;padding:22px 16px !important;gap:12px !important}
+ .form input:not([type=checkbox]),.form select{min-width:0;width:100%;box-sizing:border-box}
+ .places{gap:12px !important;margin-top:32px !important}
+ .places > div{padding:18px 20px !important}
+ .places h3{font-size:26px !important}
+ .places .dist{flex-direction:row !important}
+ .places .dist > div{width:72px !important;height:72px !important;font-size:15px !important}
+ .trip{padding:9px 0}
+ #eeuu-canada{padding:20px 16px !important}
+ .form > *{grid-column:1 / -1}
+ .form > .f-half{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+`;
 
-class OptionSelvaYMar extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { lang: window.__ixzLang || 'es', sent: false, mode: 'road' };
-  }
-  renderVals() {
-    var self = this;
-    var lang = this.state.lang;
-    var t = COPY[lang];
-    var on = 'background: #0A3D5C; color: #FFF9EE; border: 0; border-radius: 999px; font-weight: 600; padding: 9px 13px; min-width: 44px; cursor: pointer; font-family: inherit';
-    var off = 'background: transparent; color: #0A3D5C; border: 0; border-radius: 999px; font-weight: 600; padding: 9px 13px; min-width: 44px; cursor: pointer; font-family: inherit';
-    var air = this.state.mode === 'air';
-    var trips = air ? t.llegar.airs : t.llegar.roads;
-    var modeOn = 'background: #0A3D5C; color: #FFF9EE; border: 0; border-radius: 999px; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; padding: 11px 20px; min-height: 44px; cursor: pointer; font-family: inherit';
-    var modeOff = 'background: transparent; color: #0A3D5C; border: 0; border-radius: 999px; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; padding: 11px 20px; min-height: 44px; cursor: pointer; font-family: inherit';
-    var venues = t.sedes.venues.map(function (v) { return Object.assign({}, v, { noImg: !v.img }); });
-    var proofs = t.proofs.map(function (p) { return Object.assign({}, p, { isHall: p.icon === 'hall', isBed: p.icon === 'bed', isPlane: p.icon === 'plane' }); });
-    var sizes = t.grupo.sizes.map(function (s) {
-      var card = 'border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 6px; ';
-      var range = "font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1; ";
-      if (s.tone === 'best') { card += 'background: #0E7C86; color: #FFFFFF'; range += 'color: #FFFFFF'; }
-      else if (s.tone === 'no') { card += 'background: transparent; border: 1.5px dashed #6E8A7E; color: #1C3747'; range += 'color: #6E8A7E; text-decoration: line-through'; }
-      else { card += 'background: #FFF9EE; color: #0D2533'; range += 'color: #2F7D4F'; }
-      var itin = 'margin-top: auto; padding-top: 10px; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-decoration: underline; text-underline-offset: 3px; color: ' + (s.tone === 'best' ? '#FFFFFF' : '#0E7C86');
-      return Object.assign({}, s, { cardStyle: card, rangeStyle: range, itinStyle: itin });
-    });
-    var roads = t.llegar.roads.map(function (r) {
-      return Object.assign({}, r, { barStyle: 'height: 10px; border-radius: 999px; background: #2F7D4F; width: ' + Math.round(r.hours / 8 * 100) + '%' });
-    });
-    var months = t.cuando.months.map(function (m, i) {
-      var tone = BAND[i];
-      var chip = 'display: block; text-align: center; font-size: 11px; font-weight: 600; padding: 5px 0; border-radius: 999px; ';
-      if (tone === 'book') chip += 'background: #0A3D5C; color: #FFF9EE';
-      else chip += 'background: #9FE0C9; color: #062A40';
-      var wet = i >= 5 && i <= 9;
-      var h = Math.max(4, Math.round(RAIN[i] / 18 * 104));
-      return { m: m, rain: RAIN[i], band: t.cuando.bands[tone], chipStyle: chip,
-        barStyle: 'width: 62%; height: ' + h + 'px; border-radius: 999px 999px 4px 4px; background: ' + (wet ? '#0E7C86' : '#F2B95C') };
-    });
-    return {
-      t: t, venues: venues, proofs: proofs, sizes: sizes, roads: roads, months: months, sent: this.state.sent,
-      trips: trips, isAir: air, isRoad: !air, tripNote: air ? t.llegar.airNote : t.llegar.coach,
-      roadPressed: air ? 'false' : 'true', airPressed: air ? 'true' : 'false',
-      roadBtn: air ? modeOff : modeOn, airBtn: air ? modeOn : modeOff,
-      setRoad: function () { self.setState({ mode: 'road' }); },
-      setAir: function () { self.setState({ mode: 'air' }); },
-      esPressed: lang === 'es' ? 'true' : 'false', enPressed: lang === 'en' ? 'true' : 'false',
-      esStyle: lang === 'es' ? on : off, enStyle: lang === 'en' ? on : off,
-      setEs: function () { window.__ixzLang = 'es'; self.setState({ lang: 'es', sent: false }); },
-      setEn: function () { window.__ixzLang = 'en'; self.setState({ lang: 'en', sent: false }); },
-      submit: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ sent: true }); }
-    };
-  }
-  render() {
-    const V = this.renderVals();
-    return (<React.Fragment><style>{"\n\na{color:#0E7C86}a:hover{color:#0A3D5C}\nhtml{scroll-behavior:smooth}\ninput,select,textarea{font:inherit}\ninput:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #F07A54;outline-offset:2px}\n"}</style><div style={css("background: #F6EEDF; color: #0D2533; font-family: 'Outfit', system-ui, sans-serif; font-size: 18px; line-height: 1.55")}>
+// Planner questions show their answers on wider screens; on phones they open on tap (the text stays in the page).
+const WIDE = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(min-width: 641px)').matches : true;
 
-<div style={css("background: #062A40; color: #F6D9B8; font-size: 13px; text-align: center; padding: 7px 16px; letter-spacing: 0.02em")}>{V.t.draft}</div>
+function Flag({ t }) { return <span className="flag">{t.flag}</span>; }
 
-<header style={css("position: sticky; top: 0; z-index: 5; background: rgba(246, 238, 223, 0.96); border-bottom: 1px solid #DCCFB6")}>
-<div style={css("max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px")}>
-<a href="#inicio" style={css("text-decoration: none; color: #0A3D5C; display: flex; align-items: center; gap: 10px")}>
-<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><path d="M15 28 C15 18, 13 10, 6 3" fill="none" stroke="#2F7D4F" strokeWidth="2.2" strokeLinecap="round"></path><path d="M14 18 C9 17, 5 14, 3 10 C8 11, 11 13, 14 16 Z M14 12 C11 10, 9 7, 9 3 C12 6, 13 8, 14 11 Z M15 20 C20 18, 24 14, 26 9 C21 11, 18 14, 15 18 Z" fill="#2F7D4F"></path><path d="M2 26 C8 23, 12 29, 18 26 C22 24, 25 27, 28 25" fill="none" stroke="#0E7C86" strokeWidth="2.2" strokeLinecap="round"></path></svg>
-<span style={css("display: flex; flex-direction: column; line-height: 1.1")}><span style={css("font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 21px")}>{V.t.brandTop}</span><span style={css("font-size: 12px; color: #4A5E6A; letter-spacing: 0.04em")}>{V.t.brandSub}</span></span>
-</a>
-<nav aria-label="Secciones" style={css("display: flex; flex-wrap: wrap; gap: 0 18px; flex: 1 1 380px")}>
-{(V.t.nav || []).map((n, __i) => (<React.Fragment key={__i}><a href={`#${n.id}`} style={css("color: #0D2533; text-decoration: none; font-weight: 500; font-size: 16px; padding: 10px 0")}>{n.label}</a></React.Fragment>))}
-</nav>
-<div style={css("display: flex; align-items: center; gap: 10px")}>
-<div role="group" aria-label="Idioma / Language" style={css("display: flex; background: #E7DCC6; border-radius: 999px; padding: 3px")}>
-<button type="button" onClick={V.setEs} aria-pressed={V.esPressed} style={css(V.esStyle)}>ES</button>
-<button type="button" onClick={V.setEn} aria-pressed={V.enPressed} style={css(V.enStyle)}>EN</button>
-</div>
-<a href="#apoyo" style={css("background: #F07A54; color: #062A40; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px")}>{V.t.cta}</a>
-</div>
-</div>
-</header>
+function waLink(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
 
-<section id="inicio" style={css("position: relative; background: #0A3D5C; color: #FFF9EE; overflow: hidden")}>
-<img src={IMG["79f8e710af44852ff2c3a202ec021a6c"]} alt={V.t.photos.hero} style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%")} />
-<div aria-hidden="true" style={css("position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 46, 70, 0.94) 0%, rgba(8, 46, 70, 0.84) 36%, rgba(8, 46, 70, 0.35) 66%, rgba(8, 46, 70, 0.08) 100%)")}></div>
-<svg aria-hidden="true" width="100%" height="100%" style={css("position: absolute; inset: 0; pointer-events: none")}>
-<defs>
-<pattern id="fretC" width="88" height="48" patternUnits="userSpaceOnUse"><path d="M0 44 H10 V34 H20 V24 H30 V14 H40 V4 H78 V36 H52 V18 H64 V26" fill="none" stroke="#3A93BE" strokeWidth="5" strokeLinecap="square"></path></pattern>
-<linearGradient id="fadeC" x1="0" y1="0.5" x2="0.62" y2="0.35"><stop offset="0" stopColor="#FFFFFF" stopOpacity="0.6"></stop><stop offset="0.6" stopColor="#FFFFFF" stopOpacity="0.18"></stop><stop offset="1" stopColor="#FFFFFF" stopOpacity="0"></stop></linearGradient>
-<mask id="maskC"><rect width="100%" height="100%" fill="url(#fadeC)"></rect></mask>
-</defs>
-<rect width="100%" height="100%" fill="url(#fretC)" mask="url(#maskC)"></rect>
-</svg>
-<div style={css("position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; min-height: 640px; padding: 110px 24px 150px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between")}>
-<div style={css("flex: 0 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 28px")}>
-<p style={css("margin: 0; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; color: #F6C7A8")}>{V.t.hero.umbrella}</p>
-<h1 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(50px, 6.8vw, 100px); line-height: 1.02; letter-spacing: 0")}>{V.t.hero.promiseA}<span style={css("display: block; font-style: italic; color: #8FD8E8")}>{V.t.hero.promiseB}</span></h1>
-<div style={css("display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px")}>
-<a href={V.t.factsheetUrl} style={css("color: #FFF9EE; text-decoration: none; font-weight: 500; font-size: 18px; padding: 14px 26px; border-radius: 999px; border: 1.5px solid #8FD8E8; background: rgba(8, 46, 70, 0.35)")}>{V.t.factsheet} ↓</a>
-</div>
-</div>
-</div>
-<svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" style={css("position: absolute; z-index: 1; left: 0; bottom: -1px; display: block; width: 100%; height: 70px")}><path d="M0 46 C 240 86, 480 6, 720 42 C 960 78, 1200 10, 1440 44 L1440 80 L0 80 Z" fill="#F6EEDF"></path></svg>
-</section>
-
-<div style={css("max-width: 1240px; margin: 0 auto; padding: 24px 24px 64px")}>
-<div id="por-que" style={css("padding: 32px 0 44px")}>
-<h2 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; color: #0A3D5C")}>{V.t.why.title}</h2>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 32px; margin-top: 24px")}>
-{(V.t.why.items || []).map((w, __i) => (<React.Fragment key={__i}>
-<div style={css("border-top: 3px solid #2F7D4F; padding-top: 16px; display: flex; flex-direction: column; gap: 8px")}>
-<h3 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 26px; line-height: 1.15; color: #0A3D5C")}>{w.title}</h3>
-<p style={css("margin: 0; font-size: 17px; color: #1C3747")}>{w.text}</p>
-<span style={css("font-size: 13px; color: #4A5E6A; display: flex; gap: 8px; flex-wrap: wrap; align-items: center")}>{w.src}{w.flagged ? (<React.Fragment><span style={css("background: #FCE3D8; color: #8A3416; font-weight: 600; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px")}>{V.t.flag}</span></React.Fragment>) : null}</span>
-</div>
-</React.Fragment>))}
-</div>
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px")}>
-{(V.proofs || []).map((p, __i) => (<React.Fragment key={__i}>
-<div style={css("background: #FFF9EE; border-radius: 24px; padding: 24px; display: flex; gap: 16px; align-items: flex-start")}>
-<div aria-hidden="true" style={css("width: 52px; height: 52px; border-radius: 16px; background: #E4F0F5; display: flex; align-items: center; justify-content: center; flex: 0 0 auto")}>
-{p.isHall ? (<React.Fragment><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A3D5C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10 L12 4 L21 10"></path><path d="M5 10 V19 M9.5 10 V19 M14.5 10 V19 M19 10 V19 M3 19 H21"></path></svg></React.Fragment>) : null}
-{p.isBed ? (<React.Fragment><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A3D5C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 18 V7 M3 14 H21 V18 M21 14 V11 C21 9.5 20 9 18.5 9 H11 V14"></path><circle cx="7" cy="11" r="2"></circle></svg></React.Fragment>) : null}
-{p.isPlane ? (<React.Fragment><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A3D5C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10.5 13.5 L3 11 L4 9 L12 10 L17 5 C18 4 20 4 20 4 C20 4 20 6 19 7 L14 12 L15 20 L13 21 Z"></path></svg></React.Fragment>) : null}
-</div>
-<div style={css("display: flex; flex-direction: column; gap: 2px")}>
-<span style={css("font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 36px; line-height: 1.05; color: #0A3D5C")}>{p.num}</span>
-<span style={css("font-size: 16px")}>{p.label}</span>
-<span style={css("font-size: 13px; color: #4A5E6A; display: flex; gap: 8px; flex-wrap: wrap; align-items: center")}>{p.src}{p.flagged ? (<React.Fragment><span style={css("background: #FCE3D8; color: #8A3416; font-weight: 600; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px")}>{V.t.flag}</span></React.Fragment>) : null}</span>
-</div>
-</div>
-</React.Fragment>))}
-</div>
-<div style={css("display: flex; align-items: baseline; gap: 14px; margin-top: 48px; flex-wrap: wrap")}>
-<h2 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 28px; color: #0A3D5C")}>{V.t.testi.title}</h2>
-<span style={css("background: #FCE3D8; color: #8A3416; font-weight: 600; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px")}>{V.t.testi.status}</span>
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 18px")}>
-<figure style={css("margin: 0")}><img src={IMG["fa15092c826dffcb0c1508d0e20e9397"]} alt={V.t.photos.cas1} loading="lazy" style={css("display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px")} /><figcaption style={css("margin-top: 8px; font-size: 13px; color: #4A5E6A")}>{V.t.photos.cas1}</figcaption></figure>
-<figure style={css("margin: 0")}><img src={IMG["00a286f471567cf571a880b432eec7e9"]} alt={V.t.photos.cas2} loading="lazy" style={css("display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px")} /><figcaption style={css("margin-top: 8px; font-size: 13px; color: #4A5E6A")}>{V.t.photos.cas2}</figcaption></figure>
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 24px")}>
-{(V.t.testi.items || []).map((q, __i) => (<React.Fragment key={__i}>
-<figure style={css("margin: 0; display: flex; gap: 16px; align-items: flex-start")}>
-<span aria-hidden="true" style={css("font-family: 'Cormorant Garamond', serif; font-size: 72px; line-height: 0.8; color: #2F7D4F")}>“</span>
-<div><blockquote style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.35")}>{q.quote}</blockquote><figcaption style={css("margin-top: 8px; font-size: 14px; color: #4A5E6A")}>{q.who} · {q.event}</figcaption></div>
-</figure>
-</React.Fragment>))}
-</div>
-</div>
-
-<section id="grupo" style={css("background: #E4F0F5")}>
-<div style={css("max-width: 1240px; margin: 0 auto; padding: 72px 24px")}>
-<p style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 64px; line-height: 0.9; color: #0E7C86")}>01</p>
-<h2 style={css("margin: 6px 0 8px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 58px); line-height: 1.05; color: #0A3D5C")}>{V.t.grupo.q}</h2>
-<p style={css("margin: 0; font-size: 22px; color: #1C3747")}>{V.t.grupo.lead}</p>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 32px")}>
-{(V.sizes || []).map((s, __i) => (<React.Fragment key={__i}>
-<div style={css(s.cardStyle)}>
-<span style={css(s.rangeStyle)}>{s.range}</span>
-<span style={css("font-weight: 600; font-size: 18px")}>{s.title}</span>
-<span style={css("font-size: 15.5px; opacity: 0.9")}>{s.text}</span>
-{s.itin ? (<a href={s.itin} style={css(s.itinStyle)}>{s.itinLabel} ↓</a>) : null}
-</div>
-</React.Fragment>))}
-</div>
-<div style={css("display: flex; flex-wrap: wrap; align-items: stretch; margin-top: 28px; border-radius: 28px; overflow: hidden")}>
-<div style={css("flex: 1 1 280px; background: #F6EEDF; padding: 28px")}>
-<h3 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 30px; color: #0A3D5C")}>{V.t.grupo.zihua.name}</h3>
-<p style={css("margin: 6px 0 0; font-size: 16.5px")}>{V.t.grupo.zihua.text}</p>
-</div>
-<div style={css("flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 14px 22px; background: #2F7D4F; color: #FFFFFF; font-weight: 600; font-size: 16px")}>{V.t.grupo.distance}</div>
-<div style={css("flex: 1 1 280px; background: #0A5C8A; color: #FFFFFF; padding: 28px")}>
-<h3 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px")}>{V.t.grupo.ixtapa.name}</h3>
-<p style={css("margin: 6px 0 0; font-size: 16.5px; color: #E3F1F8")}>{V.t.grupo.ixtapa.text}</p>
-</div>
-</div>
-
-<div id="cuando" style={css("margin-top: 56px")}>
-<h3 style={css("margin: 0 0 4px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 38px; color: #0A3D5C")}>{V.t.cuando.q}</h3>
-<p style={css("margin: 0; font-size: 19px")}>{V.t.cuando.lead}</p>
-<div style={css("overflow-x: auto; margin-top: 20px; background: #FFF9EE; border-radius: 24px; padding: 20px 20px 16px")}>
-<div style={css("min-width: 640px")}>
-<div style={css("display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; align-items: end; height: 140px")}>
-{(V.months || []).map((mo, __i) => (<React.Fragment key={__i}><div style={css("display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%")}><span style={css("font-size: 12px; color: #4A5E6A")}>{mo.rain}</span><div style={css(mo.barStyle)}></div></div></React.Fragment>))}
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; margin-top: 8px")}>
-{(V.months || []).map((mo, __i) => (<React.Fragment key={__i}><span style={css("text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 17px; color: #0A3D5C")}>{mo.m}</span></React.Fragment>))}
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; margin-top: 8px")}>
-{(V.months || []).map((mo, __i) => (<React.Fragment key={__i}><span style={css(mo.chipStyle)}>{mo.band}</span></React.Fragment>))}
-</div>
-</div>
-<p style={css("margin: 12px 0 0; font-size: 13px; color: #4A5E6A")}>{V.t.cuando.rain} · {V.t.cuando.hotels} · {V.t.cuando.src}</p>
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px")}>
-<p style={css("margin: 0; background: #0E7C86; color: #FFFFFF; border-radius: 20px; padding: 18px 22px; font-size: 17px; font-weight: 500")}>{V.t.cuando.groups}</p>
-<p style={css("margin: 0; background: #FFF9EE; border-radius: 20px; padding: 18px 22px; font-size: 16px")}>{V.t.cuando.storm}</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="llegar" style={css("max-width: 1240px; margin: 0 auto; padding: 72px 24px")}>
-<p style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 64px; line-height: 0.9; color: #0E7C86")}>02</p>
-<h2 style={css("margin: 6px 0 8px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 58px); line-height: 1.05; color: #0A3D5C")}>{V.t.llegar.q}</h2>
-<p style={css("margin: 0; font-size: 22px; color: #1C3747")}>{V.t.llegar.lead} <span style={css("font-size: 13px; color: #4A5E6A")}>{V.t.llegar.leadSrc}</span></p>
-<div style={css("background: #FFF9EE; border-radius: 24px; padding: 26px; margin-top: 32px")}>
-<div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px")}>
-<div role="group" aria-label={V.t.llegar.modeLabel} style={css("display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #E4F0F5")}>
-<button type="button" aria-pressed={V.roadPressed} onClick={V.setRoad} style={css(V.roadBtn)}>{V.t.llegar.roadTitle}</button>
-<button type="button" aria-pressed={V.airPressed} onClick={V.setAir} style={css(V.airBtn)}>{V.t.llegar.airTitle}</button>
-</div>
-<span style={css("background: #FCE3D8; color: #8A3416; font-weight: 600; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px")}>{V.t.flag}</span>
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 20px")}>
-{(V.trips || []).map((r, __i) => (<React.Fragment key={__i}>
-<div style={css("background: #FFFFFF; border: 1px solid #DCE8EC; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 4px")}>
-{V.isAir ? (<React.Fragment><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E7C86" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10.5 3.5 C11.3 2.7 12.7 2.7 13.5 3.5 C14 4 14 5 14 5.6 V9.5 L21 13.5 V15.5 L14 13.5 V18 L16.5 19.8 V21.3 L12 20 L7.5 21.3 V19.8 L10 18 V13.5 L3 15.5 V13.5 L10 9.5 V5.6 C10 5 10 4 10.5 3.5 Z"></path></svg></React.Fragment>) : null}{V.isRoad ? (<React.Fragment><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E7C86" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 16 V12 L7 7 H17 L19 12 V16 Z M5 16 V18 M19 16 V18 M5 12 H19"></path><circle cx="8" cy="14" r="0.6"></circle><circle cx="16" cy="14" r="0.6"></circle></svg></React.Fragment>) : null}
-<span style={css("font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.1; color: #0A3D5C")}>{r.time}</span>
-<span style={css("font-size: 16px; font-weight: 600; color: #0D2533")}>{r.city}</span>
-{r.note ? (<React.Fragment><span style={css("font-size: 13px; color: #4A5E6A")}>{r.note}</span></React.Fragment>) : null}
-</div>
-</React.Fragment>))}
-</div>
-<p style={css("margin: 18px 0 0; font-size: 14.5px; color: #4A5E6A")}>{V.tripNote}</p>
-</div>
-<div id="eeuu-canada" style={css("background: #E4F0F5; border-radius: 24px; padding: 28px 26px; margin-top: 24px")}>
-<h3 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 32px; line-height: 1.15; color: #0A3D5C")}>{V.t.aviso.title}</h3>
-<p style={css("margin: 6px 0 0; font-size: 17px; color: #1C3747")}>{V.t.aviso.lead}</p>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px")}>
-{(V.t.aviso.govs || []).map((g, __i) => (<React.Fragment key={__i}>
-<div style={css("background: #FFFFFF; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px")}>
-<h4 style={css("margin: 0; font-size: 17px; font-weight: 600; color: #0A3D5C")}>{g.name}</h4>
-<p style={css("margin: 0; font-size: 16px; color: #0D2533")}>{g.text}</p>
-<span style={css("font-size: 13px; color: #4A5E6A")}><a href={g.url} target="_blank" rel="noopener noreferrer" style={css("color: #0A3D5C; font-weight: 600")}>{g.link}</a> · {g.date}</span>
-</div>
-</React.Fragment>))}
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 18px")}>
-<p style={css("margin: 0; font-size: 16px; color: #0D2533")}><strong style={css("font-weight: 600; color: #0A3D5C")}>{V.t.aviso.groupsTitle}.</strong> {V.t.aviso.groups}</p>
-<p style={css("margin: 0; font-size: 16px; color: #0D2533")}><strong style={css("font-weight: 600; color: #0A3D5C")}>{V.t.aviso.flightsTitle}.</strong> {V.t.aviso.flights} <span style={css("background: #FCE3D8; color: #8A3416; font-weight: 600; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; white-space: nowrap")}>{V.t.flag}</span></p>
-</div>
-<p style={css("margin: 16px 0 0; font-size: 13px; color: #4A5E6A")}>{V.t.aviso.review}</p>
-</div>
-</section>
-
-<section id="sedes" style={css("background: #FFF9EE")}>
-<div style={css("max-width: 1240px; margin: 0 auto; padding: 72px 24px")}>
-<p style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 64px; line-height: 0.9; color: #0E7C86")}>03</p>
-<h2 style={css("margin: 6px 0 8px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 58px); line-height: 1.05; color: #0A3D5C")}>{V.t.sedes.q}</h2>
-<p style={css("margin: 0; font-size: 22px; color: #1C3747")}>{V.t.sedes.lead}</p>
-<p style={css("margin: 6px 0 0; font-size: 14px; color: #4A5E6A")}>{V.t.sedes.note}</p>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin-top: 30px")}>
-{(V.venues || []).map((v, __i) => (<React.Fragment key={__i}>
-<div style={css("background: #F6EEDF; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column")}>
-{v.img ? (<React.Fragment><img src={v.img} alt={v.imgAlt} loading="lazy" style={css("display: block; width: 100%; height: 170px; object-fit: cover")} /></React.Fragment>) : null}{v.noImg ? (<React.Fragment><div style={css("height: 170px; background: repeating-linear-gradient(160deg, #DCE9E1 0 12px, #E4EFE8 12px 24px); display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box")}><span style={css("background: #FFF9EE; font-size: 12px; padding: 4px 10px; border-radius: 10px; color: #4A5E6A")}>{V.t.photos.noPhoto}</span></div></React.Fragment>) : null}
-<div style={css("padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto")}>
-<div style={css("display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap")}><h3 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 22px; color: #0A3D5C")}>{v.name}</h3><span style={css("font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E7C86")}>{v.zone}</span></div>
-<div style={css("display: flex; gap: 20px")}>
-<div style={css("display: flex; flex-direction: column")}><span style={css("font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1; color: #0A3D5C")}>{v.n1}</span><span style={css("font-size: 13px; color: #4A5E6A")}>{v.l1}</span></div>
-<div style={css("display: flex; flex-direction: column")}><span style={css("font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1; color: #0A3D5C")}>{v.n2}</span><span style={css("font-size: 13px; color: #4A5E6A")}>{v.l2}</span></div>
-</div>
-<span style={css("font-size: 15px")}>{v.rooms}</span>
-{v.sheet ? (<a href={v.sheet} style={css("margin-top: auto; font-size: 14px; font-weight: 600; color: #0E7C86")}>{V.t.sedes.sheetLabel} ↓</a>) : (<span style={css("margin-top: auto; font-size: 13.5px; font-weight: 500; color: #0E7C86")}>{V.t.sedes.plan}</span>)}
-</div>
-</div>
-</React.Fragment>))}
-</div>
-<p style={css("margin: 16px 0 0; font-size: 14px; color: #4A5E6A")}>{V.t.sedes.more}</p>
-</div>
-</section>
-
-<section id="experiencias" style={css("position: relative; background: #0A3D5C; color: #FFF9EE; overflow: hidden")}>
-<svg aria-hidden="true" width="100%" height="100%" style={css("position: absolute; inset: 0; pointer-events: none; z-index: 0")}>
-<defs>
-<pattern id="fretCe" width="88" height="48" patternUnits="userSpaceOnUse"><path d="M0 44 H10 V34 H20 V24 H30 V14 H40 V4 H78 V36 H52 V18 H64 V26" fill="none" stroke="#2A82AD" strokeWidth="5" strokeLinecap="square"></path></pattern>
-<linearGradient id="fadeCe" x1="1" y1="1" x2="0.1" y2="0"><stop offset="0" stopColor="#FFFFFF" stopOpacity="0.75"></stop><stop offset="0.55" stopColor="#FFFFFF" stopOpacity="0.22"></stop><stop offset="1" stopColor="#FFFFFF" stopOpacity="0"></stop></linearGradient>
-<mask id="maskCe"><rect width="100%" height="100%" fill="url(#fadeCe)"></rect></mask>
-<radialGradient id="glowCe" cx="0.78" cy="0.3" r="0.65"><stop offset="0" stopColor="#1C7FAE" stopOpacity="0.6"></stop><stop offset="1" stopColor="#0A3D5C" stopOpacity="0"></stop></radialGradient>
-</defs>
-<rect width="100%" height="100%" fill="url(#glowCe)"></rect>
-<rect width="100%" height="100%" fill="url(#fretCe)" mask="url(#maskCe)"></rect>
-</svg>
-<div style={css("position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 80px 24px")}>
-<p style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 64px; line-height: 0.9; color: #8FD8E8")}>04</p>
-<h2 style={css("margin: 6px 0 8px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 58px); line-height: 1.05")}>{V.t.exp.q}</h2>
-<p style={css("margin: 6px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 30px; line-height: 1.2")}>{V.t.hero.promiseA} <span style={css("font-style: italic; color: #8FD8E8")}>{V.t.hero.promiseB}</span></p>
-<div style={css("display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: stretch")}>
-<div style={css("flex: 1 1 300px; min-width: 0")}>
-<h3 style={css("margin: 0 0 6px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F6B49A")}>{V.t.exp.meetTitle}</h3>
-{(V.t.exp.meeting || []).map((e, __i) => (<React.Fragment key={__i}><div style={css("padding: 14px 0; border-bottom: 1px solid #2A6E93")}><span style={css("display: block; font-family: 'Cormorant Garamond', serif; font-size: 21px")}>{e.title}</span><span style={css("font-size: 15.5px; color: #D3E6F0")}>{e.text}</span>{e.sheet ? (<a href={e.sheet} style={css("display: block; margin-top: 4px; font-size: 14.5px; font-weight: 600; color: #FFFFFF")}>{e.sheetLabel} ↓</a>) : null}</div></React.Fragment>))}
-</div>
-<div style={css("flex: 1 1 300px; min-width: 0")}>
-<h3 style={css("margin: 0 0 6px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F6B49A")}>{V.t.exp.incTitle}</h3>
-{(V.t.exp.incentive || []).map((e, __i) => (<React.Fragment key={__i}><div style={css("padding: 14px 0; border-bottom: 1px solid #2A6E93")}><span style={css("display: block; font-family: 'Cormorant Garamond', serif; font-size: 21px")}>{e.title}</span><span style={css("font-size: 15.5px; color: #D3E6F0")}>{e.text}</span>{e.sheet ? (<a href={e.sheet} style={css("display: block; margin-top: 4px; font-size: 14.5px; font-weight: 600; color: #FFFFFF")}>{e.sheetLabel} ↓</a>) : null}</div></React.Fragment>))}
-</div>
-<img src={IMG["c98e18b2162e37e5ef51c729307743e0"]} alt={V.t.photos.ballet} loading="lazy" style={css("flex: 1 1 300px; min-width: 0; width: 100%; min-height: 380px; max-height: 520px; object-fit: cover; border-radius: 200px 200px 26px 26px; border: 2px solid #2A82AD")} />
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 32px")}>
-<figure style={css("margin: 0")}><img src={IMG["d98dd333cf9051f18eeae15aa1df4be0"]} alt={V.t.photos.partenon} loading="lazy" style={css("display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px")} /><figcaption style={css("margin-top: 8px; font-size: 13px; color: #D3E6F0")}>{V.t.photos.partenon}</figcaption></figure>
-<figure style={css("margin: 0")}><img src={IMG["701199071f4321312fad82e63328430d"]} alt={V.t.photos.cena} loading="lazy" style={css("display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px")} /><figcaption style={css("margin-top: 8px; font-size: 13px; color: #D3E6F0")}>{V.t.photos.cena}</figcaption></figure>
-</div>
-<p style={css("margin: 20px 0 0")}><span style={css("background: #FCE3D8; color: #8A3416; font-weight: 600; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px")}>{V.t.exp.status}</span></p>
-</div>
-</section>
-
-<section id="apoyo" style={css("background: #1E5E3F; color: #FFFFFF")}>
-<div style={css("max-width: 1240px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 44px")}>
-<div style={css("flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px")}>
-<p style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 64px; line-height: 0.9; color: #BFE5CC")}>05</p>
-<h2 style={css("margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 58px); line-height: 1.05")}>{V.t.apoyo.q}</h2>
-<p style={css("margin: 0; font-size: 22px; color: #E1F0E6")}>{V.t.apoyo.lead}</p>
-<div style={css("display: flex; flex-direction: column; gap: 12px; margin-top: 4px")}>
-{(V.t.apoyo.does || []).map((d, __i) => (<React.Fragment key={__i}><div style={css("display: flex; gap: 12px; align-items: flex-start; font-size: 17px")}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9FE0C9" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={css("flex: 0 0 auto; margin-top: 3px")}><path d="M4 12 L10 18 L20 6"></path></svg><span>{d}</span></div></React.Fragment>))}
-</div>
-<p style={css("margin: 6px 0 0; align-self: flex-start; background: #9FE0C9; color: #062A40; font-weight: 600; font-size: 17px; padding: 10px 18px; border-radius: 999px")}>{V.t.apoyo.promise}</p>
-<a href={V.t.factsheetUrl} style={css("align-self: flex-start; color: #FFFFFF; font-weight: 500")}>{V.t.factsheet} (PDF) ↓</a>
-</div>
-<form onSubmit={V.submit} style={css("flex: 1 1 480px; min-width: 0; background: #FFF9EE; color: #0D2533; border-radius: 28px; padding: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 16px; align-content: start")}>
-<h3 style={css("grid-column: 1 / -1; margin: 0 0 4px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; color: #0A3D5C")}>{V.t.apoyo.form.title}</h3>
-<label htmlFor="c-org" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.org}<input id="c-org" type="text" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")} /></label>
-<label htmlFor="c-name" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.name}<input id="c-name" type="text" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")} /></label>
-<label htmlFor="c-email" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.email}<input id="c-email" type="email" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")} /></label>
-<label htmlFor="c-phone" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.phone}<input id="c-phone" type="tel" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")} /></label>
-<label htmlFor="c-type" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.type}<select id="c-type" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")}>{(V.t.apoyo.form.types || []).map((o, __i) => (<React.Fragment key={__i}><option>{o}</option></React.Fragment>))}</select></label>
-<label htmlFor="c-origin" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.origin}<input id="c-origin" type="text" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")} /></label>
-<label htmlFor="c-dates" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.dates}<input id="c-dates" type="text" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")} /></label>
-<label htmlFor="c-att" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.attendees}<input id="c-att" type="number" min="1" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")} /></label>
-<label htmlFor="c-rooms" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.rooms}<input id="c-rooms" type="number" min="0" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")} /></label>
-<label htmlFor="c-nights" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.nights}<input id="c-nights" type="number" min="0" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")} /></label>
-<label htmlFor="c-space" style={css("grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.space}<input id="c-space" type="text" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")} /></label>
-<label htmlFor="c-source" style={css("grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500")}>{V.t.apoyo.form.source}<input id="c-source" type="text" style={css("padding: 12px 14px; border: 1.5px solid #B9C9C0; border-radius: 14px; background: #FFFFFF")} /></label>
-<label htmlFor="c-consent" style={css("grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 14px")}><input id="c-consent" type="checkbox" style={css("width: 22px; height: 22px; margin: 0; flex: 0 0 auto")} />{V.t.apoyo.form.consent}</label>
-<button type="submit" style={css("grid-column: 1 / -1; justify-self: start; background: #F07A54; color: #062A40; font-weight: 600; font-size: 18px; padding: 14px 34px; border: 0; border-radius: 999px; cursor: pointer")}>{V.t.apoyo.form.submit}</button>
-{V.sent ? (<React.Fragment><p role="status" style={css("grid-column: 1 / -1; margin: 0; background: #E4F0F5; color: #0A3D5C; border-radius: 14px; padding: 12px 16px; font-weight: 500")}>{V.t.apoyo.form.sent}</p></React.Fragment>) : null}
-</form>
-</div>
-</section>
-
-<footer style={css("position: relative; background: #062A40; color: #CFE3D8; overflow: hidden")}>
-<svg aria-hidden="true" width="100%" height="100%" style={css("position: absolute; inset: 0; opacity: 0.8; pointer-events: none; z-index: 0")}>
-<defs>
-<pattern id="fretCf" width="88" height="48" patternUnits="userSpaceOnUse"><path d="M0 44 H10 V34 H20 V24 H30 V14 H40 V4 H78 V36 H52 V18 H64 V26" fill="none" stroke="#1D5E80" strokeWidth="5" strokeLinecap="square"></path></pattern>
-<linearGradient id="fadeCf" x1="1" y1="1" x2="0.1" y2="0"><stop offset="0" stopColor="#FFFFFF" stopOpacity="0.75"></stop><stop offset="0.55" stopColor="#FFFFFF" stopOpacity="0.22"></stop><stop offset="1" stopColor="#FFFFFF" stopOpacity="0"></stop></linearGradient>
-<mask id="maskCf"><rect width="100%" height="100%" fill="url(#fadeCf)"></rect></mask>
-<radialGradient id="glowCf" cx="0.78" cy="0.3" r="0.65"><stop offset="0" stopColor="#0A3D5C" stopOpacity="0.6"></stop><stop offset="1" stopColor="#062A40" stopOpacity="0"></stop></radialGradient>
-</defs>
-<rect width="100%" height="100%" fill="url(#glowCf)"></rect>
-<rect width="100%" height="100%" fill="url(#fretCf)" mask="url(#maskCf)"></rect>
-</svg>
-<div style={css("position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 14px")}>
-<span style={css("font-weight: 600; color: #FFF9EE; flex: 1 1 100%")}>{V.t.footer.official}</span>
-<span>{V.t.footer.data}</span>
-<span>{V.t.photos.credit}</span>
-</div>
-</footer>
-
-</div></React.Fragment>);
-  }
+function ChatIcon({ size }) {
+  return (<svg aria-hidden="true" width={size || 20} height={size || 20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20 L5.3 16.2 A8 8 0 1 1 8.2 19 Z"></path><path d="M9 10.5 H15 M9 13.5 H13"></path></svg>);
 }
 
+function Guide() {
+  const [lang, setLang] = React.useState(window.__ixzLang || 'es');
+  const [sent, setSent] = React.useState(false);
+  const [mode, setMode] = React.useState('road');
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const [size, setSize] = React.useState('');
+  const [card, setCard] = React.useState('');
+  const [type, setType] = React.useState('');
+  const statusRef = React.useRef(null);
+  const t = COPY[lang];
+  const F = t.apoyo.form;
 
-class OptionPostalTropical extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { lang: window.__ixzLang || 'es', sent: false, mode: 'road' };
-  }
-  renderVals() {
-    var self = this;
-    var lang = this.state.lang;
-    var t = COPY[lang];
-    var on = 'background: #0B6E99; color: #FFFFFF; border: 0; border-radius: 999px; font-weight: 700; padding: 9px 13px; min-width: 44px; cursor: pointer; font-family: inherit';
-    var off = 'background: transparent; color: #0B6E99; border: 0; border-radius: 999px; font-weight: 700; padding: 9px 13px; min-width: 44px; cursor: pointer; font-family: inherit';
-    var air = this.state.mode === 'air';
-    var trips = air ? t.llegar.airs : t.llegar.roads;
-    var modeOn = 'background: #0B6E99; color: #FFFFFF; border: 0; border-radius: 999px; font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 20px; min-height: 44px; cursor: pointer; font-family: inherit';
-    var modeOff = 'background: transparent; color: #0A5277; border: 0; border-radius: 999px; font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 20px; min-height: 44px; cursor: pointer; font-family: inherit';
-    var venues = t.sedes.venues.map(function (v) { return Object.assign({}, v, { noImg: !v.img }); });
-    var sizes = t.grupo.sizes.map(function (s) {
-      var b = 'width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; ';
-      if (s.tone === 'best') b += 'background: #0B6E99; color: #FFFFFF; box-shadow: 0 0 0 8px #CFEFEA';
-      else if (s.tone === 'no') b += 'background: #FFFFFF; color: #5E7C76; border: 3px dashed #9DB8B2; text-decoration: line-through';
-      else b += 'background: #FFFFFF; color: #1E7A46; border: 3px solid #1E7A46';
-      return Object.assign({}, s, { badgeStyle: b });
-    });
-    var months = t.cuando.months.map(function (m, i) {
-      var tone = BAND[i];
-      var chip = 'display: block; text-align: center; font-size: 11px; font-weight: 700; padding: 5px 0; border-radius: 999px; ';
-      if (tone === 'book') chip += 'background: #0A5277; color: #FFFFFF';
-      else chip += 'background: #1E7A46; color: #FFFFFF';
-      var wet = i >= 5 && i <= 9;
-      var h = Math.max(4, Math.round(RAIN[i] / 18 * 112));
-      return { m: m, rain: RAIN[i], band: t.cuando.bands[tone], chipStyle: chip,
-        barStyle: 'width: 64%; height: ' + h + 'px; border-radius: 999px 999px 6px 6px; background: ' + (wet ? '#0B6E99' : '#F8C24B') };
-    });
-    return {
-      t: t, venues: venues, sizes: sizes, months: months, sent: this.state.sent,
-      trips: trips, isAir: air, isRoad: !air, tripNote: air ? t.llegar.airNote : t.llegar.coach,
-      roadPressed: air ? 'false' : 'true', airPressed: air ? 'true' : 'false',
-      roadBtn: air ? modeOff : modeOn, airBtn: air ? modeOn : modeOff,
-      setRoad: function () { self.setState({ mode: 'road' }); },
-      setAir: function () { self.setState({ mode: 'air' }); },
-      esPressed: lang === 'es' ? 'true' : 'false', enPressed: lang === 'en' ? 'true' : 'false',
-      esStyle: lang === 'es' ? on : off, enStyle: lang === 'en' ? on : off,
-      setEs: function () { window.__ixzLang = 'es'; self.setState({ lang: 'es', sent: false }); },
-      setEn: function () { window.__ixzLang = 'en'; self.setState({ lang: 'en', sent: false }); },
-      submit: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ sent: true }); }
-    };
-  }
-  render() {
-    const V = this.renderVals();
-    return (<React.Fragment><style>{"\n\na{color:#0B6E99}a:hover{color:#0F4D2C}\nhtml{scroll-behavior:smooth}\ninput,select,textarea{font:inherit}\ninput:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #F8C24B;outline-offset:2px}\n"}</style><div style={css("background: #E8F7F3; color: #062420; font-family: 'Figtree', system-ui, sans-serif; font-size: 18px; line-height: 1.55")}>
+  const switchLang = (l) => { window.__ixzLang = l; setLang(l); setSent(false); setType(''); setMenuOpen(false); };
+  const submit = (e) => { e.preventDefault(); setSent(true); setTimeout(() => { if (statusRef.current) statusRef.current.focus(); }, 30); };
+  const air = mode === 'air';
+  const trips = air ? t.llegar.airs : t.llegar.roads;
+  const tripMax = air ? 6 : 8;
+  const otherIndex = F.types.length - 1;
+  const isOther = type === String(otherIndex);
 
-<div style={css("background: #F8C24B; color: #062420; font-size: 13px; font-weight: 600; text-align: center; padding: 7px 16px")}>{V.t.draft}</div>
+  const label = 'display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600';
+  const field = 'padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px; background: #FFFFFF; color: #062420';
+  const Req = () => (<span className="req" aria-hidden="true"> *</span>);
 
-<header style={css("position: sticky; top: 0; z-index: 5; background: #E8F7F3; border-bottom: 2px solid #BFE6DE")}>
-<div style={css("max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px")}>
-<a href="#inicio" style={css("text-decoration: none; color: #0F4D2C; display: flex; align-items: center; gap: 10px")}>
+  return (<React.Fragment><style>{SHEET}</style><div style={css("background: #E8F7F3; color: #062420; font-family: 'Figtree', system-ui, sans-serif; font-size: 18px; line-height: 1.55")}>
+
+<div style={css("background: #F8C24B; color: #062420; font-size: 13px; font-weight: 600; text-align: center; padding: 7px 16px")}>{t.draft}</div>
+
+<header className="hdr">
+<div className="hdr-in">
+<a href="#inicio" className="brand">
 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#19A7A1"></circle><circle cx="22" cy="12" r="5" fill="#F8C24B"></circle><path d="M1 21 C7 17, 11 23, 17 20 C23 17, 27 23, 33 20 L33 24 C30 30, 24 33, 17 33 C10 33, 4 30, 1 24 Z" fill="#0B6E99"></path></svg>
-<span style={css("display: flex; flex-direction: column; line-height: 1.1")}><span style={css("font-family: 'Jost', sans-serif; font-weight: 500; font-size: 20px")}>{V.t.brandTop}</span><span style={css("font-size: 12px; font-weight: 600; color: #2D5A52")}>{V.t.brandSub}</span></span>
+<span><span className="brand-top">Ixtapa ·<span className="br"> </span>Zihuatanejo</span><span className="brand-sub">{t.brandSub}</span></span>
 </a>
-<nav aria-label="Secciones" style={css("display: flex; flex-wrap: wrap; gap: 0 18px; flex: 1 1 380px")}>
-{(V.t.nav || []).map((n, __i) => (<React.Fragment key={__i}><a href={`#${n.id}`} style={css("color: #062420; text-decoration: none; font-weight: 600; font-size: 16px; padding: 10px 0")}>{n.label}</a></React.Fragment>))}
+<nav aria-label={t.navLabel} className="nav-d">
+{t.nav.map((n) => (<a key={n.id} href={`#${n.id}`}>{n.label}</a>))}
 </nav>
-<div style={css("display: flex; align-items: center; gap: 10px")}>
-<div role="group" aria-label="Idioma / Language" style={css("display: flex; background: #FFFFFF; border: 2px solid #0B6E99; border-radius: 999px; padding: 2px")}>
-<button type="button" onClick={V.setEs} aria-pressed={V.esPressed} style={css(V.esStyle)}>ES</button>
-<button type="button" onClick={V.setEn} aria-pressed={V.enPressed} style={css(V.enStyle)}>EN</button>
+<div className="tools">
+<div role="group" aria-label="Idioma / Language" className="lang-pair">
+<button type="button" onClick={() => switchLang('es')} aria-pressed={lang === 'es' ? 'true' : 'false'}>ES</button>
+<button type="button" onClick={() => switchLang('en')} aria-pressed={lang === 'en' ? 'true' : 'false'}>EN</button>
 </div>
-<a href="#apoyo" style={css("background: #0B6E99; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px")}>{V.t.cta}</a>
+<button type="button" className="lang-one" onClick={() => switchLang(lang === 'es' ? 'en' : 'es')} aria-label={t.langOtherName} lang={lang === 'es' ? 'en' : 'es'}>{t.langOther}</button>
+<a href="#formulario" className="cta"><span className="cta-long">{t.cta}</span><span className="cta-short">{t.ctaShort}</span></a>
+<button type="button" className="menu-btn" aria-expanded={menuOpen ? 'true' : 'false'} aria-controls="nav-movil" aria-label={menuOpen ? t.menuClose : t.menu} onClick={() => setMenuOpen(!menuOpen)}>
+{menuOpen ? (<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg>) : (<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M4 7 H20 M4 12 H20 M4 17 H20"></path></svg>)}
+</button>
 </div>
 </div>
+<nav id="nav-movil" aria-label={t.navLabel} className={menuOpen ? 'nav-m open' : 'nav-m'}>
+{t.nav.map((n) => (<a key={n.id} href={`#${n.id}`} onClick={() => setMenuOpen(false)}>{n.label}</a>))}
+</nav>
 </header>
 
 <section id="inicio" style={css("position: relative; background: #0A4F73; color: #FFFFFF; overflow: hidden")}>
-<img src={IMG["79f8e710af44852ff2c3a202ec021a6c"]} alt={V.t.photos.hero} style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%")} />
+<img src={IMG.hero} alt={t.photos.hero} style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%")} />
 <div aria-hidden="true" style={css("position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 64, 94, 0.94) 0%, rgba(8, 64, 94, 0.82) 36%, rgba(8, 64, 94, 0.3) 66%, rgba(8, 64, 94, 0.05) 100%)")}></div>
 <svg aria-hidden="true" width="100%" height="100%" style={css("position: absolute; inset: 0; pointer-events: none")}>
 <defs>
@@ -815,12 +669,12 @@ class OptionPostalTropical extends React.Component {
 </defs>
 <rect width="100%" height="100%" fill="url(#fretD)" mask="url(#maskD)"></rect>
 </svg>
-<div style={css("position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; min-height: 640px; padding: 110px 24px 130px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between")}>
+<div className="hero-in" style={css("position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; min-height: 640px; padding: 110px 24px 130px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between")}>
 <div style={css("flex: 0 1 660px; min-width: 0; display: flex; flex-direction: column; gap: 24px")}>
-<p style={css("margin: 0; font-weight: 700; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: #BFE6F2")}>{V.t.hero.umbrella}</p>
-<h1 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(48px, 6.4vw, 92px); line-height: 1.04; letter-spacing: -0.015em; color: #FFFFFF")}>{V.t.hero.promiseA}<span style={css("display: block; font-style: italic; color: #F8C24B")}>{V.t.hero.promiseB}</span></h1>
+<p style={css("margin: 0; font-weight: 700; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: #BFE6F2")}>{t.hero.umbrella}</p>
+<h1 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(44px, 6.4vw, 92px); line-height: 1.04; letter-spacing: -0.015em; color: #FFFFFF")}>{t.hero.promiseA}<span style={css("display: block; font-style: italic; color: #F8C24B")}>{t.hero.promiseB}</span></h1>
 <div style={css("display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px")}>
-<a href={V.t.factsheetUrl} style={css("color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 13px 26px; border-radius: 999px; border: 2px solid #BFE6F2; background: rgba(8, 64, 94, 0.35)")}>{V.t.factsheet} ↓</a>
+<a href={t.factsheetUrl} style={css("color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 13px 26px; border-radius: 999px; border: 2px solid #BFE6F2; background: rgba(8, 64, 94, 0.35)")}>{t.factsheet} ↓</a>
 </div>
 </div>
 </div>
@@ -828,165 +682,183 @@ class OptionPostalTropical extends React.Component {
 </section>
 
 <div style={css("background: #FFFFFF")}>
-<div style={css("max-width: 1240px; margin: 0 auto; padding: 48px 24px 64px")}>
-<div id="por-que" style={css("padding: 0 0 44px")}>
-<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(32px, 3.8vw, 46px); line-height: 1.1; letter-spacing: -0.01em; color: #0A5277")}>{V.t.why.title}</h2>
+<div style={css("max-width: 1240px; margin: 0 auto; padding: 48px 24px 56px")}>
+<div id="por-que" style={css("padding: 0 0 40px")}>
+<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(32px, 3.8vw, 46px); line-height: 1.1; letter-spacing: -0.01em; color: #0A5277")}>{t.why.title}</h2>
 <div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 32px; margin-top: 24px")}>
-{(V.t.why.items || []).map((w, __i) => (<React.Fragment key={__i}>
-<div style={css("border-top: 4px solid #19A7A1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px")}>
+{t.why.items.map((w, i) => (
+<div key={i} style={css("border-top: 4px solid #19A7A1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px")}>
 <h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 400; font-size: 25px; line-height: 1.2; color: #0A5277")}>{w.title}</h3>
 <p style={css("margin: 0; font-size: 17px")}>{w.text}</p>
-<span style={css("font-size: 13px; color: #2D5A52; display: flex; gap: 8px; flex-wrap: wrap; align-items: center")}>{w.src}{w.flagged ? (<React.Fragment><span style={css("background: #F8C24B; color: #062420; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px")}>{V.t.flag}</span></React.Fragment>) : null}</span>
-</div>
-</React.Fragment>))}
+<span style={css("font-size: 13px; color: #2D5A52; display: flex; gap: 10px; flex-wrap: wrap; align-items: center")}>{w.src}{w.flagged ? <Flag t={t} /> : null}</span>
+</div>))}
 </div>
 </div>
 <div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px")}>
-{(V.t.proofs || []).map((p, __i) => (<React.Fragment key={__i}>
-<div style={css("border: 3px dashed #19A7A1; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 4px; background: #F5FCFA")}>
-<span style={css("font-weight: 800; font-size: 40px; line-height: 1.1; color: #0A5277")}>{p.num}</span>
-<span style={css("font-size: 17px; font-weight: 600")}>{p.label}</span>
-<span style={css("font-size: 13px; color: #2D5A52; display: flex; gap: 8px; flex-wrap: wrap; align-items: center")}>{p.src}{p.flagged ? (<React.Fragment><span style={css("background: #F8C24B; color: #062420; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px")}>{V.t.flag}</span></React.Fragment>) : null}</span>
+{t.proofs.map((p, i) => (
+<div key={i} className="proof" style={css("border: 2px solid #BFE6DE; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 4px; background: #F5FCFA")}>
+<span className="pn" style={css("font-weight: 800; font-size: 40px; line-height: 1.1; color: #0A5277")}>{p.num}</span>
+<span className="pl" style={css("font-size: 17px; font-weight: 600")}>{p.label}</span>
+<span className="ps" style={css("font-size: 13px; color: #2D5A52; display: flex; gap: 10px; flex-wrap: wrap; align-items: center")}>{p.src}{p.flagged ? <Flag t={t} /> : null}</span>
+</div>))}
 </div>
-</React.Fragment>))}
+<div style={css("margin-top: 40px")}>
+<div style={css("display: flex; align-items: baseline; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap")}>
+<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 28px; color: #0A5277")}>{t.recent.title}</h2>
+<a href="#testimonios" style={css("font-size: 15px; font-weight: 700")}>{t.recent.more} ↓</a>
 </div>
-<div style={css("display: flex; align-items: baseline; gap: 14px; margin-top: 48px; flex-wrap: wrap")}>
-<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px; color: #0A5277")}>{V.t.testi.title}</h2>
-<span style={css("background: #F8C24B; color: #062420; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px")}>{V.t.testi.status}</span>
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 18px")}>
-<figure style={css("margin: 0")}><img src={IMG["fa15092c826dffcb0c1508d0e20e9397"]} alt={V.t.photos.cas1} loading="lazy" style={css("display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px")} /><figcaption style={css("margin-top: 8px; font-size: 13px; font-weight: 600; color: #2D5A52")}>{V.t.photos.cas1}</figcaption></figure>
-<figure style={css("margin: 0")}><img src={IMG["00a286f471567cf571a880b432eec7e9"]} alt={V.t.photos.cas2} loading="lazy" style={css("display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px")} /><figcaption style={css("margin-top: 8px; font-size: 13px; font-weight: 600; color: #2D5A52")}>{V.t.photos.cas2}</figcaption></figure>
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 24px")}>
-{(V.t.testi.items || []).map((q, __i) => (<React.Fragment key={__i}>
-<figure style={css("margin: 0; background: #CFEFEA; border-radius: 28px 28px 28px 6px; padding: 24px 26px")}>
-<blockquote style={css("margin: 0; font-size: 21px; font-weight: 500; line-height: 1.4")}>{q.quote}</blockquote>
-<figcaption style={css("margin-top: 10px; font-size: 14px; font-weight: 600; color: #0F4D2C")}>{q.who} · {q.event}</figcaption>
-</figure>
-</React.Fragment>))}
+<ul className="recent" style={css("margin: 12px 0 0; padding: 0")}>
+{t.recent.items.map((r, i) => (<li key={i}><span style={css("display: block; font-weight: 700; font-size: 17px; color: #0A5277")}>{r.name}</span><span style={css("font-size: 15px; color: #2D5A52")}>{r.date} · {r.size}</span></li>))}
+</ul>
+<p style={css("margin: 8px 0 0; font-size: 13px; color: #2D5A52")}>{t.recent.status}</p>
 </div>
 </div>
 </div>
 
-<section id="grupo" style={css("max-width: 1240px; margin: 0 auto; padding: 72px 24px")}>
-<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(38px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -0.01em; color: #0A5277")}>{V.t.grupo.q}</h2>
+<section id="grupo" className="sec" style={css("max-width: 1240px; margin: 0 auto; padding: 72px 24px")}>
+<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -0.01em; color: #0A5277")}>{t.grupo.q}</h2>
 <svg aria-hidden="true" width="120" height="14" viewBox="0 0 120 14" style={css("display: block; margin: 8px 0 12px")}><path d="M2 7 C 17 1, 27 13, 42 7 C 57 1, 67 13, 82 7 C 97 1, 107 13, 118 7" fill="none" stroke="#F8C24B" strokeWidth="4" strokeLinecap="round"></path></svg>
-<p style={css("margin: 0; font-size: 22px; font-weight: 500")}>{V.t.grupo.lead}</p>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 36px")}>
-{(V.sizes || []).map((s, __i) => (<React.Fragment key={__i}>
-<div style={css("display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px")}>
-<div style={css(s.badgeStyle)}><span style={css("font-weight: 800; font-size: 32px; line-height: 1")}>{s.range}</span></div>
+<p style={css("margin: 0; font-size: 22px; font-weight: 500")}>{t.grupo.lead}</p>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px 24px; margin-top: 36px")}>
+{t.grupo.sizes.map((s, i) => {
+  let b = 'width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; ';
+  if (s.tone === 'best') b += 'background: #0B6E99; color: #FFFFFF; box-shadow: 0 0 0 8px #CFEFEA';
+  else b += 'background: #FFFFFF; color: #1E7A46; border: 3px solid #1E7A46';
+  return (
+<div key={i} className="size-card" style={css("display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px")}>
+<div className="size-badge" style={css(b)}><span style={css("font-weight: 800; font-size: 32px; line-height: 1")}>{s.range}</span></div>
 <span style={css("font-weight: 700; font-size: 18px; margin-top: 6px")}>{s.title}</span>
 <span style={css("font-size: 15.5px; color: #2D5A52; max-width: 240px")}>{s.text}</span>
-{s.itin ? (<a href={s.itin} style={css("margin-top: 4px; font-size: 14.5px; font-weight: 700; line-height: 1.35; color: #0B6E99; max-width: 260px; text-underline-offset: 3px")}>{s.itinLabel} ↓</a>) : null}
+<a href="#formulario" onClick={() => { setSize(s.form); setCard(s.range); }} style={css("margin-top: 4px; background: #0B6E99; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15.5px; padding: 10px 18px; border-radius: 12px")}>{t.grupo.ask} · {s.range}</a>
+{s.itin ? (<a href={s.itin} style={css("font-size: 14.5px; font-weight: 700; line-height: 1.35; color: #0B6E99; max-width: 260px; text-underline-offset: 3px")}>{s.itinLabel} ↓</a>) : null}
+</div>);
+})}
 </div>
-</React.Fragment>))}
+<div className="places" style={css("display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center; margin-top: 48px")}>
+<div style={css("flex: 1 1 300px; max-width: 480px; background: #FFF1CF; border-radius: 18px; padding: 24px 26px; box-shadow: 0 10px 24px rgba(6, 36, 32, 0.1)")}>
+<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px; color: #0F4D2C")}>{t.grupo.zihua.name}</h3>
+<p style={css("margin: 6px 0 0; font-size: 17px")}>{t.grupo.zihua.text}</p>
 </div>
-<div style={css("display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center; margin-top: 48px")}>
-<div style={css("flex: 1 1 320px; max-width: 480px; background: #FFF1CF; border-radius: 18px; padding: 26px; box-shadow: 0 10px 24px rgba(6, 36, 32, 0.1)")}>
-<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px; color: #0F4D2C")}>{V.t.grupo.zihua.name}</h3>
-<p style={css("margin: 6px 0 0; font-size: 17px")}>{V.t.grupo.zihua.text}</p>
+<div className="dist" style={css("flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px")}>
+<div style={css("width: 96px; height: 96px; border-radius: 50%; background: #F8C24B; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: #062420; border: 3px solid #062420")}>{t.grupo.distance}</div>
+<Flag t={t} />
 </div>
-<div style={css("flex: 0 0 auto; width: 96px; height: 96px; border-radius: 50%; background: #F8C24B; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: #062420; border: 3px dashed #062420")}>{V.t.grupo.distance}</div>
-<div style={css("flex: 1 1 320px; max-width: 480px; background: #0B6E99; color: #FFFFFF; border-radius: 18px; padding: 26px; box-shadow: 0 10px 24px rgba(6, 36, 32, 0.1)")}>
-<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px")}>{V.t.grupo.ixtapa.name}</h3>
-<p style={css("margin: 6px 0 0; font-size: 17px; color: #E5F4FA")}>{V.t.grupo.ixtapa.text}</p>
+<div style={css("flex: 1 1 300px; max-width: 480px; background: #0B6E99; color: #FFFFFF; border-radius: 18px; padding: 24px 26px; box-shadow: 0 10px 24px rgba(6, 36, 32, 0.1)")}>
+<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px")}>{t.grupo.ixtapa.name}</h3>
+<p style={css("margin: 6px 0 0; font-size: 17px; color: #E5F4FA")}>{t.grupo.ixtapa.text}</p>
 </div>
 </div>
 
-<div id="cuando" style={css("margin-top: 64px; background: #FFFFFF; border-radius: 32px; padding: 32px")}>
-<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px; color: #0B6E99")}>{V.t.cuando.q}</h3>
-<p style={css("margin: 6px 0 0; font-size: 19px; font-weight: 500")}>{V.t.cuando.lead}</p>
-<div style={css("overflow-x: auto; margin-top: 20px")}>
-<div style={css("min-width: 640px")}>
-<div style={css("display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; align-items: end; height: 150px")}>
-{(V.months || []).map((mo, __i) => (<React.Fragment key={__i}><div style={css("display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%")}><span style={css("font-size: 12px; font-weight: 600; color: #2D5A52")}>{mo.rain}</span><div style={css(mo.barStyle)}></div></div></React.Fragment>))}
+<div id="cuando" style={css("margin-top: 56px; background: #FFFFFF; border-radius: 28px; padding: 28px")}>
+<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px; color: #0B6E99")}>{t.cuando.q}</h3>
+<p style={css("margin: 6px 0 0; font-size: 19px; font-weight: 500")}>{t.cuando.lead}</p>
+<div className="cal-chart" style={css("margin-top: 20px")}>
+<div aria-hidden="true" style={css("display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; align-items: end; height: 150px")}>
+{RAIN.map((r, i) => {
+  const h = Math.max(4, Math.round(r / 18 * 112));
+  const wet = i >= 5 && i <= 9;
+  return (<div key={i} style={css("display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%")}><span style={css("font-size: 12px; font-weight: 600; color: #2D5A52")}>{r}</span><div style={css('width: 64%; height: ' + h + 'px; border-radius: 999px 999px 6px 6px; background: ' + (wet ? '#0B6E99' : '#F8C24B'))}></div></div>);
+})}
 </div>
-<div style={css("display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; margin-top: 8px")}>
-{(V.months || []).map((mo, __i) => (<React.Fragment key={__i}><span style={css("text-align: center; font-weight: 800; font-size: 17px; color: #0A5277")}>{mo.m}</span></React.Fragment>))}
+<div aria-hidden="true" style={css("display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; margin-top: 8px")}>
+{t.cuando.months.map((m, i) => (<span key={i} style={css("text-align: center; font-weight: 800; font-size: 17px; color: #0A5277")}>{m}</span>))}
 </div>
-<div style={css("display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; margin-top: 8px")}>
-{(V.months || []).map((mo, __i) => (<React.Fragment key={__i}><span style={css(mo.chipStyle)}>{mo.band}</span></React.Fragment>))}
+<div className="cal-band" aria-hidden="true">
+<span style={css("grid-column: 1 / 6; background: #0A5277; border-radius: 999px 0 0 999px")}>{t.cuando.bands.book}</span>
+<span style={css("grid-column: 6 / 12; background: #1E7A46")}>{t.cuando.bands.space}</span>
+<span style={css("grid-column: 12 / 13; background: #0A5277; border-radius: 0 999px 999px 0")}></span>
 </div>
+<table style={css("position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)")}>
+<caption>{t.cuando.rain}</caption>
+<tbody>{MONTH_NAMES[lang].map((m, i) => (<tr key={i}><th scope="row">{m}</th><td>{RAIN[i]}</td><td>{t.cuando.bands[BAND[i]]}</td></tr>))}</tbody>
+</table>
 </div>
-</div>
-<p style={css("margin: 12px 0 0; font-size: 13px; color: #2D5A52")}>{V.t.cuando.rain} · {V.t.cuando.hotels} · {V.t.cuando.src}</p>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 18px")}>
-<p style={css("margin: 0; background: #1E7A46; color: #FFFFFF; border-radius: 18px; padding: 16px 20px; font-size: 17px; font-weight: 600")}>{V.t.cuando.groups}</p>
-<p style={css("margin: 0; background: #E8F7F3; border-radius: 18px; padding: 16px 20px; font-size: 16px")}>{V.t.cuando.storm}</p>
+<ul className="cal-list" style={css("margin: 16px 0 0; padding: 0")}>
+{MONTH_NAMES[lang].map((m, i) => (<li key={i}><span style={css("font-weight: 700; color: #0A5277")}>{m}</span><span style={css("display: flex; align-items: center; gap: 8px")}><i aria-hidden="true" style={css('display: inline-block; height: 10px; border-radius: 999px; width: ' + Math.max(4, Math.round(RAIN[i] / 18 * 100)) + '%; background: ' + (i >= 5 && i <= 9 ? '#0B6E99' : '#F8C24B'))}></i><span style={css("font-size: 14px; color: #2D5A52; white-space: nowrap")}>{RAIN[i]} {t.cuando.rainShort}</span></span><span style={css('font-size: 13px; font-weight: 700; text-align: right; color: ' + (BAND[i] === 'book' ? '#0A5277' : '#1E7A46'))}>{t.cuando.bands[BAND[i]]}</span></li>))}
+</ul>
+<p style={css("margin: 12px 0 0; font-size: 14px; font-weight: 600; color: #0F4D2C")}>{t.cuando.bandLegend}</p>
+<p style={css("margin: 4px 0 0; font-size: 13px; color: #2D5A52")}>{t.cuando.rain} · {t.cuando.src}</p>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 18px")}>
+<p style={css("margin: 0; background: #1E7A46; color: #FFFFFF; border-radius: 18px; padding: 16px 20px; font-size: 17px; font-weight: 600")}>{t.cuando.groups}</p>
+<p style={css("margin: 0; background: #E8F7F3; border-radius: 18px; padding: 16px 20px; font-size: 16px")}>{t.cuando.storm}</p>
 </div>
 </div>
 </section>
 
 <section id="llegar" style={css("background: #FFFFFF")}>
-<div style={css("max-width: 1240px; margin: 0 auto; padding: 72px 24px")}>
-<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(38px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -0.01em; color: #0A5277")}>{V.t.llegar.q}</h2>
+<div className="sec" style={css("max-width: 1240px; margin: 0 auto; padding: 72px 24px")}>
+<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -0.01em; color: #0A5277")}>{t.llegar.q}</h2>
 <svg aria-hidden="true" width="120" height="14" viewBox="0 0 120 14" style={css("display: block; margin: 8px 0 12px")}><path d="M2 7 C 17 1, 27 13, 42 7 C 57 1, 67 13, 82 7 C 97 1, 107 13, 118 7" fill="none" stroke="#F8C24B" strokeWidth="4" strokeLinecap="round"></path></svg>
-<p style={css("margin: 0; font-size: 22px; font-weight: 500")}>{V.t.llegar.lead} <span style={css("font-size: 13px; color: #2D5A52")}>{V.t.llegar.leadSrc}</span></p>
-<div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: 30px")}>
-<div role="group" aria-label={V.t.llegar.modeLabel} style={css("display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #E8F7F3")}>
-<button type="button" aria-pressed={V.roadPressed} onClick={V.setRoad} style={css(V.roadBtn)}>{V.t.llegar.roadTitle}</button>
-<button type="button" aria-pressed={V.airPressed} onClick={V.setAir} style={css(V.airBtn)}>{V.t.llegar.airTitle}</button>
+<p style={css("margin: 0; font-size: 22px; font-weight: 500")}>{t.llegar.lead} <span style={css("font-size: 13px; font-weight: 400; color: #2D5A52")}>{t.llegar.leadSrc}</span></p>
+<div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: 28px")}>
+<div role="group" aria-label={t.llegar.modeLabel} style={css("display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #E8F7F3")}>
+{[['road', t.llegar.roadTitle], ['air', t.llegar.airTitle]].map(([m, l]) => (
+<button key={m} type="button" aria-pressed={mode === m ? 'true' : 'false'} onClick={() => setMode(m)} style={css('border: 0; border-radius: 999px; font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 20px; min-height: 44px; cursor: pointer; ' + (mode === m ? 'background: #0B6E99; color: #FFFFFF' : 'background: transparent; color: #0A5277'))}>{l}</button>))}
 </div>
-<span style={css("background: #F8C24B; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px")}>{V.t.flag}</span>
+{air ? <Flag t={t} /> : null}
 </div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 14px")}>
-{(V.trips || []).map((r, __i) => (<React.Fragment key={__i}>
-<div style={css("background: #E8F7F3; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 2px")}>
-{V.isAir ? (<React.Fragment><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M10.5 3.5 C11.3 2.7 12.7 2.7 13.5 3.5 C14 4 14 5 14 5.6 V9.5 L21 13.5 V15.5 L14 13.5 V18 L16.5 19.8 V21.3 L12 20 L7.5 21.3 V19.8 L10 18 V13.5 L3 15.5 V13.5 L10 9.5 V5.6 C10 5 10 4 10.5 3.5 Z"></path></svg></React.Fragment>) : null}{V.isRoad ? (<React.Fragment><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0B6E99" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M5 16 V12 L7 7 H17 L19 12 V16 Z M5 16 V18 M19 16 V18 M5 12 H19"></path><circle cx="8" cy="14" r="0.6"></circle><circle cx="16" cy="14" r="0.6"></circle></svg></React.Fragment>) : null}
-<span style={css("font-weight: 800; font-size: 28px; color: #0A5277; line-height: 1.2")}>{r.time}</span>
-<span style={css("font-weight: 600")}>{r.city}</span>
-{r.note ? (<React.Fragment><span style={css("font-size: 13px; color: #2D5A52")}>{r.note}</span></React.Fragment>) : null}
+<div style={css("margin-top: 10px")}>
+{trips.map((r, i) => (
+<div key={i} className="trip">
+<span><span style={css("display: block; font-weight: 700; font-size: 17px")}>{r.city}</span>{r.note ? (<span style={css("display: block; font-size: 13px; color: #2D5A52")}>{r.note}</span>) : null}</span>
+<span className="trip-bar" aria-hidden="true"><i style={css('width: ' + Math.round(r.hours / tripMax * 100) + '%')}></i></span>
+<span className="trip-time">{r.time}</span>
+</div>))}
 </div>
-</React.Fragment>))}
-</div>
-<p style={css("margin: 12px 0 0; font-size: 15px; color: #2D5A52")}>{V.tripNote}</p>
-<div id="eeuu-canada" style={css("background: #F5FCFA; border: 2px solid #BFE6DE; border-radius: 24px; padding: 28px 26px; margin-top: 32px")}>
-<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #0A5277")}>{V.t.aviso.title}</h3>
-<p style={css("margin: 6px 0 0; font-size: 17px; font-weight: 500")}>{V.t.aviso.lead}</p>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px")}>
-{(V.t.aviso.govs || []).map((g, __i) => (<React.Fragment key={__i}>
-<div style={css("background: #FFFFFF; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px")}>
+<p style={css("margin: 12px 0 0; font-size: 15px; color: #2D5A52")}>{air ? t.llegar.airNote : t.llegar.coach}</p>
+<div id="eeuu-canada" style={css("background: #F5FCFA; border: 2px solid #BFE6DE; border-radius: 24px; padding: 26px 24px; margin-top: 32px")}>
+<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 30px; line-height: 1.15; color: #0A5277")}>{t.aviso.title}</h3>
+<p style={css("margin: 6px 0 0; font-size: 17px; font-weight: 500")}>{t.aviso.lead}</p>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 20px")}>
+{t.aviso.govs.map((g, i) => (
+<div key={i} style={css("background: #FFFFFF; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px")}>
 <h4 style={css("margin: 0; font-size: 17px; font-weight: 700; color: #0A5277")}>{g.name}</h4>
 <p style={css("margin: 0; font-size: 16px")}>{g.text}</p>
 <span style={css("font-size: 13px; color: #2D5A52")}><a href={g.url} target="_blank" rel="noopener noreferrer" style={css("color: #0A5277; font-weight: 700")}>{g.link}</a> · {g.date}</span>
+</div>))}
 </div>
-</React.Fragment>))}
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 18px")}>
+<p style={css("margin: 0; font-size: 16px")}><strong style={css("font-weight: 700; color: #0A5277")}>{t.aviso.groupsTitle}.</strong> {t.aviso.groups}</p>
+<p style={css("margin: 0; font-size: 16px")}><strong style={css("font-weight: 700; color: #0A5277")}>{t.aviso.flightsTitle}.</strong> {t.aviso.flights} <Flag t={t} /></p>
 </div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 18px")}>
-<p style={css("margin: 0; font-size: 16px")}><strong style={css("font-weight: 700; color: #0A5277")}>{V.t.aviso.groupsTitle}.</strong> {V.t.aviso.groups}</p>
-<p style={css("margin: 0; font-size: 16px")}><strong style={css("font-weight: 700; color: #0A5277")}>{V.t.aviso.flightsTitle}.</strong> {V.t.aviso.flights} <span style={css("background: #F8C24B; color: #062420; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; white-space: nowrap")}>{V.t.flag}</span></p>
-</div>
-<p style={css("margin: 16px 0 0; font-size: 13px; color: #2D5A52")}>{V.t.aviso.review}</p>
+<p style={css("margin: 16px 0 0; font-size: 13px; color: #2D5A52")}>{t.aviso.review}</p>
 </div>
 </div>
 </section>
 
-<section id="sedes" style={css("max-width: 1240px; margin: 0 auto; padding: 72px 24px")}>
-<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(38px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -0.01em; color: #0A5277")}>{V.t.sedes.q}</h2>
+<section id="sedes" className="sec" style={css("max-width: 1240px; margin: 0 auto; padding: 72px 24px")}>
+<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -0.01em; color: #0A5277")}>{t.sedes.q}</h2>
 <svg aria-hidden="true" width="120" height="14" viewBox="0 0 120 14" style={css("display: block; margin: 8px 0 12px")}><path d="M2 7 C 17 1, 27 13, 42 7 C 57 1, 67 13, 82 7 C 97 1, 107 13, 118 7" fill="none" stroke="#F8C24B" strokeWidth="4" strokeLinecap="round"></path></svg>
-<p style={css("margin: 0; font-size: 22px; font-weight: 500")}>{V.t.sedes.lead}</p>
-<p style={css("margin: 6px 0 0; font-size: 14px; color: #2D5A52")}>{V.t.sedes.note}</p>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; margin-top: 30px")}>
-{(V.venues || []).map((v, __i) => (<React.Fragment key={__i}>
-<div style={css("position: relative; background: #FFFFFF; border: 3px dashed #BFE6DE; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px")}>
-<span style={css("position: absolute; z-index: 1; top: -14px; right: 16px; background: #19A7A1; color: #062420; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 10px; border-radius: 8px")}>{v.zone}</span>
-{v.img ? (<React.Fragment><img src={v.img} alt={v.imgAlt} loading="lazy" style={css("display: block; width: calc(100% + 48px); height: 170px; object-fit: cover; margin: -24px -24px 4px; border-radius: 10px 10px 0 0")} /></React.Fragment>) : null}{v.noImg ? (<React.Fragment><div style={css("width: calc(100% + 48px); height: 170px; margin: -24px -24px 4px; border-radius: 10px 10px 0 0; background: repeating-linear-gradient(135deg, #E3F3EF 0 12px, #EDF8F5 12px 24px); display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box")}><span style={css("background: #FFFFFF; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 10px; color: #2D5A52")}>{V.t.photos.noPhoto}</span></div></React.Fragment>) : null}
-<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 24px; color: #0B6E99")}>{v.name}</h3>
-<div style={css("display: flex; gap: 22px")}>
-<div style={css("display: flex; flex-direction: column")}><span style={css("font-size: 30px; font-weight: 700; line-height: 1; color: #0F4D2C")}>{v.n1}</span><span style={css("font-size: 13px; color: #2D5A52")}>{v.l1}</span></div>
-<div style={css("display: flex; flex-direction: column")}><span style={css("font-size: 30px; font-weight: 700; line-height: 1; color: #0F4D2C")}>{v.n2}</span><span style={css("font-size: 13px; color: #2D5A52")}>{v.l2}</span></div>
+<p style={css("margin: 0; font-size: 22px; font-weight: 500")}>{t.sedes.lead}</p>
+<p style={css("margin: 6px 0 0; font-size: 14px; color: #2D5A52")}>{t.sedes.note}</p>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; margin-top: 28px; align-items: start")}>
+{t.sedes.venues.map((v, i) => (
+<article key={i} className="venue" style={css("background: #FFFFFF; border: 2px solid #BFE6DE; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column")}>
+<img className="venue-img" src={v.img} alt={v.imgAlt} loading="lazy" style={css("display: block; width: 100%; height: 160px; object-fit: cover")} />
+<div style={css("padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px")}>
+<div style={css("display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap")}>
+<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.15; color: #0B6E99")}>{v.name}</h3>
+<span style={css("font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1E7A46")}>{v.zone}</span>
 </div>
-<span style={css("font-size: 15px")}>{v.rooms}</span>
-{v.sheet ? (<a href={v.sheet} style={css("margin-top: auto; font-size: 14px; font-weight: 700; color: #0B6E99")}>{V.t.sedes.sheetLabel} ↓</a>) : (<span style={css("margin-top: auto; font-size: 13.5px; font-weight: 600; color: #0B6E99")}>{V.t.sedes.plan}</span>)}
+<div className="venue-fig">
+{v.f.map((n, k) => (<div key={k} style={css("display: flex; flex-direction: column")}><span style={css('font-size: 25px; font-weight: 700; line-height: 1.1; color: ' + (n === '—' ? '#8AA9A2' : '#0F4D2C'))}>{n}</span><span style={css("font-size: 12.5px; line-height: 1.3; color: #2D5A52")}>{t.sedes.figs[k]}{k === 0 && v.roomsFlag ? (<React.Fragment> <Flag t={t} /></React.Fragment>) : null}</span></div>))}
 </div>
-</React.Fragment>))}
+<span style={css("font-size: 15px")}>{v.line}</span>
+<details>
+<summary>{t.sedes.tableBtn} ({v.rooms.length})</summary>
+<table>
+<thead><tr><th scope="col">{t.sedes.tableCols[0]}</th><th scope="col" style={css("text-align: right")}>{t.sedes.tableCols[1]}</th><th scope="col">{t.sedes.tableCols[2]}</th></tr></thead>
+<tbody>{v.rooms.map((r, k) => (<tr key={k}><td>{r[0]}</td><td className="n">{r[1]}</td><td>{r[2]}</td></tr>))}</tbody>
+</table>
+</details>
+{v.sheet ? (<a href={v.sheet} style={css("font-size: 14px; font-weight: 700; color: #0B6E99")}>{t.sedes.sheetLabel} ↓</a>) : (<span style={css("font-size: 13.5px; font-weight: 600; color: #2D5A52")}>{t.sedes.plan}</span>)}
 </div>
-<p style={css("margin: 16px 0 0; font-size: 14px; color: #2D5A52")}>{V.t.sedes.more}</p>
+</article>))}
+</div>
+<p style={css("margin: 16px 0 0; font-size: 14px; color: #2D5A52")}>{t.sedes.more}</p>
 </section>
 
-<section id="experiencias" style={css("position: relative; background: #0A4F73; color: #FFFFFF; overflow: hidden")}>
+<section id="experiencias" className="on-dark" style={css("position: relative; background: #0A4F73; color: #FFFFFF; overflow: hidden")}>
 <svg aria-hidden="true" width="100%" height="100%" style={css("position: absolute; inset: 0; pointer-events: none; z-index: 0")}>
 <defs>
 <pattern id="fretDe" width="88" height="48" patternUnits="userSpaceOnUse"><path d="M0 44 H10 V34 H20 V24 H30 V14 H40 V4 H78 V36 H52 V18 H64 V26" fill="none" stroke="#2B83AC" strokeWidth="5" strokeLinecap="square"></path></pattern>
@@ -998,106 +870,117 @@ class OptionPostalTropical extends React.Component {
 <rect width="100%" height="100%" fill="url(#fretDe)" mask="url(#maskDe)"></rect>
 </svg>
 <svg aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none" style={css("position: relative; z-index: 1; display: block; width: 100%; height: 50px; background: #E8F7F3")}><path d="M0 60 L0 30 C 120 0, 240 0, 360 30 C 480 60, 600 60, 720 30 C 840 0, 960 0, 1080 30 C 1200 60, 1320 60, 1440 30 L1440 60 Z" fill="#0A4F73"></path></svg>
-<div style={css("position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 48px 24px 80px")}>
-<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(34px, 4vw, 50px); line-height: 1.1")}>{V.t.exp.q}</h2>
-<p style={css("margin: 10px 0 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 30px; line-height: 1.2")}>{V.t.hero.promiseA} <span style={css("font-style: italic; color: #F8C24B")}>{V.t.hero.promiseB}</span></p>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; margin-top: 36px")}>
-<div>
-<h3 style={css("margin: 0 0 14px; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8CCB7E")}>{V.t.exp.meetTitle}</h3>
+<div className="sec" style={css("position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px")}>
+<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(34px, 4vw, 50px); line-height: 1.1")}>{t.exp.q}</h2>
+<p style={css("margin: 10px 0 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(24px, 3vw, 30px); line-height: 1.2")}>{t.hero.promiseA} <span style={css("font-style: italic; color: #F8C24B")}>{t.hero.promiseB}</span></p>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 32px")}>
+{[[t.exp.meetTitle, t.exp.meeting, 'background: #1E7A46; color: #FFFFFF', '#E8F5EC'], [t.exp.incTitle, t.exp.incentive, 'background: #CFEFEA; color: #062420', '#2D5A52']].map(([title, list, box, sub], j) => (
+<div key={j}>
+<h3 style={css("margin: 0 0 14px; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8CCB7E")}>{title}</h3>
 <div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px")}>
-{(V.t.exp.meeting || []).map((e, __i) => (<React.Fragment key={__i}><div style={css("background: #1E7A46; border-radius: 20px; padding: 16px 18px")}><span style={css("display: block; font-weight: 700; font-size: 17px; line-height: 1.25")}>{e.title}</span><span style={css("display: block; margin-top: 4px; font-size: 14.5px; color: #E8F5EC")}>{e.text}</span>{e.sheet ? (<a href={e.sheet} style={css("display: block; margin-top: 8px; font-size: 14.5px; font-weight: 700; color: #FFFFFF")}>{e.sheetLabel} ↓</a>) : null}</div></React.Fragment>))}
+{list.map((e, i) => (<div key={i} style={css('border-radius: 16px; padding: 16px 18px; ' + box)}><span style={css("display: block; font-weight: 700; font-size: 17px; line-height: 1.25")}>{e.title}</span><span style={css('display: block; margin-top: 4px; font-size: 14.5px; color: ' + sub)}>{e.text}</span>{e.sheet ? (<a href={e.sheet} style={css("display: block; margin-top: 8px; font-size: 14.5px; font-weight: 700; color: #FFFFFF")}>{e.sheetLabel} ↓</a>) : null}</div>))}
 </div>
+</div>))}
 </div>
-<div>
-<h3 style={css("margin: 0 0 14px; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8CCB7E")}>{V.t.exp.incTitle}</h3>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px")}>
-{(V.t.exp.incentive || []).map((e, __i) => (<React.Fragment key={__i}><div style={css("background: #CFEFEA; color: #062420; border-radius: 20px; padding: 16px 18px")}><span style={css("display: block; font-weight: 700; font-size: 17px; line-height: 1.25")}>{e.title}</span><span style={css("display: block; margin-top: 4px; font-size: 14.5px; color: #2D5A52")}>{e.text}</span></div></React.Fragment>))}
+<div className="strip" style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 32px")}>
+{[['partenon', IMG.partenon], ['cena', IMG.cena], ['ballet', IMG.ballet]].map(([k, src]) => (
+<figure key={k} style={css("margin: 0")}><img src={src} alt={t.photos[k]} loading="lazy" style={css("display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px")} /><figcaption style={css("margin-top: 8px; font-size: 13px; font-weight: 600; color: #D6E9F2")}>{t.photos[k]}</figcaption></figure>))}
 </div>
-</div>
-</div>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 32px")}>
-<figure style={css("margin: 0")}><img src={IMG["d98dd333cf9051f18eeae15aa1df4be0"]} alt={V.t.photos.partenon} loading="lazy" style={css("display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px")} /><figcaption style={css("margin-top: 8px; font-size: 13px; font-weight: 600; color: #D6E9F2")}>{V.t.photos.partenon}</figcaption></figure>
-<figure style={css("margin: 0")}><img src={IMG["701199071f4321312fad82e63328430d"]} alt={V.t.photos.cena} loading="lazy" style={css("display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px")} /><figcaption style={css("margin-top: 8px; font-size: 13px; font-weight: 600; color: #D6E9F2")}>{V.t.photos.cena}</figcaption></figure>
-<figure style={css("margin: 0")}><img src={IMG["c98e18b2162e37e5ef51c729307743e0"]} alt={V.t.photos.ballet} loading="lazy" style={css("display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px")} /><figcaption style={css("margin-top: 8px; font-size: 13px; font-weight: 600; color: #D6E9F2")}>{V.t.photos.ballet}</figcaption></figure>
-</div>
-<p style={css("margin: 18px 0 0")}><span style={css("background: #F8C24B; color: #062420; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px")}>{V.t.exp.status}</span></p>
+<p style={css("margin: 18px 0 0; font-size: 14px; font-weight: 600; color: #F8C24B")}>{t.exp.status}</p>
 </div>
 </section>
 
-<section id="apoyo" style={css("background: #0F4D2C; color: #FFFFFF")}>
-<div style={css("max-width: 1240px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 44px")}>
-<div style={css("flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px")}>
-<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(34px, 4vw, 50px); line-height: 1.1")}>{V.t.apoyo.q}</h2>
-<p style={css("margin: 0; font-size: 22px; font-weight: 500; color: #E8F5EC")}>{V.t.apoyo.lead}</p>
-<div style={css("display: flex; flex-direction: column; gap: 12px")}>
-{(V.t.apoyo.does || []).map((d, __i) => (<React.Fragment key={__i}><div style={css("display: flex; gap: 12px; align-items: flex-start; font-size: 17px")}><span aria-hidden="true" style={css("width: 26px; height: 26px; border-radius: 50%; background: #F8C24B; color: #062420; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: 0 0 auto; font-size: 15px")}>✓</span><span>{d}</span></div></React.Fragment>))}
+<section id="apoyo" className="on-dark" style={css("background: #0F4D2C; color: #FFFFFF")}>
+<div className="sec" style={css("max-width: 1240px; margin: 0 auto; padding: 72px 24px")}>
+<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(34px, 4vw, 50px); line-height: 1.1")}>{t.apoyo.q}</h2>
+<p style={css("margin: 8px 0 0; font-size: 22px; font-weight: 500; color: #E8F5EC")}>{t.apoyo.lead}</p>
+
+<div style={css("display: flex; flex-wrap: wrap; gap: 28px 44px; margin-top: 28px; align-items: flex-start")}>
+<div style={css("flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px")}>
+{t.apoyo.does.map((d, i) => (<div key={i} style={css("display: flex; gap: 12px; align-items: flex-start; font-size: 17px")}><span aria-hidden="true" style={css("width: 26px; height: 26px; border-radius: 50%; background: #F8C24B; color: #062420; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: 0 0 auto; font-size: 15px")}>✓</span><span>{d}</span></div>))}
+<p style={css("margin: 8px 0 0; font-weight: 700; font-size: 17px; color: #9FE0C9")}>{t.apoyo.promise}</p>
+<a href={t.factsheetUrl} style={css("align-self: flex-start; color: #FFFFFF; font-weight: 600")}>{t.factsheet} (PDF) ↓</a>
 </div>
-<p style={css("margin: 6px 0 0; align-self: flex-start; background: #19A7A1; color: #062420; font-weight: 700; font-size: 17px; padding: 10px 18px; border-radius: 999px")}>{V.t.apoyo.promise}</p>
-<a href={V.t.factsheetUrl} style={css("align-self: flex-start; color: #FFFFFF; font-weight: 600")}>{V.t.factsheet} (PDF) ↓</a>
+<div id="contacto" style={css("flex: 1 1 340px; min-width: 0; background: #FFFFFF; color: #062420; border-radius: 22px; padding: 24px 26px; display: flex; flex-direction: column; gap: 6px")}>
+<span style={css("font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1E7A46")}>{t.apoyo.contact.title}</span>
+<span style={css("font-family: 'Jost', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: #0A5277")}>{t.apoyo.contact.name}</span>
+<span style={css("font-size: 15px; color: #2D5A52")}>{t.apoyo.contact.role}</span>
+<div style={css("display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px")}>
+<a href={waLink(t.apoyo.waText)} target="_blank" rel="noopener noreferrer" style={css("display: inline-flex; align-items: center; gap: 8px; background: #1E7A46; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 12px 18px; border-radius: 12px")}><ChatIcon />{t.apoyo.contact.wa}</a>
+<span style={css("display: inline-flex; align-items: center; padding: 12px 4px; font-weight: 600; color: #0B6E99")}>{t.apoyo.contact.email}</span>
 </div>
-<form onSubmit={V.submit} style={css("flex: 1 1 480px; min-width: 0; background: #FFFFFF; color: #062420; border-radius: 30px; padding: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 16px; align-content: start")}>
-<h3 style={css("grid-column: 1 / -1; margin: 0 0 4px; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 28px; color: #0B6E99")}>{V.t.apoyo.form.title}</h3>
-<label htmlFor="d-org" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.org}<input id="d-org" type="text" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px")} /></label>
-<label htmlFor="d-name" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.name}<input id="d-name" type="text" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px")} /></label>
-<label htmlFor="d-email" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.email}<input id="d-email" type="email" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px")} /></label>
-<label htmlFor="d-phone" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.phone}<input id="d-phone" type="tel" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px")} /></label>
-<label htmlFor="d-type" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.type}<select id="d-type" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px; background: #FFFFFF")}>{(V.t.apoyo.form.types || []).map((o, __i) => (<React.Fragment key={__i}><option>{o}</option></React.Fragment>))}</select></label>
-<label htmlFor="d-origin" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.origin}<input id="d-origin" type="text" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px")} /></label>
-<label htmlFor="d-dates" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.dates}<input id="d-dates" type="text" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px")} /></label>
-<label htmlFor="d-att" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.attendees}<input id="d-att" type="number" min="1" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px")} /></label>
-<label htmlFor="d-rooms" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.rooms}<input id="d-rooms" type="number" min="0" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px")} /></label>
-<label htmlFor="d-nights" style={css("display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.nights}<input id="d-nights" type="number" min="0" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px")} /></label>
-<label htmlFor="d-space" style={css("grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.space}<input id="d-space" type="text" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px")} /></label>
-<label htmlFor="d-source" style={css("grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600")}>{V.t.apoyo.form.source}<input id="d-source" type="text" style={css("padding: 12px 14px; border: 2px solid #BFE6DE; border-radius: 14px")} /></label>
-<label htmlFor="d-consent" style={css("grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 14px")}><input id="d-consent" type="checkbox" style={css("width: 22px; height: 22px; margin: 0; flex: 0 0 auto")} />{V.t.apoyo.form.consent}</label>
-<button type="submit" style={css("grid-column: 1 / -1; justify-self: start; background: #F8C24B; color: #062420; font-weight: 700; font-size: 18px; padding: 14px 34px; border: 0; border-radius: 999px; cursor: pointer")}>{V.t.apoyo.form.submit}</button>
-{V.sent ? (<React.Fragment><p role="status" style={css("grid-column: 1 / -1; margin: 0; background: #E8F7F3; color: #0F4D2C; border-radius: 14px; padding: 12px 16px; font-weight: 600")}>{V.t.apoyo.form.sent}</p></React.Fragment>) : null}
+<span style={css("font-size: 14px; color: #2D5A52; margin-top: 4px")}>{t.apoyo.contact.phone} · {t.apoyo.contact.promise}</span>
+</div>
+</div>
+
+<div style={css("margin-top: 48px")}>
+<h3 style={css("margin: 0 0 8px; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px")}>{t.apoyo.faq.title}</h3>
+<div className="faq">
+{t.apoyo.faq.items.map((f, i) => (<div key={i}><details open={WIDE}><summary><h4>{f.q}</h4></summary><p>{f.a}{f.link ? (<React.Fragment> <a href={f.link} style={css("color: #F8C24B; font-weight: 700")}>{f.linkText}</a>.</React.Fragment>) : null}</p><small>{f.src}{f.flagged ? (<React.Fragment> · <Flag t={t} /></React.Fragment>) : null}</small></details></div>))}
+</div>
+</div>
+
+<div id="testimonios" style={css("margin-top: 48px")}>
+<div style={css("display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap")}>
+<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px")}>{t.testi.title}</h3>
+<span style={css("font-size: 14px; font-weight: 600; color: #F8C24B")}>{t.testi.status}</span>
+</div>
+<div className="strip" style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 16px")}>
+{[['cas1', IMG.cas1], ['cas2', IMG.cas2]].map(([k, src]) => (<figure key={k} style={css("margin: 0")}><img src={src} alt={t.photos[k]} loading="lazy" style={css("display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px")} /><figcaption style={css("margin-top: 8px; font-size: 13px; font-weight: 600; color: #BFE6CF")}>{t.photos[k]}</figcaption></figure>))}
+</div>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 18px")}>
+{t.testi.items.map((q, i) => (<figure key={i} style={css("margin: 0; background: #CFEFEA; color: #062420; border-radius: 24px 24px 24px 6px; padding: 22px 24px")}><blockquote style={css("margin: 0; font-size: 20px; font-weight: 500; line-height: 1.4")}>{q.quote}</blockquote><figcaption style={css("margin-top: 10px; font-size: 14px; font-weight: 600; color: #0F4D2C")}>{q.who} · {q.event}</figcaption></figure>))}
+</div>
+</div>
+
+<form id="formulario" className="form" onSubmit={submit} style={css("margin-top: 48px; background: #FFFFFF; color: #062420; border-radius: 26px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 16px; align-content: start")}>
+<div style={css("grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 16px")}>
+<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 30px; color: #0B6E99")}>{F.title}</h3>
+<span style={css("font-size: 13.5px; color: #2D5A52")}><span className="req">*</span> {F.required.replace('* ', '')}</span>
+</div>
+<label style={css(label)}><span>{F.org}<Req /></span><input name="organizacion" type="text" required autoComplete="organization" style={css(field)} /></label>
+<label style={css(label)}><span>{F.name}<Req /></span><input name="contacto" type="text" required autoComplete="name" style={css(field)} /></label>
+<label style={css(label)}><span>{F.email}<Req /></span><input name="correo" type="email" required autoComplete="email" style={css(field)} /></label>
+<label style={css(label)}><span>{F.phone}</span><input name="whatsapp" type="tel" autoComplete="tel" style={css(field)} /></label>
+<label style={css(label)}><span>{F.type}<Req /></span><select name="tipo" required value={type} onChange={(e) => setType(e.target.value)} style={css(field)}><option value="" disabled>{F.typePick}</option>{F.types.map((o, i) => (<option key={i} value={String(i)}>{o}</option>))}</select></label>
+{isOther ? (<label style={css(label)}><span>{F.other}<Req /></span><input name="tipo_otro" type="text" required style={css(field)} /></label>) : null}
+<label style={css(label)}><span>{F.origin}<Req /></span><input name="origen" type="text" required style={css(field)} /></label>
+<label className="f-half" style={css(label)}><span>{F.size}<Req /></span><select name="tamano" required value={size} onChange={(e) => { setSize(e.target.value); setCard(''); }} style={css(field)}><option value="" disabled>{F.sizePick}</option>{SIZE_OPTIONS.es.map((o, i) => (<option key={i} value={o}>{SIZE_OPTIONS[lang][i]}</option>))}</select></label>
+<label className="f-half" style={css(label)}><span>{F.attendees}</span><input name="asistentes" type="number" min="1" inputMode="numeric" style={css(field)} /></label>
+<fieldset style={css("grid-column: 1 / -1; border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px 16px; align-items: end")}>
+<legend style={css("font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 4px")}>{lang === 'es' ? 'Fechas tentativas' : 'Tentative dates'}<Req /></legend>
+<label style={css(label)}><span>{F.month}</span><select name="mes" required defaultValue="" style={css(field)}><option value="" disabled>{F.monthPick}</option>{MONTH_NAMES[lang].map((m, i) => (<option key={i} value={String(i + 1)}>{m}</option>))}</select></label>
+<label style={css(label)}><span>{F.year}</span><select name="anio" required defaultValue="" style={css(field)}><option value="" disabled>{F.yearPick}</option>{YEARS.map((y) => (<option key={y} value={y}>{y}</option>))}</select></label>
+<label style={css("display: flex; gap: 10px; align-items: center; font-size: 15px; min-height: 48px")}><input name="fechas_flexibles" type="checkbox" style={css("width: 22px; height: 22px; margin: 0")} />{F.flexible}</label>
+</fieldset>
+<label className="f-half" style={css(label)}><span>{F.rooms}</span><input name="habitaciones_pico" type="number" min="0" inputMode="numeric" style={css(field)} /></label>
+<label className="f-half" style={css(label)}><span>{F.nights}</span><input name="noches" type="number" min="0" inputMode="numeric" style={css(field)} /></label>
+<label style={css("grid-column: 1 / -1; " + label)}><span>{F.space}</span><input name="salones" type="text" style={css(field)} /></label>
+<label style={css("grid-column: 1 / -1; " + label)}><span>{F.source}</span><input name="fuente" type="text" style={css(field)} /></label>
+<div className="hp" aria-hidden="true"><label>{F.honeypot}<input name="sitio_web" type="text" tabIndex={-1} autoComplete="off" /></label></div>
+<input type="hidden" name="tarjeta" value={card} />
+<div style={css("grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px")}>
+<label style={css("display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px")}><input name="consentimiento" type="checkbox" required style={css("width: 22px; height: 22px; margin: 0; flex: 0 0 auto")} /><span>{F.consent}<Req /></span></label>
+<span style={css("font-size: 13.5px; color: #2D5A52; padding-left: 32px")}>{F.privacy} <Flag t={t} /></span>
+</div>
+<button type="submit" style={css("grid-column: 1 / -1; justify-self: start; background: #F8C24B; color: #062420; font-weight: 700; font-size: 18px; padding: 14px 34px; border: 0; border-radius: 999px; cursor: pointer")}>{F.submit}</button>
+{sent ? (<div role="status" tabIndex={-1} ref={statusRef} style={css("grid-column: 1 / -1; margin: 0; background: #E8F7F3; color: #0F4D2C; border-radius: 14px; padding: 14px 18px")}><strong style={css("display: block; font-size: 17px")}>{F.sentTitle}</strong><span style={css("font-size: 15.5px")}>{F.sent}</span></div>) : null}
 </form>
 </div>
 </section>
 
 <footer style={css("background: #062F45; color: #D6E9F2")}>
-<div style={css("max-width: 1240px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 14px")}>
-<span style={css("font-weight: 700; color: #FFFFFF; flex: 1 1 100%")}>{V.t.footer.official}</span>
-<span>{V.t.footer.data}</span>
-<span>{V.t.photos.credit}</span>
+<div style={css("max-width: 1240px; margin: 0 auto; padding: 32px 24px 88px; display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 14px")}>
+<span style={css("font-weight: 700; color: #FFFFFF; flex: 1 1 100%")}>{t.footer.official}</span>
+<span style={css("flex: 1 1 100%")}>{t.footer.contact} · <a href={waLink(t.apoyo.waText)} target="_blank" rel="noopener noreferrer" style={css("color: #9FE0C9; font-weight: 700")}>{t.apoyo.contact.wa}</a></span>
+<span>{t.footer.data}</span>
+<span>{t.photos.credit}</span>
 </div>
 </footer>
 
+<a className="wa-fab" href={waLink(t.apoyo.waText)} target="_blank" rel="noopener noreferrer"><ChatIcon size={20} />{t.apoyo.waFab}</a>
+
 </div></React.Fragment>);
-  }
 }
 
-
-const SWITCH = [
-  { id: 1, short: 'Opción 1', long: ' · Selva y mar' },
-  { id: 2, short: 'Opción 2', long: ' · Postal tropical' }
-];
-const SWITCH_CSS = '.ixz-switch{position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-family:system-ui,sans-serif}' +
-  '.ixz-switch button{border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600;font-family:inherit;font-size:14px;background:transparent;color:#0A3D5C}' +
-  '.ixz-switch button[aria-pressed="true"]{background:#0A3D5C;color:#fff}' +
-  '@media (max-width:600px){.ixz-switch .long{display:none}.ixz-switch button{padding:8px 12px;font-size:13px}}';
-
-function App() {
-  const [opt, setOpt] = React.useState(() => (window.location.hash === '#opcion2' ? 2 : 1));
-  const pick = (id) => {
-    setOpt(id);
-    try { history.replaceState(null, '', id === 2 ? '#opcion2' : '#opcion1'); } catch (e) { /* ignore */ }
-    window.scrollTo(0, 0);
-  };
-  return (
-    <React.Fragment>
-      {opt === 1 ? <OptionSelvaYMar /> : <OptionPostalTropical />}
-      <style>{SWITCH_CSS}</style>
-      <div className="ixz-switch" role="group" aria-label="Opción de diseño / Design option">
-        {SWITCH.map((s) => (
-          <button key={s.id} type="button" aria-pressed={opt === s.id ? 'true' : 'false'} onClick={() => pick(s.id)}>
-            {s.short}<span className="long">{s.long}</span>
-          </button>
-        ))}
-      </div>
-    </React.Fragment>
-  );
-}
-
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<Guide />);

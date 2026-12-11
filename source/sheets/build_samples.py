@@ -1,6 +1,9 @@
 """Sample venue sheet (Azul Ixtapa) and sample experience profile (Paseo Capricho del Rey), ES and EN, HTML printed to PDF."""
 import asyncio, base64, html, pathlib
 from playwright.async_api import async_playwright
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from pdf_option2 import restyle  # Option 2 look, chosen 11 Dec 2026
 
 ROOT = pathlib.Path('/home/claude/fs')
 OUT = ROOT / 'samples'
@@ -428,7 +431,7 @@ async def main():
         pg = await b.new_page(viewport={'width': 816, 'height': 1056})
         for t, pages in jobs:
             h = OUT / f"{t['file']}.html"
-            h.write_text(doc(t, pages), encoding='utf-8')
+            h.write_text(restyle(doc(t, pages)), encoding='utf-8')
             await pg.goto(h.as_uri())
             await pg.evaluate('document.fonts.ready')
             await pg.wait_for_timeout(250)
