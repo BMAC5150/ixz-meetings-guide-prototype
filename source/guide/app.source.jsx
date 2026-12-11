@@ -205,7 +205,7 @@ var COPY = {
       ],
       incentive: [
         { title: 'Gala frente al mar', text: 'Premiación con la bahía de fondo.' },
-        { title: 'Isla o catamarán privado', text: 'Un día solo para el grupo.' },
+        { title: 'Día privado en Isla Ixtapa', text: 'Lanchas, playa y enramada solo para el grupo.', sheet: 'sheets/Muestra-ficha-de-experiencia-Isla-Ixtapa-ES.pdf', sheetLabel: 'Ficha operativa · PDF (muestra)' },
         { title: 'Mezcal Cupreata', text: 'Cata del mezcal de Guerrero.' },
         { title: 'Golf para ganadores', text: 'Palma Real o Marina Ixtapa.' }
       ],
@@ -418,7 +418,7 @@ var COPY = {
       ],
       incentive: [
         { title: 'Gala by the sea', text: 'Awards night with the bay behind.' },
-        { title: 'Private island or catamaran', text: 'A day for the group alone.' },
+        { title: 'Private day on Isla Ixtapa', text: 'Boats, beach and enramada for the group alone.', sheet: 'sheets/Sample-experience-profile-Isla-Ixtapa-EN.pdf', sheetLabel: 'Operating sheet · PDF (sample)' },
         { title: 'Cupreata mezcal', text: 'A tasting of Guerrero’s mezcal.' },
         { title: 'Golf for top performers', text: 'Palma Real or Marina Ixtapa.' }
       ],
@@ -874,11 +874,11 @@ function Guide() {
 <h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(34px, 4vw, 50px); line-height: 1.1")}>{t.exp.q}</h2>
 <p style={css("margin: 10px 0 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(24px, 3vw, 30px); line-height: 1.2")}>{t.hero.promiseA} <span style={css("font-style: italic; color: #F8C24B")}>{t.hero.promiseB}</span></p>
 <div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 32px")}>
-{[[t.exp.meetTitle, t.exp.meeting, 'background: #1E7A46; color: #FFFFFF', '#E8F5EC'], [t.exp.incTitle, t.exp.incentive, 'background: #CFEFEA; color: #062420', '#2D5A52']].map(([title, list, box, sub], j) => (
+{[[t.exp.meetTitle, t.exp.meeting, 'background: #1E7A46; color: #FFFFFF', '#E8F5EC', '#FFFFFF'], [t.exp.incTitle, t.exp.incentive, 'background: #CFEFEA; color: #062420', '#2D5A52', '#0A5277']].map(([title, list, box, sub, linkCol], j) => (
 <div key={j}>
 <h3 style={css("margin: 0 0 14px; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8CCB7E")}>{title}</h3>
 <div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px")}>
-{list.map((e, i) => (<div key={i} style={css('border-radius: 16px; padding: 16px 18px; ' + box)}><span style={css("display: block; font-weight: 700; font-size: 17px; line-height: 1.25")}>{e.title}</span><span style={css('display: block; margin-top: 4px; font-size: 14.5px; color: ' + sub)}>{e.text}</span>{e.sheet ? (<a href={e.sheet} style={css("display: block; margin-top: 8px; font-size: 14.5px; font-weight: 700; color: #FFFFFF")}>{e.sheetLabel} ↓</a>) : null}</div>))}
+{list.map((e, i) => (<div key={i} style={css('border-radius: 16px; padding: 16px 18px; ' + box)}><span style={css("display: block; font-weight: 700; font-size: 17px; line-height: 1.25")}>{e.title}</span><span style={css('display: block; margin-top: 4px; font-size: 14.5px; color: ' + sub)}>{e.text}</span>{e.sheet ? (<a href={e.sheet} style={css('display: block; margin-top: 8px; font-size: 14.5px; font-weight: 700; color: ' + linkCol)}>{e.sheetLabel} ↓</a>) : null}</div>))}
 </div>
 </div>))}
 </div>
