@@ -113,6 +113,7 @@ var COPY = {
       q: '¿Funciona para mi grupo?',
       lead: 'De 20 a 300, perfecto. Hasta 800, con nuestro apoyo.',
       ask: 'Pedir propuesta',
+      itinBtn: 'Itinerario de muestra',
       sizes: [
         { range: '20–60', form: '20–60', title: 'Consejos y retiros', text: 'Hoteles boutique o sala privada.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-consejo-Thompson-Zihuatanejo-ES.pdf', itinLabel: 'Itinerario de muestra: consejo de la CDMX en Thompson Zihuatanejo · PDF' },
         { range: '100–300', form: '100–300', title: 'Lo que mejor hacemos', text: 'Convenciones, incentivos y reuniones de empresa.', tone: 'best', itin: 'itineraries/Itinerario-muestra-incentivo-Calgary-Las-Brisas-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: incentivo desde Calgary en Las Brisas Ixtapa · PDF' },
@@ -326,6 +327,7 @@ var COPY = {
       q: 'Is it right for my group?',
       lead: '20 to 300, perfect. Up to 800, with our support.',
       ask: 'Request a proposal',
+      itinBtn: 'Sample itinerary',
       sizes: [
         { range: '20–60', form: '20–60', title: 'Boards and retreats', text: 'Boutique hotels or a private room.', tone: 'ok', itin: 'itineraries/Sample-itinerary-board-retreat-Thompson-Zihuatanejo-EN.pdf', itinLabel: 'Sample itinerary: Mexico City board at Thompson Zihuatanejo · PDF' },
         { range: '100–300', form: '100–300', title: 'What we do best', text: 'Conferences, incentives and company meetings.', tone: 'best', itin: 'itineraries/Sample-itinerary-incentive-Calgary-Las-Brisas-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: Calgary incentive at Las Brisas Ixtapa · PDF' },
@@ -730,7 +732,7 @@ function Guide() {
 <span style={css("font-weight: 700; font-size: 18px; margin-top: 6px")}>{s.title}</span>
 <span style={css("font-size: 15.5px; color: #2D5A52; max-width: 240px")}>{s.text}</span>
 <a href="#formulario" onClick={() => { setSize(s.form); setCard(s.range); }} style={css("margin-top: 4px; background: #0B6E99; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15.5px; padding: 10px 18px; border-radius: 12px")}>{t.grupo.ask} · {s.range}</a>
-{s.itin ? (<a href={s.itin} style={css("font-size: 14.5px; font-weight: 700; line-height: 1.35; color: #0B6E99; max-width: 260px; text-underline-offset: 3px")}>{s.itinLabel} ↓</a>) : null}
+{s.itin ? (<a href={s.itin} aria-label={s.itinLabel} title={s.itinLabel} style={css("display: inline-block; background: #1E7A46; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1.2; padding: 10px 20px; border-radius: 999px; white-space: nowrap")}>{t.grupo.itinBtn}</a>) : null}
 </div>);
 })}
 </div>
