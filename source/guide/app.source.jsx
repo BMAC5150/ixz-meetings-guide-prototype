@@ -148,12 +148,13 @@ var COPY = {
       lead: 'Cada sede en la misma ficha, en orden alfabético.',
       note: 'Datos publicados por cada recinto, sin inspección. Capacidades máximas.',
       venues: [
-        { img: IMG["a48dc6b6068ccfc1e64071d3a443aaae"], imgAlt: 'Azul Ixtapa', name: 'Azul Ixtapa', zone: 'Ixtapa', n1: '1,790.75 m²', l1: 'salón principal', n2: '2,400', l2: 'en auditorio', rooms: '≈ 723 habitaciones, 2 hoteles' },
+        { img: IMG["a48dc6b6068ccfc1e64071d3a443aaae"], imgAlt: 'Azul Ixtapa', name: 'Azul Ixtapa', zone: 'Ixtapa', n1: '1,790.75 m²', l1: 'salón principal', n2: '2,400', l2: 'en auditorio', rooms: '≈ 723 habitaciones, 2 hoteles', sheet: 'sheets/Muestra-ficha-de-sede-Azul-Ixtapa-ES.pdf' },
         { img: IMG["d98dd333cf9051f18eeae15aa1df4be0"], imgAlt: 'El Partenón', name: 'El Partenón', zone: 'Zihuatanejo', n1: '500', l1: 'personas', n2: 'Foro', l2: 'al aire libre', rooms: 'Recinto municipal, sin hospedaje' },
         { img: IMG["a29b8c097b354e6e15cc981ea49c7f79"], imgAlt: 'Las Brisas Ixtapa', name: 'Las Brisas Ixtapa', zone: 'Ixtapa', n1: '936 m²', l1: 'salón principal', n2: '1,100', l2: 'en auditorio', rooms: '416 habitaciones' },
         { img: IMG["692c6d40c4b0ff3cc0638b876cdbe4c8"], imgAlt: 'Thompson Zihuatanejo', name: 'Thompson Zihuatanejo', zone: 'Zihuatanejo', n1: '12', l1: 'sala de consejo', n2: '300', l2: 'en la playa', rooms: '56 habitaciones' }
       ],
       plan: 'Plano PDF · próximamente',
+      sheetLabel: 'Ficha de sede y plano · PDF (muestra)',
       more: 'Más sedes conforme cada hotel entregue su ficha.'
     },
     exp: {
@@ -162,7 +163,7 @@ var COPY = {
       incTitle: 'Para incentivos',
       meeting: [
         { title: 'Plenaria en El Partenón', text: 'Foro al aire libre, hasta 500.' },
-        { title: 'Recepción en Capricho del Rey', text: 'Cena o coctel del grupo.' },
+        { title: 'Recepción en Capricho del Rey', text: 'Cena o coctel del grupo.', sheet: 'sheets/Muestra-ficha-de-experiencia-Capricho-del-Rey-ES.pdf', sheetLabel: 'Ficha operativa · PDF (muestra)' },
         { title: 'Consejo en Zihuatanejo', text: 'Hotel boutique, sala privada.' },
         { title: 'Comidas de trabajo', text: 'Tiritas, pescado a la talla, pozole.' },
         { title: 'Integración con propósito', text: 'Reforestación de manglar.' }
@@ -308,12 +309,13 @@ var COPY = {
       lead: 'Every venue on the same sheet, in alphabetical order.',
       note: 'Figures published by each venue, not inspected. Maximum capacities.',
       venues: [
-        { img: IMG["a48dc6b6068ccfc1e64071d3a443aaae"], imgAlt: 'Azul Ixtapa', name: 'Azul Ixtapa', zone: 'Ixtapa', n1: '1,790.75 m²', l1: 'main hall', n2: '2,400', l2: 'theatre-style', rooms: '≈ 723 rooms, 2 hotels' },
+        { img: IMG["a48dc6b6068ccfc1e64071d3a443aaae"], imgAlt: 'Azul Ixtapa', name: 'Azul Ixtapa', zone: 'Ixtapa', n1: '1,790.75 m²', l1: 'main hall', n2: '2,400', l2: 'theatre-style', rooms: '≈ 723 rooms, 2 hotels', sheet: 'sheets/Sample-venue-sheet-Azul-Ixtapa-EN.pdf' },
         { img: IMG["d98dd333cf9051f18eeae15aa1df4be0"], imgAlt: 'El Partenón', name: 'El Partenón', zone: 'Zihuatanejo', n1: '500', l1: 'people', n2: 'Forum', l2: 'open-air', rooms: 'Municipal venue, no rooms' },
         { img: IMG["a29b8c097b354e6e15cc981ea49c7f79"], imgAlt: 'Las Brisas Ixtapa', name: 'Las Brisas Ixtapa', zone: 'Ixtapa', n1: '936 m²', l1: 'main hall', n2: '1,100', l2: 'theatre-style', rooms: '416 rooms' },
         { img: IMG["692c6d40c4b0ff3cc0638b876cdbe4c8"], imgAlt: 'Thompson Zihuatanejo', name: 'Thompson Zihuatanejo', zone: 'Zihuatanejo', n1: '12', l1: 'boardroom', n2: '300', l2: 'on the beach', rooms: '56 rooms' }
       ],
       plan: 'Floor plan PDF · soon',
+      sheetLabel: 'Venue sheet and floor plan · PDF (sample)',
       more: 'More venues as each hotel returns its sheet.'
     },
     exp: {
@@ -322,7 +324,7 @@ var COPY = {
       incTitle: 'For incentives',
       meeting: [
         { title: 'Plenary at El Partenón', text: 'Open-air forum, up to 500.' },
-        { title: 'Reception at Capricho del Rey', text: 'Group dinner or cocktail.' },
+        { title: 'Reception at Capricho del Rey', text: 'Group dinner or cocktail.', sheet: 'sheets/Sample-experience-profile-Capricho-del-Rey-EN.pdf', sheetLabel: 'Operating sheet · PDF (sample)' },
         { title: 'Board in Zihuatanejo', text: 'Boutique hotel, private room.' },
         { title: 'Working meals', text: 'Tiritas, pescado a la talla, pozole.' },
         { title: 'Team building with purpose', text: 'Mangrove reforestation.' }
@@ -629,7 +631,7 @@ class OptionSelvaYMar extends React.Component {
 <div style={css("display: flex; flex-direction: column")}><span style={css("font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1; color: #0A3D5C")}>{v.n2}</span><span style={css("font-size: 13px; color: #4A5E6A")}>{v.l2}</span></div>
 </div>
 <span style={css("font-size: 15px")}>{v.rooms}</span>
-<span style={css("margin-top: auto; font-size: 13.5px; font-weight: 500; color: #0E7C86")}>{V.t.sedes.plan}</span>
+{v.sheet ? (<a href={v.sheet} style={css("margin-top: auto; font-size: 14px; font-weight: 600; color: #0E7C86")}>{V.t.sedes.sheetLabel} ↓</a>) : (<span style={css("margin-top: auto; font-size: 13.5px; font-weight: 500; color: #0E7C86")}>{V.t.sedes.plan}</span>)}
 </div>
 </div>
 </React.Fragment>))}
@@ -656,11 +658,11 @@ class OptionSelvaYMar extends React.Component {
 <div style={css("display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: stretch")}>
 <div style={css("flex: 1 1 300px; min-width: 0")}>
 <h3 style={css("margin: 0 0 6px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F6B49A")}>{V.t.exp.meetTitle}</h3>
-{(V.t.exp.meeting || []).map((e, __i) => (<React.Fragment key={__i}><div style={css("padding: 14px 0; border-bottom: 1px solid #2A6E93")}><span style={css("display: block; font-family: 'Cormorant Garamond', serif; font-size: 21px")}>{e.title}</span><span style={css("font-size: 15.5px; color: #D3E6F0")}>{e.text}</span></div></React.Fragment>))}
+{(V.t.exp.meeting || []).map((e, __i) => (<React.Fragment key={__i}><div style={css("padding: 14px 0; border-bottom: 1px solid #2A6E93")}><span style={css("display: block; font-family: 'Cormorant Garamond', serif; font-size: 21px")}>{e.title}</span><span style={css("font-size: 15.5px; color: #D3E6F0")}>{e.text}</span>{e.sheet ? (<a href={e.sheet} style={css("display: block; margin-top: 4px; font-size: 14.5px; font-weight: 600; color: #FFFFFF")}>{e.sheetLabel} ↓</a>) : null}</div></React.Fragment>))}
 </div>
 <div style={css("flex: 1 1 300px; min-width: 0")}>
 <h3 style={css("margin: 0 0 6px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F6B49A")}>{V.t.exp.incTitle}</h3>
-{(V.t.exp.incentive || []).map((e, __i) => (<React.Fragment key={__i}><div style={css("padding: 14px 0; border-bottom: 1px solid #2A6E93")}><span style={css("display: block; font-family: 'Cormorant Garamond', serif; font-size: 21px")}>{e.title}</span><span style={css("font-size: 15.5px; color: #D3E6F0")}>{e.text}</span></div></React.Fragment>))}
+{(V.t.exp.incentive || []).map((e, __i) => (<React.Fragment key={__i}><div style={css("padding: 14px 0; border-bottom: 1px solid #2A6E93")}><span style={css("display: block; font-family: 'Cormorant Garamond', serif; font-size: 21px")}>{e.title}</span><span style={css("font-size: 15.5px; color: #D3E6F0")}>{e.text}</span>{e.sheet ? (<a href={e.sheet} style={css("display: block; margin-top: 4px; font-size: 14.5px; font-weight: 600; color: #FFFFFF")}>{e.sheetLabel} ↓</a>) : null}</div></React.Fragment>))}
 </div>
 <img src={IMG["c98e18b2162e37e5ef51c729307743e0"]} alt={V.t.photos.ballet} loading="lazy" style={css("flex: 1 1 300px; min-width: 0; width: 100%; min-height: 380px; max-height: 520px; object-fit: cover; border-radius: 200px 200px 26px 26px; border: 2px solid #2A82AD")} />
 </div>
@@ -974,7 +976,7 @@ class OptionPostalTropical extends React.Component {
 <div style={css("display: flex; flex-direction: column")}><span style={css("font-size: 30px; font-weight: 700; line-height: 1; color: #0F4D2C")}>{v.n2}</span><span style={css("font-size: 13px; color: #2D5A52")}>{v.l2}</span></div>
 </div>
 <span style={css("font-size: 15px")}>{v.rooms}</span>
-<span style={css("margin-top: auto; font-size: 13.5px; font-weight: 600; color: #0B6E99")}>{V.t.sedes.plan}</span>
+{v.sheet ? (<a href={v.sheet} style={css("margin-top: auto; font-size: 14px; font-weight: 700; color: #0B6E99")}>{V.t.sedes.sheetLabel} ↓</a>) : (<span style={css("margin-top: auto; font-size: 13.5px; font-weight: 600; color: #0B6E99")}>{V.t.sedes.plan}</span>)}
 </div>
 </React.Fragment>))}
 </div>
@@ -1000,7 +1002,7 @@ class OptionPostalTropical extends React.Component {
 <div>
 <h3 style={css("margin: 0 0 14px; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8CCB7E")}>{V.t.exp.meetTitle}</h3>
 <div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px")}>
-{(V.t.exp.meeting || []).map((e, __i) => (<React.Fragment key={__i}><div style={css("background: #1E7A46; border-radius: 20px; padding: 16px 18px")}><span style={css("display: block; font-weight: 700; font-size: 17px; line-height: 1.25")}>{e.title}</span><span style={css("display: block; margin-top: 4px; font-size: 14.5px; color: #E8F5EC")}>{e.text}</span></div></React.Fragment>))}
+{(V.t.exp.meeting || []).map((e, __i) => (<React.Fragment key={__i}><div style={css("background: #1E7A46; border-radius: 20px; padding: 16px 18px")}><span style={css("display: block; font-weight: 700; font-size: 17px; line-height: 1.25")}>{e.title}</span><span style={css("display: block; margin-top: 4px; font-size: 14.5px; color: #E8F5EC")}>{e.text}</span>{e.sheet ? (<a href={e.sheet} style={css("display: block; margin-top: 8px; font-size: 14.5px; font-weight: 700; color: #FFFFFF")}>{e.sheetLabel} ↓</a>) : null}</div></React.Fragment>))}
 </div>
 </div>
 <div>
