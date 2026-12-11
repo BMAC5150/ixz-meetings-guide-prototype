@@ -88,9 +88,9 @@ var COPY = {
       q: '¿Funciona para mi grupo?',
       lead: 'De 20 a 300, perfecto. Hasta 800, con nuestro apoyo.',
       sizes: [
-        { range: '20–60', title: 'Consejos y retiros', text: 'Hoteles boutique o sala privada.', tone: 'ok' },
-        { range: '100–300', title: 'Lo que mejor hacemos', text: 'Convenciones, incentivos y reuniones de empresa.', tone: 'best' },
-        { range: '300–800', title: 'Con nuestro apoyo', text: 'Varios hoteles y el salón más grande.', tone: 'ok' }
+        { range: '20–60', title: 'Consejos y retiros', text: 'Hoteles boutique o sala privada.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-consejo-Thompson-Zihuatanejo-ES.pdf', itinLabel: 'Itinerario de muestra: consejo de la CDMX en Thompson Zihuatanejo · PDF' },
+        { range: '100–300', title: 'Lo que mejor hacemos', text: 'Convenciones, incentivos y reuniones de empresa.', tone: 'best', itin: 'itineraries/Itinerario-muestra-incentivo-Calgary-Las-Brisas-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: incentivo desde Calgary en Las Brisas Ixtapa · PDF' },
+        { range: '300–800', title: 'Con nuestro apoyo', text: 'Varios hoteles y el salón más grande.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-congreso-medico-Azul-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: congreso médico en Azul Ixtapa · PDF' }
       ],
       zihua: { name: 'Zihuatanejo', text: 'Pueblo Mágico: el Paseo del Pescador, el mercado y la bahía.' },
       ixtapa: { name: 'Ixtapa', text: 'Hoteles frente al mar, salones, golf y marina.' },
@@ -249,9 +249,9 @@ var COPY = {
       q: 'Is it right for my group?',
       lead: '20 to 300, perfect. Up to 800, with our support.',
       sizes: [
-        { range: '20–60', title: 'Boards and retreats', text: 'Boutique hotels or a private room.', tone: 'ok' },
-        { range: '100–300', title: 'What we do best', text: 'Conferences, incentives and company meetings.', tone: 'best' },
-        { range: '300–800', title: 'With our support', text: 'Several hotels and the largest hall.', tone: 'ok' }
+        { range: '20–60', title: 'Boards and retreats', text: 'Boutique hotels or a private room.', tone: 'ok', itin: 'itineraries/Sample-itinerary-board-retreat-Thompson-Zihuatanejo-EN.pdf', itinLabel: 'Sample itinerary: Mexico City board at Thompson Zihuatanejo · PDF' },
+        { range: '100–300', title: 'What we do best', text: 'Conferences, incentives and company meetings.', tone: 'best', itin: 'itineraries/Sample-itinerary-incentive-Calgary-Las-Brisas-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: Calgary incentive at Las Brisas Ixtapa · PDF' },
+        { range: '300–800', title: 'With our support', text: 'Several hotels and the largest hall.', tone: 'ok', itin: 'itineraries/Sample-itinerary-medical-congress-Azul-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: medical congress at Azul Ixtapa · PDF' }
       ],
       zihua: { name: 'Zihuatanejo', text: 'Pueblo Mágico: the Paseo del Pescador, the market and the bay.' },
       ixtapa: { name: 'Ixtapa', text: 'Beachfront hotels, meeting rooms, golf and a marina.' },
@@ -395,7 +395,8 @@ class OptionSelvaYMar extends React.Component {
       if (s.tone === 'best') { card += 'background: #0E7C86; color: #FFFFFF'; range += 'color: #FFFFFF'; }
       else if (s.tone === 'no') { card += 'background: transparent; border: 1.5px dashed #6E8A7E; color: #1C3747'; range += 'color: #6E8A7E; text-decoration: line-through'; }
       else { card += 'background: #FFF9EE; color: #0D2533'; range += 'color: #2F7D4F'; }
-      return Object.assign({}, s, { cardStyle: card, rangeStyle: range });
+      var itin = 'margin-top: auto; padding-top: 10px; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-decoration: underline; text-underline-offset: 3px; color: ' + (s.tone === 'best' ? '#FFFFFF' : '#0E7C86');
+      return Object.assign({}, s, { cardStyle: card, rangeStyle: range, itinStyle: itin });
     });
     var roads = t.llegar.roads.map(function (r) {
       return Object.assign({}, r, { barStyle: 'height: 10px; border-radius: 999px; background: #2F7D4F; width: ' + Math.round(r.hours / 8 * 100) + '%' });
@@ -530,6 +531,7 @@ class OptionSelvaYMar extends React.Component {
 <span style={css(s.rangeStyle)}>{s.range}</span>
 <span style={css("font-weight: 600; font-size: 18px")}>{s.title}</span>
 <span style={css("font-size: 15.5px; opacity: 0.9")}>{s.text}</span>
+{s.itin ? (<a href={s.itin} style={css(s.itinStyle)}>{s.itinLabel} ↓</a>) : null}
 </div>
 </React.Fragment>))}
 </div>
@@ -877,6 +879,7 @@ class OptionPostalTropical extends React.Component {
 <div style={css(s.badgeStyle)}><span style={css("font-weight: 800; font-size: 32px; line-height: 1")}>{s.range}</span></div>
 <span style={css("font-weight: 700; font-size: 18px; margin-top: 6px")}>{s.title}</span>
 <span style={css("font-size: 15.5px; color: #2D5A52; max-width: 240px")}>{s.text}</span>
+{s.itin ? (<a href={s.itin} style={css("margin-top: 4px; font-size: 14.5px; font-weight: 700; line-height: 1.35; color: #0B6E99; max-width: 260px; text-underline-offset: 3px")}>{s.itinLabel} ↓</a>) : null}
 </div>
 </React.Fragment>))}
 </div>
