@@ -28,6 +28,7 @@ Open the GitHub Pages address for this repo on a phone or computer. To open it l
 - Apoyo: contact card with WhatsApp, ten planner questions, testimonials, then the form.
 - Form: required fields, month and year, "Otro" opens a text box, group size, spam trap, privacy notice line, confirmation of next steps.
 - WhatsApp: contact card, footer, and a floating button on phones. Until the OCV number is confirmed, the link opens WhatsApp with the message ready and no number.
+- PDFs: the fact sheet, the two sample sheets and the three sample itineraries rebuilt in Option 2 (Jost and Figtree, Option 2 colours, solid borders). `source/pdf_option2.py` applies the look in all three build scripts. The fact sheet's road line now matches the page (drive times only), and "≈ 7 km" is marked to confirm.
 - Figures: "10 vuelos nacionales diarios" replaced with AFAC air arrivals (349,874 in 2025); "4 de cada 5" line removed; "≈ 7 km" marked Por confirmar.
 
 ## Added 10 Dec 2026 (draft copy, for review)

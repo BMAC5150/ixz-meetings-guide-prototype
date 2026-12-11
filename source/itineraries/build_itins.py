@@ -4,6 +4,7 @@ from playwright.async_api import async_playwright
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, TextStringObject
 import build_samples as B
+from pdf_option2 import restyle  # Option 2 look, chosen 11 Dec 2026
 
 E = B.E
 OUT = B.ROOT / 'itineraries'
@@ -320,7 +321,7 @@ async def main():
                 t = J[k]
                 html = B.doc(t, pages(t)).replace('</style>', CSS_X + '</style>', 1)
                 h = OUT / f"{t['file']}.html"
-                h.write_text(html, encoding='utf-8')
+                h.write_text(restyle(html), encoding='utf-8')
                 await pg.goto(h.as_uri())
                 await pg.evaluate('document.fonts.ready')
                 await pg.wait_for_timeout(250)

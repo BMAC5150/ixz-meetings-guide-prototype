@@ -1,6 +1,9 @@
 """Build the Ixtapa-Zihuatanejo business events fact sheet (ES and EN) as HTML, then print to PDF."""
 import asyncio, base64, html, pathlib
 from playwright.async_api import async_playwright
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from pdf_option2 import restyle  # Option 2 look, chosen 11 Dec 2026
 
 ROOT = pathlib.Path('/home/claude/fs')
 FONTS = ROOT / 'node_modules/@fontsource'
@@ -55,8 +58,8 @@ C = {
             ('300–800', 'Con nuestro apoyo', 'Varios hoteles y el salón más grande.', '')],
   'ixtapa': ('Ixtapa', 'Hoteles frente al mar, salones, golf y marina.'),
   'zihua': ('Zihuatanejo', 'Pueblo Mágico desde el 26 de junio de 2023: el Paseo del Pescador, el mercado y la bahía.'),
-  'km': '≈ 7 km entre ambos',
-  'getQ': '¿Cómo llega mi gente?', 'getLead': '4 de cada 5 huéspedes mexicanos llegan por carretera.', 'getSrc': 'AFAC y Datatur, 2025',
+  'km': '≈ 7 km entre ambos · por confirmar',
+  'getQ': '¿Cómo llega mi gente?', 'getLead': 'De 3.5 a 8 horas por carretera desde Michoacán, el Bajío, Guadalajara y la CDMX.', 'getSrc': 'Tiempos de manejo, no de autobús',
   'roadT': 'Por carretera', 'airT': 'Por avión, sin escalas', 'xferT': 'Del aeropuerto',
   'roads': [('Morelia', '3.5–4 h'), ('León', '5–5.5 h'), ('Querétaro', '6 h'), ('Guadalajara', '≈ 6 h'), ('Ciudad de México', '7–8 h')],
   'roadNote': 'Operadores de autobús para grupos y contactos 24 h: en preparación.',
@@ -132,8 +135,8 @@ C = {
             ('300–800', 'With our support', 'Several hotels and the largest hall.', '')],
   'ixtapa': ('Ixtapa', 'Beachfront hotels, meeting rooms, golf and a marina.'),
   'zihua': ('Zihuatanejo', 'Pueblo Mágico since 26 June 2023: the Paseo del Pescador, the market and the bay.'),
-  'km': '≈ 7 km apart',
-  'getQ': 'How do my people get here?', 'getLead': '4 in 5 Mexican hotel guests arrive by road.', 'getSrc': 'AFAC and Datatur, 2025',
+  'km': '≈ 7 km apart · to confirm',
+  'getQ': 'How do my people get here?', 'getLead': '3.5 to 8 hours by road from Michoacán, the Bajío, Guadalajara and Mexico City.', 'getSrc': 'Drive times, not coach times',
   'roadT': 'By road', 'airT': 'By air, nonstop', 'xferT': 'From the airport',
   'roads': [('Morelia', '3.5–4 h'), ('León', '5–5.5 h'), ('Querétaro', '6 h'), ('Guadalajara', '≈ 6 h'), ('Mexico City', '7–8 h')],
   'roadNote': 'Group coach operators and 24-hour contacts: in preparation.',
@@ -218,10 +221,10 @@ h3{font-size:8pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;c
 .brand b{font-family:'Cormorant',serif;font-weight:600;font-size:15pt;letter-spacing:.02em}
 .kicker{font-size:7.5pt;letter-spacing:.18em;text-transform:uppercase;color:#CFE6EE;margin-top:3pt}
 .umb{margin-top:auto;font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase;color:#8FD8E8}
-.promise{font-family:'Cormorant',serif;font-weight:300;font-size:27pt;line-height:1.0;margin:4pt 0 0}
+.promise{font-family:'Cormorant',serif;font-weight:300;font-size:22pt;line-height:1.04;margin:4pt 0 0}
 .promise i{display:block;color:#8FD8E8}
 .asof{position:absolute;right:.5in;bottom:.18in;font-size:7pt;color:#FFF9EE;background:#0A3D5C;padding:2pt 7pt;border-radius:99pt}
-.body{padding:.2in .5in 0;display:flex;flex-direction:column;gap:.14in;flex:1 1 auto;min-height:0}
+.body{padding:.16in .5in 0;display:flex;flex-direction:column;gap:.11in;flex:1 1 auto;min-height:0}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7pt}
 .stat{background:#FFF9EE;border-radius:12pt;padding:6pt 10pt 6pt}
@@ -232,7 +235,7 @@ h3{font-size:8pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;c
 .fit{display:grid;grid-template-columns:1.25fr 1fr;gap:12pt;align-items:stretch}
 .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6pt;margin-top:7pt}
 .size{background:#FFF9EE;border-radius:12pt;padding:6pt 8pt}
-.size .r{font-family:'Cormorant',serif;font-weight:600;font-size:15pt;line-height:1;color:#2F7D4F}
+.size .r{font-family:'Cormorant',serif;font-weight:600;font-size:13.5pt;line-height:1;color:#2F7D4F}
 .size b{display:block;font-size:8.6pt;margin-top:3pt}
 .size span{font-size:7.8pt;color:#4A5E6A}
 .size.best{background:#0E7C86;color:#fff}.size.best .r{color:#fff}.size.best span{color:#E3F4F5}
@@ -246,7 +249,7 @@ h3{font-size:8pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;c
 .get{display:grid;grid-template-columns:1fr 1.35fr;gap:9pt;margin-top:7pt}
 .card{background:#FFF9EE;border-radius:12pt;padding:7pt 10pt}
 .card .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4pt}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:6pt;padding:2.4pt 0;border-bottom:.6pt solid #E1D6C2;font-size:8.8pt}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:6pt;padding:1.6pt 0;border-bottom:.6pt solid #E1D6C2;font-size:8.8pt}
 .row:last-child{border-bottom:0}
 .row .t{font-family:'Cormorant','Approx',serif;font-weight:600;font-size:11.5pt;color:#0A3D5C;white-space:nowrap}
 .row small{font-size:7pt;color:#4A5E6A}
@@ -375,7 +378,7 @@ async def main():
         pg = await b.new_page(viewport={'width': 816, 'height': 1056})
         for k, t in C.items():
             h = ROOT / f"{t['file']}.html"
-            h.write_text(build_html(t), encoding='utf-8')
+            h.write_text(restyle(build_html(t)), encoding='utf-8')
             await pg.goto(h.as_uri())
             await pg.evaluate('document.fonts.ready')
             await pg.wait_for_timeout(300)
@@ -387,6 +390,12 @@ async def main():
             await pg.pdf(path=str(ROOT / f"{t['file']}.pdf"), format='Letter', print_background=True,
                          margin={'top': '0', 'bottom': '0', 'left': '0', 'right': '0'})
             print(k, 'overflow px per page:', over)
+            from pypdf import PdfReader, PdfWriter
+            from pypdf.generic import NameObject, TextStringObject
+            f = ROOT / f"{t['file']}.pdf"; r = PdfReader(str(f)); w = PdfWriter(clone_from=r)
+            w.add_metadata({'/Title': r.metadata.get('/Title', t['file']), '/Author': 'OCV Ixtapa-Zihuatanejo', '/Subject': 'Borrador · no distribuir / Draft · do not distribute'})
+            w._root_object.update({NameObject('/Lang'): TextStringObject(k)})
+            w.write(str(f))
         await b.close()
 
 asyncio.run(main())
