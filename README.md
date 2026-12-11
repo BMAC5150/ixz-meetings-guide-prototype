@@ -6,16 +6,29 @@ Prototype of the Ixtapa-Zihuatanejo OCV meeting planners guide, with the downloa
 
 | Path | What it is |
 |---|---|
-| `index.html` | The guide prototype. One page, two design options (switch at the bottom), Spanish and English. |
+| `index.html` | The guide prototype. One page in the chosen design, Option 2 "Postal tropical", Spanish and English. |
 | `images/` | Photos used on the page. Permission and credit still to confirm. |
 | `fact-sheet/` | Fact sheet PDFs, Spanish and English. The "Ficha técnica / Fact sheet" buttons on the page open these. |
-| `source/guide/` | Editable source. `app.source.jsx` holds the copy in both languages and both design options; `build_index.py` rebuilds `index.html` from it. `copy2.js`, the two `.tpl.html` templates and `convert.py` are the 23 Nov design-canvas sources, kept for reference; they do not include the 10 Dec additions. |
+| `source/guide/` | Editable source. `app.source.jsx` holds the copy in both languages and the page in Option 2 (Option 1 is in the git history, before 11 Dec 2026); `build_index.py` rebuilds `index.html` from it. `copy2.js`, the two `.tpl.html` templates and `convert.py` are the 23 Nov design-canvas sources, kept for reference; they do not include the 10 Dec additions. |
 | `source/fact-sheet/` | Script that builds the fact sheet PDFs. |
 | `robots.txt` | Asks search engines not to index the prototype. |
 
 ## How to view
 
 Open the GitHub Pages address for this repo on a phone or computer. To open it locally, serve the folder (for example `python3 -m http.server`) and go to `http://localhost:8000`.
+
+## Changed 11 Dec 2026 (design review decisions)
+
+- Design: Option 2 "Postal tropical" chosen. Option 1 and the option switch removed. Solid borders instead of dashed; fewer pills ("Por confirmar" is now a text marker).
+- Phone header on one line (62 px): logo, ES/EN, "Cotizar", menu button.
+- Inicio: a strip of recent groups; testimonials and event photos moved to Apoyo.
+- Grupo y fechas: nav label renamed; "Pedir propuesta" on each size card opens the form with the group size filled in; calendar with two bands, and a month list on phones.
+- Cómo llegar: travel times as proportional bars; new lead line (drive times only).
+- Sedes: the same four figures for every venue, plus a room table per venue.
+- Apoyo: contact card with WhatsApp, ten planner questions, testimonials, then the form.
+- Form: required fields, month and year, "Otro" opens a text box, group size, spam trap, privacy notice line, confirmation of next steps.
+- WhatsApp: contact card, footer, and a floating button on phones. Until the OCV number is confirmed, the link opens WhatsApp with the message ready and no number.
+- Figures: "10 vuelos nacionales diarios" replaced with AFAC air arrivals (349,874 in 2025); "4 de cada 5" line removed; "≈ 7 km" marked Por confirmar.
 
 ## Added 10 Dec 2026 (draft copy, for review)
 
@@ -27,8 +40,9 @@ Open the GitHub Pages address for this repo on a phone or computer. To open it l
 - Figures show their source and date. Anything marked **Por confirmar / To confirm** is not verified yet:
   - air gateways, flight times and frequencies (confirm with OMA and airlines);
   - airport transfer times (to be timed);
-  - "10 vuelos nacionales diarios" on the landing page.
-- Placeholders still to fill: the named contact, the official URL, the fact-sheet QR code, testimonials.
+  - the distance and transfer time between Ixtapa and Zihuatanejo;
+  - guest-room counts for Azul Ixtapa and Thompson Zihuatanejo (from listings).
+- Placeholders still to fill: the named contact and WhatsApp number, the official URL, the fact-sheet QR code, testimonials and recent-group sizes, the privacy notice.
 - Photos: written permission from people shown, and photographer and hotel credit, are needed before any public use.
 - Venue capacities are self-reported by each venue, not inspected.
 
