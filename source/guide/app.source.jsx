@@ -45,7 +45,7 @@ const IMG = {
 
 var COPY = {
   es: {
-    draft: 'BORRADOR para revisión de la OCV · No publicar · «Por confirmar» = dato aún sin verificar',
+    draft: 'PROTOTIPO DE MUESTRA para revisión de la OCV · No publicar · «Por confirmar» = dato aún sin verificar',
     brandTop: 'Ixtapa · Zihuatanejo',
     brandSub: 'Guía oficial para reuniones',
     nav: [
@@ -206,7 +206,7 @@ var COPY = {
     mapAlt: 'Esquema: Ixtapa y Zihuatanejo a unos 7 km, entre la selva y el mar'
   },
   en: {
-    draft: 'DRAFT for OCV review · Do not publish · "To confirm" = not yet verified',
+    draft: 'SAMPLE PROTOTYPE for OCV review · Do not publish · "To confirm" = not yet verified',
     brandTop: 'Ixtapa · Zihuatanejo',
     brandSub: 'Official meetings guide',
     nav: [
