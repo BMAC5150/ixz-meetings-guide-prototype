@@ -17,6 +17,14 @@ Prototype of the Ixtapa-Zihuatanejo OCV meeting planners guide, with the downloa
 
 Open the GitHub Pages address for this repo on a phone or computer. To open it locally, serve the folder (for example `python3 -m http.server`) and go to `http://localhost:8000`.
 
+## Changed 12 Dec 2026 (BMAC copy changes)
+
+- Hero: "Un viaje. Dos paraísos." removed from above the headline. Promise now "Auténticamente mexicano. Exclusividad para tus eventos." / "Authentically Mexican. Exclusivity for your events." (also the lead of "Reuniones que inspiran").
+- "¿Por qué Ixtapa-Zihuatanejo?": new titles "Fácil acceso por carretera y por aire" / "Easy access by road and air", "Un viaje. Dos paraísos." / "One trip. Two paradises.", "De 10 a 1,000" / "From 10 to 1,000", with the text under each rewritten to match.
+- Group sizes: lead line "De 10 a 300, perfecto. Hasta 1,000, te ayudamos." / "10 to 300, perfect. Up to 1,000, we can help."; circles 10–60, 100–300, 300–1,000; third card "Con nuestra ayuda" / "With our help". "Pedir propuesta" buttons show the new ranges; the form's size list now runs Under 10, 10–60, 61–99, 100–300, 301–1,000, Over 1,000. The "Itinerario de muestra" button now sits above "Pedir propuesta".
+- The Zihuatanejo – ≈ 7 km – Ixtapa graphic is removed. How the two places differ stays in the planner questions.
+- Not yet changed: the fact sheet and two sample itineraries still show the old ranges (20–60, 300–800).
+
 ## Added 11 Dec 2026 (later): sample incentive operating sheet
 
 - "Día privado en Isla Ixtapa / Private day on Isla Ixtapa": a one-page operating sheet, ES and EN, in `sheets/`, linked from that item in the incentives column of Experiencias. Same template as the Capricho del Rey sheet; facts are reported from travel guides and press, the rest is marked to confirm.

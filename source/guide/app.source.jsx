@@ -2,6 +2,8 @@
 // DRAFT for OCV review. Design: Option 2 "Postal tropical", chosen 11 Dec 2026. Spanish and English.
 // Every figure marked "Por confirmar" / "To confirm" is not yet verified.
 // 11 Dec 2026: review changes A1, A6, B1–B5, B7–B9, C1–C3 and D1 (see the design review doc).
+// 12 Dec 2026: BMAC copy changes: new promise line, umbrella line removed from the hero, new "Why" titles,
+// group sizes 10–60 / 100–300 / 300–1,000, itinerary button above "Pedir propuesta", Ixtapa–Zihuatanejo 7 km graphic removed.
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -45,8 +47,8 @@ const IMG = {
 };
 
 const SIZE_OPTIONS = {
-  es: ['Menos de 20', '20–60', '61–99', '100–300', '301–800', 'Más de 800'],
-  en: ['Under 20', '20–60', '61–99', '100–300', '301–800', 'Over 800']
+  es: ['Menos de 10', '10–60', '61–99', '100–300', '301–1,000', 'Más de 1,000'],
+  en: ['Under 10', '10–60', '61–99', '100–300', '301–1,000', 'Over 1,000']
 };
 const MONTH_NAMES = {
   es: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
@@ -74,16 +76,15 @@ var COPY = {
     factsheetUrl: 'fact-sheet/Ficha-tecnica-reuniones-Ixtapa-Zihuatanejo-ES.pdf',
     flag: 'Por confirmar',
     hero: {
-      umbrella: 'Un viaje. Dos paraísos.',
       promiseA: 'Auténticamente mexicano.',
-      promiseB: 'Exclusividad para inspirar.'
+      promiseB: 'Exclusividad para tus eventos.'
     },
     why: {
       title: '¿Por qué Ixtapa-Zihuatanejo?',
       items: [
-        { title: 'Cerca de tu gente', text: 'A 3.5–6 horas por carretera desde Michoacán y el Bajío, y con vuelos directos desde la Ciudad de México y Guadalajara.', src: 'Tiempos de manejo y horarios publicados, invierno 2026–27', flagged: true },
-        { title: 'Dos lugares, un viaje', text: 'Ixtapa pone los hoteles y los salones; Zihuatanejo, Pueblo Mágico desde 2023, pone el pueblo de pescadores para la recompensa.', src: 'Pueblo Mágico: Sectur, 26 jun 2023', flagged: false },
-        { title: 'Un tamaño que hacemos bien', text: 'De 100 a 300 personas es lo que mejor hacemos, y de junio a noviembre hay más espacio para grupos.', src: 'Guía de la OCV', flagged: false }
+        { title: 'Fácil acceso por carretera y por aire', text: 'Por carretera, de 3.5 a 6 horas desde Michoacán y el Bajío. Por avión, vuelos directos desde la Ciudad de México y Guadalajara.', src: 'Tiempos de manejo y horarios publicados, invierno 2026–27', flagged: true },
+        { title: 'Un viaje. Dos paraísos.', text: 'Ixtapa para la reunión: hoteles frente al mar y salones. Zihuatanejo para la recompensa: pueblo de pescadores y Pueblo Mágico desde 2023.', src: 'Pueblo Mágico: Sectur, 26 jun 2023', flagged: false },
+        { title: 'De 10 a 1,000', text: 'Consejos desde 10 personas; de 100 a 300 es lo que mejor hacemos, y hasta 1,000 con nuestra ayuda. De junio a noviembre hay más espacio para grupos.', src: 'Guía de la OCV', flagged: false }
       ]
     },
     proofs: [
@@ -111,17 +112,14 @@ var COPY = {
     },
     grupo: {
       q: '¿Funciona para mi grupo?',
-      lead: 'De 20 a 300, perfecto. Hasta 800, con nuestro apoyo.',
+      lead: 'De 10 a 300, perfecto. Hasta 1,000, te ayudamos.',
       ask: 'Pedir propuesta',
       itinBtn: 'Itinerario de muestra',
       sizes: [
-        { range: '20–60', form: '20–60', title: 'Consejos y retiros', text: 'Hoteles boutique o sala privada.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-consejo-Thompson-Zihuatanejo-ES.pdf', itinLabel: 'Itinerario de muestra: consejo de la CDMX en Thompson Zihuatanejo · PDF' },
+        { range: '10–60', form: '10–60', title: 'Consejos y retiros', text: 'Hoteles boutique o sala privada.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-consejo-Thompson-Zihuatanejo-ES.pdf', itinLabel: 'Itinerario de muestra: consejo de la CDMX en Thompson Zihuatanejo · PDF' },
         { range: '100–300', form: '100–300', title: 'Lo que mejor hacemos', text: 'Convenciones, incentivos y reuniones de empresa.', tone: 'best', itin: 'itineraries/Itinerario-muestra-incentivo-Calgary-Las-Brisas-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: incentivo desde Calgary en Las Brisas Ixtapa · PDF' },
-        { range: '300–800', form: '301–800', title: 'Con nuestro apoyo', text: 'Varios hoteles y el salón más grande.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-congreso-medico-Azul-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: congreso médico en Azul Ixtapa · PDF' }
-      ],
-      zihua: { name: 'Zihuatanejo', text: 'Pueblo Mágico: el Paseo del Pescador, el mercado y la bahía.' },
-      ixtapa: { name: 'Ixtapa', text: 'Hoteles frente al mar, salones, golf y marina.' },
-      distance: '≈ 7 km'
+        { range: '300–1,000', form: '301–1,000', title: 'Con nuestra ayuda', text: 'Varios hoteles y el salón más grande.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-congreso-medico-Azul-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: congreso médico en Azul Ixtapa · PDF' }
+      ]
     },
     cuando: {
       q: '¿Cuándo venir?',
@@ -288,16 +286,15 @@ var COPY = {
     factsheetUrl: 'fact-sheet/Meetings-fact-sheet-Ixtapa-Zihuatanejo-EN.pdf',
     flag: 'To confirm',
     hero: {
-      umbrella: 'One trip. Two paradises.',
       promiseA: 'Authentically Mexican.',
-      promiseB: 'Exclusivity for inspiration.'
+      promiseB: 'Exclusivity for your events.'
     },
     why: {
       title: 'Why Ixtapa-Zihuatanejo?',
       items: [
-        { title: 'Close to your people', text: '3.5–6 hours by road from Michoacán and the Bajío, with nonstop flights from Mexico City and Guadalajara.', src: 'Drive times and published schedules, winter 2026–27', flagged: true },
-        { title: 'Two places, one trip', text: 'Ixtapa brings the hotels and meeting rooms; Zihuatanejo, a Pueblo Mágico since 2023, brings the fishing town for the reward.', src: 'Pueblo Mágico: Sectur, 26 Jun 2023', flagged: false },
-        { title: 'A size we do well', text: '100 to 300 people is what we do best, and June to November has the most space for groups.', src: 'OCV guidance', flagged: false }
+        { title: 'Easy access by road and air', text: 'By road, 3.5 to 6 hours from Michoacán and the Bajío. By air, nonstop flights from Mexico City and Guadalajara.', src: 'Drive times and published schedules, winter 2026–27', flagged: true },
+        { title: 'One trip. Two paradises.', text: 'Ixtapa for the meeting: beachfront hotels and meeting rooms. Zihuatanejo for the reward: a fishing town and a Pueblo Mágico since 2023.', src: 'Pueblo Mágico: Sectur, 26 Jun 2023', flagged: false },
+        { title: 'From 10 to 1,000', text: 'Boards from 10 people; 100 to 300 is what we do best, and up to 1,000 with our help. June to November has the most space for groups.', src: 'OCV guidance', flagged: false }
       ]
     },
     proofs: [
@@ -325,17 +322,14 @@ var COPY = {
     },
     grupo: {
       q: 'Is it right for my group?',
-      lead: '20 to 300, perfect. Up to 800, with our support.',
+      lead: '10 to 300, perfect. Up to 1,000, we can help.',
       ask: 'Request a proposal',
       itinBtn: 'Sample itinerary',
       sizes: [
-        { range: '20–60', form: '20–60', title: 'Boards and retreats', text: 'Boutique hotels or a private room.', tone: 'ok', itin: 'itineraries/Sample-itinerary-board-retreat-Thompson-Zihuatanejo-EN.pdf', itinLabel: 'Sample itinerary: Mexico City board at Thompson Zihuatanejo · PDF' },
+        { range: '10–60', form: '10–60', title: 'Boards and retreats', text: 'Boutique hotels or a private room.', tone: 'ok', itin: 'itineraries/Sample-itinerary-board-retreat-Thompson-Zihuatanejo-EN.pdf', itinLabel: 'Sample itinerary: Mexico City board at Thompson Zihuatanejo · PDF' },
         { range: '100–300', form: '100–300', title: 'What we do best', text: 'Conferences, incentives and company meetings.', tone: 'best', itin: 'itineraries/Sample-itinerary-incentive-Calgary-Las-Brisas-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: Calgary incentive at Las Brisas Ixtapa · PDF' },
-        { range: '300–800', form: '301–800', title: 'With our support', text: 'Several hotels and the largest hall.', tone: 'ok', itin: 'itineraries/Sample-itinerary-medical-congress-Azul-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: medical congress at Azul Ixtapa · PDF' }
-      ],
-      zihua: { name: 'Zihuatanejo', text: 'Pueblo Mágico: the Paseo del Pescador, the market and the bay.' },
-      ixtapa: { name: 'Ixtapa', text: 'Beachfront hotels, meeting rooms, golf and a marina.' },
-      distance: '≈ 7 km'
+        { range: '300–1,000', form: '301–1,000', title: 'With our help', text: 'Several hotels and the largest hall.', tone: 'ok', itin: 'itineraries/Sample-itinerary-medical-congress-Azul-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: medical congress at Azul Ixtapa · PDF' }
+      ]
     },
     cuando: {
       q: 'When to come?',
@@ -571,6 +565,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
  .size-card > *{grid-column:2;justify-self:start}
  .size-card .size-badge{grid-column:1;grid-row:1 / span 4;width:88px !important;height:88px !important;box-shadow:none !important}
  .size-card .size-badge span{font-size:20px !important}
+ .size-card .size-badge span.long{font-size:15px !important}
  .size-card span{max-width:none !important;margin-top:0 !important}
  .venue-img{height:120px !important}
  .strip{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px !important;padding-bottom:6px}
@@ -582,11 +577,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
  .faq div{padding:12px 0}
  .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;padding:22px 16px !important;gap:12px !important}
  .form input:not([type=checkbox]),.form select{min-width:0;width:100%;box-sizing:border-box}
- .places{gap:12px !important;margin-top:32px !important}
- .places > div{padding:18px 20px !important}
- .places h3{font-size:26px !important}
- .places .dist{flex-direction:row !important}
- .places .dist > div{width:72px !important;height:72px !important;font-size:15px !important}
  .trip{padding:9px 0}
  #eeuu-canada{padding:20px 16px !important}
  .form > *{grid-column:1 / -1}
@@ -673,7 +663,6 @@ function Guide() {
 </svg>
 <div className="hero-in" style={css("position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; min-height: 640px; padding: 110px 24px 130px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between")}>
 <div style={css("flex: 0 1 660px; min-width: 0; display: flex; flex-direction: column; gap: 24px")}>
-<p style={css("margin: 0; font-weight: 700; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: #BFE6F2")}>{t.hero.umbrella}</p>
 <h1 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(44px, 6.4vw, 92px); line-height: 1.04; letter-spacing: -0.015em; color: #FFFFFF")}>{t.hero.promiseA}<span style={css("display: block; font-style: italic; color: #F8C24B")}>{t.hero.promiseB}</span></h1>
 <div style={css("display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px")}>
 <a href={t.factsheetUrl} style={css("color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 13px 26px; border-radius: 999px; border: 2px solid #BFE6F2; background: rgba(8, 64, 94, 0.35)")}>{t.factsheet} ↓</a>
@@ -728,29 +717,14 @@ function Guide() {
   else b += 'background: #FFFFFF; color: #1E7A46; border: 3px solid #1E7A46';
   return (
 <div key={i} className="size-card" style={css("display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px")}>
-<div className="size-badge" style={css(b)}><span style={css("font-weight: 800; font-size: 32px; line-height: 1")}>{s.range}</span></div>
+<div className="size-badge" style={css(b)}><span className={s.range.length > 7 ? 'long' : undefined} style={css("font-weight: 800; font-size: " + (s.range.length > 7 ? '25px' : '32px') + "; line-height: 1; white-space: nowrap")}>{s.range}</span></div>
 <span style={css("font-weight: 700; font-size: 18px; margin-top: 6px")}>{s.title}</span>
 <span style={css("font-size: 15.5px; color: #2D5A52; max-width: 240px")}>{s.text}</span>
-<a href="#formulario" onClick={() => { setSize(s.form); setCard(s.range); }} style={css("margin-top: 4px; background: #0B6E99; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15.5px; padding: 10px 18px; border-radius: 12px")}>{t.grupo.ask} · {s.range}</a>
-{s.itin ? (<a href={s.itin} aria-label={s.itinLabel} title={s.itinLabel} style={css("display: inline-block; background: #1E7A46; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1.2; padding: 10px 20px; border-radius: 999px; white-space: nowrap")}>{t.grupo.itinBtn}</a>) : null}
+{s.itin ? (<a href={s.itin} aria-label={s.itinLabel} title={s.itinLabel} style={css("margin-top: 4px; display: inline-block; background: #1E7A46; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1.2; padding: 10px 20px; border-radius: 999px; white-space: nowrap")}>{t.grupo.itinBtn}</a>) : null}
+<a href="#formulario" onClick={() => { setSize(s.form); setCard(s.range); }} style={css((s.itin ? '' : 'margin-top: 4px; ') + "background: #0B6E99; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15.5px; padding: 10px 18px; border-radius: 12px")}>{t.grupo.ask} · <span style={css("white-space: nowrap")}>{s.range}</span></a>
 </div>);
 })}
 </div>
-<div className="places" style={css("display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center; margin-top: 48px")}>
-<div style={css("flex: 1 1 300px; max-width: 480px; background: #FFF1CF; border-radius: 18px; padding: 24px 26px; box-shadow: 0 10px 24px rgba(6, 36, 32, 0.1)")}>
-<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px; color: #0F4D2C")}>{t.grupo.zihua.name}</h3>
-<p style={css("margin: 6px 0 0; font-size: 17px")}>{t.grupo.zihua.text}</p>
-</div>
-<div className="dist" style={css("flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px")}>
-<div style={css("width: 96px; height: 96px; border-radius: 50%; background: #F8C24B; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: #062420; border: 3px solid #062420")}>{t.grupo.distance}</div>
-<Flag t={t} />
-</div>
-<div style={css("flex: 1 1 300px; max-width: 480px; background: #0B6E99; color: #FFFFFF; border-radius: 18px; padding: 24px 26px; box-shadow: 0 10px 24px rgba(6, 36, 32, 0.1)")}>
-<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px")}>{t.grupo.ixtapa.name}</h3>
-<p style={css("margin: 6px 0 0; font-size: 17px; color: #E5F4FA")}>{t.grupo.ixtapa.text}</p>
-</div>
-</div>
-
 <div id="cuando" style={css("margin-top: 56px; background: #FFFFFF; border-radius: 28px; padding: 28px")}>
 <h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px; color: #0B6E99")}>{t.cuando.q}</h3>
 <p style={css("margin: 6px 0 0; font-size: 19px; font-weight: 500")}>{t.cuando.lead}</p>
