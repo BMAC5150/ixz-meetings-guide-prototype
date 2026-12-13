@@ -17,6 +17,12 @@ Prototype of the Ixtapa-Zihuatanejo OCV meeting planners guide, with the downloa
 
 Open the GitHub Pages address for this repo on a phone or computer. To open it locally, serve the folder (for example `python3 -m http.server`) and go to `http://localhost:8000`.
 
+## Changed 13 Dec 2026 (later): sample itineraries
+
+- Thompson Zihuatanejo board retreat (ES/EN): card "10–60 personas · Consejos y retiros" / "10–60 people · Boards and retreats"; the airport transfer no longer states "about 15 min" (time to be measured, as on the site); dated 13 Dec 2026.
+- Azul Ixtapa medical congress (ES/EN): card "300–1,000 personas · Congresos y convenciones" / "300–1,000 people · Congresses and conventions"; dated 13 Dec 2026.
+- All three itineraries: lines between programme rows in mint (as on the fact sheet), not the draft-banner yellow; "Ixtapa · Zihuatanejo" stays on one line beside long titles. The Calgary itinerary's content is unchanged.
+
 ## Changed 13 Dec 2026 (later): card name and fact sheet
 
 - Third size card: "Congresos y convenciones" / "Congresses and conventions".
