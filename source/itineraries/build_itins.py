@@ -1,4 +1,8 @@
-"""Sample three-day itineraries for the three group-size cards in "Tu grupo", ES and EN. Same look as the sample sheets."""
+"""Sample three-day itineraries for the three group-size cards in "Tu grupo", ES and EN. Same look as the sample sheets.
+
+13 Dec 2026: Thompson and Azul Ixtapa itineraries brought in line with the site: card sizes 10–60 and
+300–1,000 "Congresos y convenciones"; no airport transfer time until it is measured.
+"""
 import asyncio, pathlib
 from playwright.async_api import async_playwright
 from pypdf import PdfReader, PdfWriter
@@ -16,7 +20,7 @@ CSS_X = '''
 .day .dh b{font-family:'Cormorant',serif;font-weight:600;font-size:13.5pt;color:#0A3D5C}
 .day .dh span{font-size:7.6pt;color:#1C3747;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .it{table-layout:fixed;width:100%;border-collapse:collapse}
-.it td{font-size:8.3pt;padding:2.6pt 10pt;border-bottom:.6pt solid #E9DFCB;vertical-align:top}
+.it td{font-size:8.3pt;padding:2.6pt 10pt;border-bottom:.6pt solid #E1D6C2;vertical-align:top}  /* mint rule, as on the fact sheet */
 .it tr:last-child td{border-bottom:0}
 .it td.tm{width:.86in;font-weight:600;color:#0E7C86;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
 .it td.pl{width:2.05in;color:#4A5E6A;font-size:7.8pt}
@@ -29,6 +33,7 @@ CSS_X = '''
 .adv{background:#0A3D5C;color:#FFF9EE;border-radius:11pt;padding:8pt 10pt}
 .adv h3{color:#8FD8E8}
 .adv a{color:#FFF9EE}
+.band .brand{white-space:nowrap;flex:0 0 auto}
 '''
 
 
@@ -81,14 +86,14 @@ COMMON = {
 
 # ------------------------------------------------------------------ 1 board retreat · Thompson Zihuatanejo
 BOARD = {
- 'es': {**COMMON['es'], 'file': 'Itinerario-muestra-consejo-Thompson-Zihuatanejo-ES', 'doctitle': 'Itinerario de muestra · Retiro de consejo · Thompson Zihuatanejo',
-  'kicker': 'Itinerario de muestra · 20–60 personas · Consejos y retiros', 'title': 'Retiro de consejo en Zihuatanejo',
+ 'es': {**COMMON['es'], 'asof': 'Datos al 13 dic 2026', 'file': 'Itinerario-muestra-consejo-Thompson-Zihuatanejo-ES', 'doctitle': 'Itinerario de muestra · Retiro de consejo · Thompson Zihuatanejo',
+  'kicker': 'Itinerario de muestra · 10–60 personas · Consejos y retiros', 'title': 'Retiro de consejo en Zihuatanejo',
   'sub': 'Consejo y equipo directivo de una empresa de la Ciudad de México · Thompson Zihuatanejo, Playa La Ropa',
   'tiles': [('28', 'personas: 12 consejeros y 16 directivos', 'Grupo de muestra'), ('50–60 min', 'vuelo directo desde la CDMX', 'Guía de la OCV · por confirmar'),
             ('12 · 50', 'sala de consejo · sala principal al aire libre', 'Hotel, autodeclarado'), ('≈ 56', 'habitaciones: el grupo ocupa la mitad', 'Listados · por confirmar')],
   'prof': [('Quiénes', 'Consejo de administración (12) y equipo directivo (16) de una empresa con sede en la Ciudad de México'),
            ('Fechas de muestra', 'Jueves a sábado, marzo de 2027: temporada seca'), ('Sede', 'Thompson Zihuatanejo, en Playa La Ropa'),
-           ('Llegada', 'Vuelo directo CDMX–ZIH y traslado privado de unos 15 min (por cronometrar)'), ('Hospedaje', '28 habitaciones; valorar la renta exclusiva del hotel')],
+           ('Llegada', 'Vuelo directo CDMX–ZIH y traslado privado al hotel (tiempo por cronometrar)'), ('Hospedaje', '28 habitaciones; valorar la renta exclusiva del hotel')],
   'why': ['Un hotel pequeño frente al mar: el grupo no se cruza con convenciones ni con grandes grupos.', 'Sala de consejo cerrada para 12 y sala abierta para 50 en el mismo hotel.',
           'Zihuatanejo, Pueblo Mágico, a pocos minutos para la cena fuera del hotel.', 'Una hora de vuelo: se sale el jueves temprano y se regresa el sábado por la tarde.'],
   'days': [
@@ -115,13 +120,13 @@ BOARD = {
   'check': ['Habitaciones disponibles, tarifa de grupo y renta exclusiva', 'Horarios de vuelo CDMX–ZIH para las fechas', 'Audio, video e internet en ambas salas',
             'Guía local para el recorrido del centro', 'Permiso y operador para el coctel en el Paseo Capricho del Rey', 'Restaurante para la cena del viernes', 'Tiempo de traslado cronometrado'],
   'sources': 'Espacios, capacidades y restaurantes: hyatt.com, Thompson Zihuatanejo, «Meetings», consultado el 11 dic 2026 (autodeclarado). Habitaciones: listados de distribuidores (por confirmar). Vuelo desde la CDMX: guía de viaje de la OCV. Días con lluvia: perfil climático. Paseo Capricho del Rey: ficha de experiencia de muestra, 11 dic 2026.'},
- 'en': {**COMMON['en'], 'file': 'Sample-itinerary-board-retreat-Thompson-Zihuatanejo-EN', 'doctitle': 'Sample itinerary · Board retreat · Thompson Zihuatanejo',
-  'kicker': 'Sample itinerary · 20–60 people · Boards and retreats', 'title': 'Board retreat in Zihuatanejo',
+ 'en': {**COMMON['en'], 'asof': 'Figures as of 13 Dec 2026', 'file': 'Sample-itinerary-board-retreat-Thompson-Zihuatanejo-EN', 'doctitle': 'Sample itinerary · Board retreat · Thompson Zihuatanejo',
+  'kicker': 'Sample itinerary · 10–60 people · Boards and retreats', 'title': 'Board retreat in Zihuatanejo',
   'sub': 'Board and management team of a Mexico City company · Thompson Zihuatanejo, Playa La Ropa',
   'tiles': [('28', 'people: 12 directors and 16 executives', 'Sample group'), ('50–60 min', 'nonstop flight from Mexico City', 'OCV guide · to confirm'),
             ('12 · 50', 'boardroom · open-air main room', 'Hotel, self-reported'), ('≈ 56', 'guest rooms: the group fills half', 'Listings · to confirm')],
   'prof': [('Who', 'Board of directors (12) and management team (16) of a company based in Mexico City'), ('Sample dates', 'Thursday to Saturday, March 2027: dry season'),
-           ('Venue', 'Thompson Zihuatanejo, on Playa La Ropa'), ('Arrival', 'Nonstop flight Mexico City–ZIH, then a private transfer of about 15 min (to be timed)'),
+           ('Venue', 'Thompson Zihuatanejo, on Playa La Ropa'), ('Arrival', 'Nonstop flight Mexico City–ZIH, then a private transfer to the hotel (time to be measured)'),
            ('Rooms', '28 rooms; consider an exclusive buyout')],
   'why': ['A small beachfront hotel: the group never shares space with a convention or a large group.', 'A closed boardroom for 12 and an open-air room for 50 in the same hotel.',
           'Zihuatanejo, a Pueblo Mágico, a few minutes away for dinner out.', 'One hour by air: leave early Thursday, back Saturday afternoon.'],
@@ -232,8 +237,8 @@ INCENT = {
 
 # ------------------------------------------------------------------ 3 medical association · Azul Ixtapa
 CONGRESS = {
- 'es': {**COMMON['es'], 'file': 'Itinerario-muestra-congreso-medico-Azul-Ixtapa-ES', 'doctitle': 'Itinerario de muestra · Congreso médico nacional · Azul Ixtapa',
-  'kicker': 'Itinerario de muestra · 300–800 personas · Con nuestro apoyo', 'title': 'Congreso nacional de una asociación médica',
+ 'es': {**COMMON['es'], 'asof': 'Datos al 13 dic 2026', 'file': 'Itinerario-muestra-congreso-medico-Azul-Ixtapa-ES', 'doctitle': 'Itinerario de muestra · Congreso médico nacional · Azul Ixtapa',
+  'kicker': 'Itinerario de muestra · 300–1,000 personas · Congresos y convenciones', 'title': 'Congreso nacional de una asociación médica',
   'sub': 'Asociación médica mexicana de especialidad · Azul Ixtapa Grand, Azul Ixtapa Beach Resort y Centro de Convenciones',
   'tiles': [('≈ 680', 'personas: 600 congresistas, expositores y ponentes', 'Grupo de muestra'), ('1,790.75 m²', 'Centro de Convenciones, divisible en siete', 'Hotel, autodeclarado'),
             ('836', 'Zeus en auditorio: la plenaria', 'Hotel, autodeclarado'), ('≈ 723', 'habitaciones en los dos hoteles', 'Listados · por confirmar')],
@@ -270,8 +275,8 @@ CONGRESS = {
   'check': ['Una sola capacidad acordada para Zeus y el centro', 'Bloque de habitaciones y tarifa de grupo en los dos hoteles', 'Número de stands, electricidad y montaje en el Gran Salón',
             'Flujo de registro en el foyer', 'Audio, video y transmisión en cinco salas', 'Superficie y capacidad actual del Forum', 'Operadores de autobús y tiempos de recorrido'],
   'sources': 'Salones y capacidades: azulixtapa.com, «Groups and events», consultado el 11 dic 2026 (autodeclarado); ficha de sede de muestra de Azul Ixtapa. Habitaciones: listados de distribuidores (por confirmar). Vuelos y tiempos de manejo: guía de viaje de la OCV y horarios publicados. Lluvia: perfil climático. Huracanes: Centro Nacional de Huracanes de EE. UU. (NOAA).'},
- 'en': {**COMMON['en'], 'file': 'Sample-itinerary-medical-congress-Azul-Ixtapa-EN', 'doctitle': 'Sample itinerary · National medical congress · Azul Ixtapa',
-  'kicker': 'Sample itinerary · 300–800 people · With our support', 'title': 'National congress of a medical association',
+ 'en': {**COMMON['en'], 'asof': 'Figures as of 13 Dec 2026', 'file': 'Sample-itinerary-medical-congress-Azul-Ixtapa-EN', 'doctitle': 'Sample itinerary · National medical congress · Azul Ixtapa',
+  'kicker': 'Sample itinerary · 300–1,000 people · Congresses and conventions', 'title': 'National congress of a medical association',
   'sub': 'Mexican medical specialty association · Azul Ixtapa Grand, Azul Ixtapa Beach Resort and Convention Center',
   'tiles': [('≈ 680', 'people: 600 delegates, exhibitors and speakers', 'Sample group'), ('1,790.75 m²', 'Convention Center, divisible into seven', 'Hotel, self-reported'),
             ('836', 'Zeus theatre-style: the plenary', 'Hotel, self-reported'), ('≈ 723', 'guest rooms in the two hotels', 'Listings · to confirm')],
