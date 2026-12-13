@@ -2,6 +2,7 @@
 // DRAFT for OCV review. Design: Option 2 "Postal tropical", chosen 11 Dec 2026. Spanish and English.
 // Every figure marked "Por confirmar" / "To confirm" is not yet verified.
 // 11 Dec 2026: review changes A1, A6, B1–B5, B7–B9, C1–C3 and D1 (see the design review doc).
+// 13 Dec 2026: BMAC copy changes: weekly-flights tile, new section headings, heading sizes, advisories in a pop-up.
 // 12 Dec 2026: BMAC copy changes: new promise line, umbrella line removed from the hero, new "Why" titles,
 // group sizes 10–60 / 100–300 / 300–1,000, itinerary button above "Pedir propuesta", Ixtapa–Zihuatanejo 7 km graphic removed.
 import React from 'react';
@@ -90,7 +91,7 @@ var COPY = {
     proofs: [
       { num: '1,790.75 m²', label: 'salón más grande · 2,400 en auditorio', src: 'Dato del recinto, 2026', flagged: false },
       { num: '≈ 6,800', label: 'habitaciones de hotel', src: 'Datatur, 2024', flagged: false },
-      { num: '349,874', label: 'llegadas por avión en 2025 · nacionales +19.1%', src: 'AFAC, 2025', flagged: false }
+      { num: '≈ 77', label: 'vuelos de llegada por semana en invierno · nacionales e internacionales', src: 'Directorio de rutas, dic 2026', flagged: true }
     ],
     recent: {
       title: 'Grupos recientes',
@@ -103,7 +104,7 @@ var COPY = {
       status: 'Cifras y testimonios pendientes de autorización'
     },
     testi: {
-      title: 'Quién ya vino',
+      title: '¿Quiénes ya se reunieron aquí?',
       items: [
         { quote: '[Cita del organizador, con su permiso]', who: '[Nombre · organización]', event: 'AFEET · sept 2026' },
         { quote: '[Cita del organizador, con su permiso]', who: '[Nombre · organización]', event: 'Congreso de Guías · 2026' }
@@ -112,18 +113,18 @@ var COPY = {
     },
     grupo: {
       q: '¿Funciona para mi grupo?',
-      lead: 'De 10 a 300, perfecto. Hasta 1,000, te ayudamos.',
+      lead: 'México auténtico para ejecutivos, incentivos y eventos corporativos, y asociaciones.',
       ask: 'Pedir propuesta',
       itinBtn: 'Itinerario de muestra',
       sizes: [
         { range: '10–60', form: '10–60', title: 'Consejos y retiros', text: 'Hoteles boutique o sala privada.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-consejo-Thompson-Zihuatanejo-ES.pdf', itinLabel: 'Itinerario de muestra: consejo de la CDMX en Thompson Zihuatanejo · PDF' },
         { range: '100–300', form: '100–300', title: 'Lo que mejor hacemos', text: 'Convenciones, incentivos y reuniones de empresa.', tone: 'best', itin: 'itineraries/Itinerario-muestra-incentivo-Calgary-Las-Brisas-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: incentivo desde Calgary en Las Brisas Ixtapa · PDF' },
-        { range: '300–1,000', form: '301–1,000', title: 'Con nuestra ayuda', text: 'Varios hoteles y el salón más grande.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-congreso-medico-Azul-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: congreso médico en Azul Ixtapa · PDF' }
+        { range: '300–1,000', form: '301–1,000', title: 'Encuentro institucional', text: 'Varios hoteles y el salón más grande.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-congreso-medico-Azul-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: congreso médico en Azul Ixtapa · PDF' }
       ]
     },
     cuando: {
-      q: '¿Cuándo venir?',
-      lead: 'Seco de noviembre a mayo. Lluvias por la tarde de junio a octubre.',
+      q: '¿Cuándo hay espacio?',
+      lead: 'De octubre a mayo es la mejor época por clima y espacio.',
       rain: 'Días con lluvia al mes',
       rainShort: 'días',
       months: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
@@ -159,6 +160,8 @@ var COPY = {
     aviso: {
       title: '¿Vienes de Estados Unidos o Canadá?',
       lead: 'Lo que dicen los avisos de viaje oficiales, revisados el 10 de diciembre de 2026.',
+      open: 'Leer los avisos',
+      close: 'Cerrar',
       govs: [
         { name: 'Canadá', text: 'Recomienda evitar los viajes no esenciales al estado de Guerrero, excepto a Ixtapa y Zihuatanejo cuando se llega por avión.', link: 'travel.gc.ca', url: 'https://travel.gc.ca/destinations/mexico/advisories', date: 'Página actualizada el 3 dic 2026' },
         { name: 'Estados Unidos', text: 'El estado de Guerrero tiene nivel 4, «No viajar». Los empleados del gobierno estadounidense no pueden viajar a ninguna zona de Guerrero, incluidos Ixtapa y Zihuatanejo.', link: 'travel.state.gov', url: 'https://travel.state.gov/en/international-travel/travel-advisories/mexico.html', date: 'Aviso del 29 may 2026' }
@@ -170,8 +173,8 @@ var COPY = {
       review: 'Revisamos los avisos cada mes.'
     },
     sedes: {
-      q: '¿Dónde sesionamos?',
-      lead: 'Cada sede con las mismas cifras, en orden alfabético.',
+      q: '¿Qué opciones de sede tenemos?',
+      lead: 'Sedes para todo tipo de grupos y tamaños.',
       note: 'Datos publicados por cada recinto, sin inspección. Capacidades máximas. «—» = el recinto no lo publica.',
       figs: ['habitaciones', 'm², salón cerrado más grande', 'máx. en auditorio', 'máx. en banquete'],
       tableBtn: 'Ver salones',
@@ -192,9 +195,9 @@ var COPY = {
       more: 'Más sedes conforme cada hotel entregue su ficha.'
     },
     exp: {
-      q: 'Reuniones que inspiran',
-      meetTitle: 'Para la reunión',
-      incTitle: 'Para incentivos',
+      q: 'Experiencias auténticamente mexicanas que inspiran',
+      meetTitle: 'Para tus reuniones',
+      incTitle: 'Para tus incentivos',
       meeting: [
         { title: 'Plenaria en El Partenón', text: 'Foro al aire libre, hasta 500.' },
         { title: 'Recepción en Capricho del Rey', text: 'Cena o coctel del grupo.', sheet: 'sheets/Muestra-ficha-de-experiencia-Capricho-del-Rey-ES.pdf', sheetLabel: 'Ficha operativa · PDF (muestra)' },
@@ -211,7 +214,7 @@ var COPY = {
       status: 'Fichas operativas en preparación'
     },
     apoyo: {
-      q: '¿Quién nos ayuda?',
+      q: '¿A quién contactamos?',
       lead: 'Una sola persona, de la primera llamada a la propuesta.',
       does: ['Tu solicitud llega a todos los hoteles que cumplen con tu tamaño y fechas.', 'Coordinamos tu visita de inspección.', 'Te conectamos con DMC y organizadores locales.'],
       promise: 'Acuse en 1 día hábil · propuesta en 3',
@@ -300,7 +303,7 @@ var COPY = {
     proofs: [
       { num: '1,790.75 m²', label: 'largest hall · 2,400 theatre-style', src: 'Venue-reported, 2026', flagged: false },
       { num: '≈ 6,800', label: 'hotel rooms', src: 'Datatur, 2024', flagged: false },
-      { num: '349,874', label: 'air arrivals in 2025 · domestic +19.1%', src: 'AFAC, 2025', flagged: false }
+      { num: '≈ 77', label: 'arriving flights a week in winter · domestic and international', src: 'Route directory, Dec 2026', flagged: true }
     ],
     recent: {
       title: 'Recent groups',
@@ -313,7 +316,7 @@ var COPY = {
       status: 'Numbers and testimonials awaiting approval'
     },
     testi: {
-      title: 'Who has already come',
+      title: 'Who has already met here?',
       items: [
         { quote: '[Organiser’s quote, with permission]', who: '[Name · organisation]', event: 'AFEET · Sept 2026' },
         { quote: '[Organiser’s quote, with permission]', who: '[Name · organisation]', event: 'Tour Guides Congress · 2026' }
@@ -322,18 +325,18 @@ var COPY = {
     },
     grupo: {
       q: 'Is it right for my group?',
-      lead: '10 to 300, perfect. Up to 1,000, we can help.',
+      lead: 'Authentic Mexico for executives, corporate incentives and events, and associations.',
       ask: 'Request a proposal',
       itinBtn: 'Sample itinerary',
       sizes: [
         { range: '10–60', form: '10–60', title: 'Boards and retreats', text: 'Boutique hotels or a private room.', tone: 'ok', itin: 'itineraries/Sample-itinerary-board-retreat-Thompson-Zihuatanejo-EN.pdf', itinLabel: 'Sample itinerary: Mexico City board at Thompson Zihuatanejo · PDF' },
         { range: '100–300', form: '100–300', title: 'What we do best', text: 'Conferences, incentives and company meetings.', tone: 'best', itin: 'itineraries/Sample-itinerary-incentive-Calgary-Las-Brisas-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: Calgary incentive at Las Brisas Ixtapa · PDF' },
-        { range: '300–1,000', form: '301–1,000', title: 'With our help', text: 'Several hotels and the largest hall.', tone: 'ok', itin: 'itineraries/Sample-itinerary-medical-congress-Azul-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: medical congress at Azul Ixtapa · PDF' }
+        { range: '300–1,000', form: '301–1,000', title: 'Organizational Gathering', text: 'Several hotels and the largest hall.', tone: 'ok', itin: 'itineraries/Sample-itinerary-medical-congress-Azul-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: medical congress at Azul Ixtapa · PDF' }
       ]
     },
     cuando: {
-      q: 'When to come?',
-      lead: 'Dry November to May. Afternoon rain June to October.',
+      q: 'When can I find space?',
+      lead: 'October to May is the best time for weather and space.',
       rain: 'Days of rain per month',
       rainShort: 'days',
       months: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
@@ -369,6 +372,8 @@ var COPY = {
     aviso: {
       title: 'Planning from the U.S. or Canada?',
       lead: 'What the official travel advisories say, checked 10 December 2026.',
+      open: 'Read the advisories',
+      close: 'Close',
       govs: [
         { name: 'Canada', text: 'Advises against non-essential travel to Guerrero state, except Ixtapa and Zihuatanejo when reached by air.', link: 'travel.gc.ca', url: 'https://travel.gc.ca/destinations/mexico/advisories', date: 'Page updated 3 Dec 2026' },
         { name: 'United States', text: 'Guerrero state is Level 4, “Do not travel”. U.S. government employees may not travel to any part of Guerrero, including Ixtapa and Zihuatanejo.', link: 'travel.state.gov', url: 'https://travel.state.gov/en/international-travel/travel-advisories/mexico.html', date: 'Advisory of 29 May 2026' }
@@ -380,8 +385,8 @@ var COPY = {
       review: 'We review the advisories monthly.'
     },
     sedes: {
-      q: 'Where do we meet?',
-      lead: 'Every venue with the same figures, in alphabetical order.',
+      q: 'What are our meeting venue options?',
+      lead: 'Venues for all groups, all sizes.',
       note: 'Figures published by each venue, not inspected. Maximum capacities. "—" = not published by the venue.',
       figs: ['guest rooms', 'm², largest indoor room', 'max theatre-style', 'max banquet'],
       tableBtn: 'See the rooms',
@@ -402,9 +407,9 @@ var COPY = {
       more: 'More venues as each hotel returns its sheet.'
     },
     exp: {
-      q: 'Meetings that inspire',
-      meetTitle: 'For the meeting',
-      incTitle: 'For incentives',
+      q: 'Authentic Mexican experiences that inspire',
+      meetTitle: 'For your meetings',
+      incTitle: 'For your incentives',
       meeting: [
         { title: 'Plenary at El Partenón', text: 'Open-air forum, up to 500.' },
         { title: 'Reception at Capricho del Rey', text: 'Group dinner or cocktail.', sheet: 'sheets/Sample-experience-profile-Capricho-del-Rey-EN.pdf', sheetLabel: 'Operating sheet · PDF (sample)' },
@@ -421,7 +426,7 @@ var COPY = {
       status: 'Operating sheets in progress'
     },
     apoyo: {
-      q: 'Who helps us?',
+      q: 'Who can we contact?',
       lead: 'One person, from first call to proposal.',
       does: ['Your request reaches every hotel that fits your size and dates.', 'We arrange your site inspection.', 'We connect you with local DMCs and organisers.'],
       promise: 'Acknowledged in 1 working day · proposal in 3',
@@ -525,6 +530,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,
  .nav-m a{display:block;padding:14px 20px;color:#062420;text-decoration:none;font-weight:600;border-top:1px solid #CFEFEA}
 }
 @media (min-width:1101px) and (max-width:1240px){.nav-d{gap:0 14px}.nav-d a{font-size:15px}.cta{padding:12px 16px}}
+.aviso-open{margin-top:14px;background:none;border:0;padding:0;font:inherit;font-size:17px;font-weight:700;color:#0A5277;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.aviso-open:hover{color:#0B6E99}
+.aviso-dialog{width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:2px solid #BFE6DE;border-radius:24px;background:#F5FCFA;color:#062420}
+.aviso-dialog::backdrop{background:rgba(6,36,32,0.55)}
+.aviso-body{padding:26px 24px}
+.aviso-x{flex:0 0 auto;width:40px;height:40px;border:2px solid #0A5277;border-radius:12px;background:#FFFFFF;color:#0A5277;font-size:24px;line-height:1;cursor:pointer}
+.aviso-close{margin-top:20px;background:#0B6E99;color:#FFFFFF;border:0;border-radius:12px;padding:10px 22px;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+body:has(.aviso-dialog[open]){overflow:hidden}
 .recent{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:2px solid #BFE6DE;border-bottom:2px solid #BFE6DE}
 .recent li{list-style:none;padding:16px 18px 16px 0}
 .cal-list{display:none}
@@ -605,6 +618,9 @@ function Guide() {
   const [card, setCard] = React.useState('');
   const [type, setType] = React.useState('');
   const statusRef = React.useRef(null);
+  const avisoRef = React.useRef(null);
+  const openAviso = () => { const d = avisoRef.current; if (!d) return; if (typeof d.showModal === 'function') { d.showModal(); } else { d.setAttribute('open', ''); } };
+  const closeAviso = () => { const d = avisoRef.current; if (!d) return; if (typeof d.close === 'function') { d.close(); } else { d.removeAttribute('open'); } };
   const t = COPY[lang];
   const F = t.apoyo.form;
 
@@ -695,7 +711,7 @@ function Guide() {
 </div>
 <div style={css("margin-top: 40px")}>
 <div style={css("display: flex; align-items: baseline; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap")}>
-<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 28px; color: #0A5277")}>{t.recent.title}</h2>
+<h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(32px, 3.8vw, 46px); line-height: 1.1; letter-spacing: -0.01em; color: #0A5277")}>{t.recent.title}</h2>
 <a href="#testimonios" style={css("font-size: 15px; font-weight: 700")}>{t.recent.more} ↓</a>
 </div>
 <ul className="recent" style={css("margin: 12px 0 0; padding: 0")}>
@@ -726,7 +742,7 @@ function Guide() {
 })}
 </div>
 <div id="cuando" style={css("margin-top: 56px; background: #FFFFFF; border-radius: 28px; padding: 28px")}>
-<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 32px; color: #0B6E99")}>{t.cuando.q}</h3>
+<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(32px, 3.8vw, 46px); line-height: 1.1; letter-spacing: -0.01em; color: #0B6E99")}>{t.cuando.q}</h3>
 <p style={css("margin: 6px 0 0; font-size: 19px; font-weight: 500")}>{t.cuando.lead}</p>
 <div className="cal-chart" style={css("margin-top: 20px")}>
 <div aria-hidden="true" style={css("display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; align-items: end; height: 150px")}>
@@ -783,9 +799,19 @@ function Guide() {
 </div>
 <p style={css("margin: 12px 0 0; font-size: 15px; color: #2D5A52")}>{air ? t.llegar.airNote : t.llegar.coach}</p>
 <div id="eeuu-canada" style={css("background: #F5FCFA; border: 2px solid #BFE6DE; border-radius: 24px; padding: 26px 24px; margin-top: 32px")}>
-<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 30px; line-height: 1.15; color: #0A5277")}>{t.aviso.title}</h3>
+<h3 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(32px, 3.8vw, 46px); line-height: 1.1; letter-spacing: -0.01em; color: #0A5277")}>{t.aviso.title}</h3>
 <p style={css("margin: 6px 0 0; font-size: 17px; font-weight: 500")}>{t.aviso.lead}</p>
-<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 20px")}>
+<button type="button" className="aviso-open" aria-haspopup="dialog" aria-controls="aviso-dialog" onClick={openAviso}>{t.aviso.open} →</button>
+<dialog id="aviso-dialog" ref={avisoRef} className="aviso-dialog" aria-labelledby="aviso-dialog-title" onClick={(e) => { if (e.target === avisoRef.current) closeAviso(); }}>
+<div className="aviso-body">
+<div style={css("display: flex; align-items: flex-start; justify-content: space-between; gap: 16px")}>
+<div>
+<h3 id="aviso-dialog-title" style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; color: #0A5277")}>{t.aviso.title}</h3>
+<p style={css("margin: 6px 0 0; font-size: 16px; font-weight: 500")}>{t.aviso.lead}</p>
+</div>
+<button type="button" className="aviso-x" aria-label={t.aviso.close} onClick={closeAviso}>×</button>
+</div>
+<div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px")}>
 {t.aviso.govs.map((g, i) => (
 <div key={i} style={css("background: #FFFFFF; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px")}>
 <h4 style={css("margin: 0; font-size: 17px; font-weight: 700; color: #0A5277")}>{g.name}</h4>
@@ -798,6 +824,9 @@ function Guide() {
 <p style={css("margin: 0; font-size: 16px")}><strong style={css("font-weight: 700; color: #0A5277")}>{t.aviso.flightsTitle}.</strong> {t.aviso.flights} <Flag t={t} /></p>
 </div>
 <p style={css("margin: 16px 0 0; font-size: 13px; color: #2D5A52")}>{t.aviso.review}</p>
+<button type="button" className="aviso-close" onClick={closeAviso}>{t.aviso.close}</button>
+</div>
+</dialog>
 </div>
 </div>
 </section>
@@ -848,7 +877,6 @@ function Guide() {
 <svg aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none" style={css("position: relative; z-index: 1; display: block; width: 100%; height: 50px; background: #E8F7F3")}><path d="M0 60 L0 30 C 120 0, 240 0, 360 30 C 480 60, 600 60, 720 30 C 840 0, 960 0, 1080 30 C 1200 60, 1320 60, 1440 30 L1440 60 Z" fill="#0A4F73"></path></svg>
 <div className="sec" style={css("position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px")}>
 <h2 style={css("margin: 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(34px, 4vw, 50px); line-height: 1.1")}>{t.exp.q}</h2>
-<p style={css("margin: 10px 0 0; font-family: 'Jost', sans-serif; font-weight: 300; font-size: clamp(24px, 3vw, 30px); line-height: 1.2")}>{t.hero.promiseA} <span style={css("font-style: italic; color: #F8C24B")}>{t.hero.promiseB}</span></p>
 <div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 32px")}>
 {[[t.exp.meetTitle, t.exp.meeting, 'background: #1E7A46; color: #FFFFFF', '#E8F5EC', '#FFFFFF'], [t.exp.incTitle, t.exp.incentive, 'background: #CFEFEA; color: #062420', '#2D5A52', '#0A5277']].map(([title, list, box, sub, linkCol], j) => (
 <div key={j}>

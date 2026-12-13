@@ -17,6 +17,17 @@ Prototype of the Ixtapa-Zihuatanejo OCV meeting planners guide, with the downloa
 
 Open the GitHub Pages address for this repo on a phone or computer. To open it locally, serve the folder (for example `python3 -m http.server`) and go to `http://localhost:8000`.
 
+## Changed 13 Dec 2026 (BMAC copy changes)
+
+- Third proof tile: "≈ 77 vuelos de llegada por semana en invierno · nacionales e internacionales" / "≈ 77 arriving flights a week in winter · domestic and international", source "Directorio de rutas, dic 2026", marked Por confirmar. Replaces the AFAC 349,874 air arrivals.
+- Headings "Grupos recientes", "¿Cuándo hay espacio?" and "¿Vienes de Estados Unidos o Canadá?" now use the same size as "¿Por qué Ixtapa-Zihuatanejo?".
+- Tu grupo: line under the heading "México auténtico para ejecutivos, incentivos y eventos corporativos, y asociaciones." / "Authentic Mexico for executives, corporate incentives and events, and associations."; third card "Encuentro institucional" / "Organizational Gathering".
+- When: "¿Cuándo hay espacio?" / "When can I find space?"; line "De octubre a mayo es la mejor época por clima y espacio." / "October to May is the best time for weather and space."
+- U.S. and Canada block: only the heading, the line under it and a "Leer los avisos / Read the advisories" link show on the page; the rest opens in a pop-up (native dialog; its text stays in the page HTML).
+- Venues: "¿Qué opciones de sede tenemos?" / "What are our meeting venue options?"; "Sedes para todo tipo de grupos y tamaños." / "Venues for all groups, all sizes."
+- Experiences: "Experiencias auténticamente mexicanas que inspiran" / "Authentic Mexican experiences that inspire"; promise line removed; "Para tus reuniones / For your meetings", "Para tus incentivos / For your incentives".
+- Support: "¿A quién contactamos?" / "Who can we contact?"; testimonials "¿Quiénes ya se reunieron aquí?" / "Who has already met here?".
+
 ## Changed 12 Dec 2026 (BMAC copy changes)
 
 - Hero: "Un viaje. Dos paraísos." removed from above the headline. Promise now "Auténticamente mexicano. Exclusividad para tus eventos." / "Authentically Mexican. Exclusivity for your events." (also the lead of "Reuniones que inspiran").
