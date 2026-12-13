@@ -119,7 +119,7 @@ var COPY = {
       sizes: [
         { range: '10–60', form: '10–60', title: 'Consejos y retiros', text: 'Hoteles boutique o sala privada.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-consejo-Thompson-Zihuatanejo-ES.pdf', itinLabel: 'Itinerario de muestra: consejo de la CDMX en Thompson Zihuatanejo · PDF' },
         { range: '100–300', form: '100–300', title: 'Lo que mejor hacemos', text: 'Convenciones, incentivos y reuniones de empresa.', tone: 'best', itin: 'itineraries/Itinerario-muestra-incentivo-Calgary-Las-Brisas-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: incentivo desde Calgary en Las Brisas Ixtapa · PDF' },
-        { range: '300–1,000', form: '301–1,000', title: 'Encuentro institucional', text: 'Varios hoteles y el salón más grande.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-congreso-medico-Azul-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: congreso médico en Azul Ixtapa · PDF' }
+        { range: '300–1,000', form: '301–1,000', title: 'Congresos y convenciones', text: 'Varios hoteles y el salón más grande.', tone: 'ok', itin: 'itineraries/Itinerario-muestra-congreso-medico-Azul-Ixtapa-ES.pdf', itinLabel: 'Itinerario de muestra: congreso médico en Azul Ixtapa · PDF' }
       ]
     },
     cuando: {
@@ -331,7 +331,7 @@ var COPY = {
       sizes: [
         { range: '10–60', form: '10–60', title: 'Boards and retreats', text: 'Boutique hotels or a private room.', tone: 'ok', itin: 'itineraries/Sample-itinerary-board-retreat-Thompson-Zihuatanejo-EN.pdf', itinLabel: 'Sample itinerary: Mexico City board at Thompson Zihuatanejo · PDF' },
         { range: '100–300', form: '100–300', title: 'What we do best', text: 'Conferences, incentives and company meetings.', tone: 'best', itin: 'itineraries/Sample-itinerary-incentive-Calgary-Las-Brisas-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: Calgary incentive at Las Brisas Ixtapa · PDF' },
-        { range: '300–1,000', form: '301–1,000', title: 'Organizational Gathering', text: 'Several hotels and the largest hall.', tone: 'ok', itin: 'itineraries/Sample-itinerary-medical-congress-Azul-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: medical congress at Azul Ixtapa · PDF' }
+        { range: '300–1,000', form: '301–1,000', title: 'Congresses and conventions', text: 'Several hotels and the largest hall.', tone: 'ok', itin: 'itineraries/Sample-itinerary-medical-congress-Azul-Ixtapa-EN.pdf', itinLabel: 'Sample itinerary: medical congress at Azul Ixtapa · PDF' }
       ]
     },
     cuando: {

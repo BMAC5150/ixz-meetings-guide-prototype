@@ -17,6 +17,11 @@ Prototype of the Ixtapa-Zihuatanejo OCV meeting planners guide, with the downloa
 
 Open the GitHub Pages address for this repo on a phone or computer. To open it locally, serve the folder (for example `python3 -m http.server`) and go to `http://localhost:8000`.
 
+## Changed 13 Dec 2026 (later): card name and fact sheet
+
+- Third size card: "Congresos y convenciones" / "Congresses and conventions".
+- Fact sheet PDFs (ES and EN) rebuilt to match the site: new promise with no umbrella line; a "¿Por qué Ixtapa-Zihuatanejo?" block; four figures (largest hall, rooms, ≈ 77 weekly arriving flights marked Por confirmar, AFAC arrivals); sizes 10–60 / 100–300 / 300–1,000 with the new line under the heading; the 7 km panel and airport transfer times removed; "¿Cuándo hay espacio?"; venue table with the site's four figures; new experiences and support headings and lists. Dated 13 Dec 2026.
+
 ## Changed 13 Dec 2026 (BMAC copy changes)
 
 - Third proof tile: "≈ 77 vuelos de llegada por semana en invierno · nacionales e internacionales" / "≈ 77 arriving flights a week in winter · domestic and international", source "Directorio de rutas, dic 2026", marked Por confirmar. Replaces the AFAC 349,874 air arrivals.
